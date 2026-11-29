@@ -18,11 +18,14 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field, replace
 from pathlib import Path
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
 
-from ..client.speech import Subtitle, t2a
 from ..media.ffmpeg import transcode_audio
 from ..pricing import count_charged_chars, estimate_cost
+
+# 语音客户端要联网，延迟导入：只用切段测算时不需要 requests。
+if TYPE_CHECKING:
+    from ..client.speech import Subtitle
 
 # 中文播报速度约每秒 4 个汉字，留出余量后用于预估分段长度
 CHARS_PER_SECOND = 4.0
@@ -314,6 +317,8 @@ def synthesize_script(
             finally:
                 wav_path.unlink(missing_ok=True)
         else:
+            from ..client.speech import t2a
+
             resp = t2a(group.text, model=model, voice_id=voice_id,
                        emotion=group.emotion or emotion,
                        speed=speed, subtitle_enable=subtitles)

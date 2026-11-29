@@ -35,16 +35,46 @@ UNIT_PRICE_PER_10K_CHARS = {
 # 每个音色首次用于合成时一次性收取的费用，单位：元 / 音色
 VOICE_FEE = 9.90
 
+# 视频档位：(模型, 输出分辨率) -> (单价元/秒, 最短请求秒数)
+# 最短请求秒数是官方接口约束，不是计费规则——H3 Max 单次最短 5 秒，其余 4 秒。
+# 按请求秒数计费，所以段时长落在这个下限以下时，报价要按下限算，否则会低估。
+VIDEO_TIERS: dict[tuple[str, str], tuple[float, int]] = {
+    ("MiniMax-H3", "768P"): (0.50, 4),
+    ("MiniMax-H3", "2K"): (0.80, 4),
+    ("MiniMax-H3-Highspeed", "480P"): (0.26, 4),
+    ("MiniMax-H3-Highspeed", "768P"): (0.40, 4),
+    ("MiniMax-H3-Lite", "480P"): (0.16, 4),
+    ("MiniMax-H3-Lite", "768P"): (0.26, 4),
+    ("MiniMax-H3-Max", "480P"): (0.33, 5),
+    ("MiniMax-H3-Max", "768P"): (0.50, 5),
+}
+
 # 视频单价，单位：元 / 秒，键为 (模型, 输出分辨率)
-VIDEO_PRICE_PER_SECOND = {
-    ("MiniMax-H3", "2K"): 0.80,
-    ("MiniMax-H3", "768P"): 0.50,
-    ("MiniMax-H3-Highspeed", "768P"): 0.40,
-    ("MiniMax-H3-Highspeed", "480P"): 0.26,
-    ("MiniMax-H3-Lite", "768P"): 0.26,
-    ("MiniMax-H3-Lite", "480P"): 0.16,
-    ("MiniMax-H3-Max", "768P"): 0.50,
-    ("MiniMax-H3-Max", "480P"): 0.33,
+VIDEO_PRICE_PER_SECOND = {key: price for key, (price, _) in VIDEO_TIERS.items()}
+
+# 各视频模型的定位说明，供选档位时摊给用户看。
+# 定位措辞取自官方接口文档，recommended 只标一个默认推荐。
+VIDEO_MODEL_INFO: dict[str, dict[str, object]] = {
+    "MiniMax-H3": {
+        "label": "H3 品质档",
+        "desc": "官方定位「适合高品质视频创作」，画质最好，唯一支持 2K",
+        "recommended": True,
+    },
+    "MiniMax-H3-Highspeed": {
+        "label": "H3 高速档",
+        "desc": "兼顾生成质量与速度，比品质档便宜",
+        "recommended": False,
+    },
+    "MiniMax-H3-Lite": {
+        "label": "H3 轻量档",
+        "desc": "最便宜，画质与细节最弱，适合先试效果",
+        "recommended": False,
+    },
+    "MiniMax-H3-Max": {
+        "label": "H3 极速档",
+        "desc": "生成最快，单次最短 5 秒（其余档位 4 秒）",
+        "recommended": False,
+    },
 }
 
 # 图像单价，单位：元 / 张
@@ -75,6 +105,14 @@ def estimate_video_cost(model: str, resolution: str, seconds: float) -> float:
     if price is None:
         raise KeyError(f"未知计价档位：{model} @ {resolution}")
     return seconds * price
+
+
+def video_tier_min_seconds(model: str, resolution: str) -> int:
+    """返回该档位的最短请求秒数；段时长不足时按这个下限计费。"""
+    tier = VIDEO_TIERS.get((model, resolution))
+    if tier is None:
+        raise KeyError(f"未知计价档位：{model} @ {resolution}")
+    return tier[1]
 
 
 def estimate_image_cost(count: int = 1) -> float:

@@ -21,7 +21,7 @@
 | [**repowiki-generator**](repowiki-generator/) | 为任意项目生成结构化 Wiki，帮助用户和 Agent 快速理解项目 | 项目文档、知识库、代码导览 | 「给这个项目生成 Wiki」「帮我整理项目文档」 | [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-repowiki-generator) |
 | [**free-ai-models**](free-ai-models/) | 搜罗全网可以免费使用的大模型（直接用 / 软件内置 / 平台免费额度） | 找免费 GPT/Claude/Gemini、找软件里能白嫖的模型、找永久免费 API | 「免费大模型」「GPT 免费吗」「Cursor 里哪个免费」「API 免费额度」 | — |
 | [**workbuddy-daily-credits**](workbuddy-daily-credits/) | WorkBuddy 成长中心每日积分领取、猫猫旅行和盲盒操作 | WorkBuddy 日常任务、积分管理 | 「领取每日积分」「帮我签到」「开盲盒」 | — |
-| [**wanfeng-digital-human**](wanfeng-digital-human/) | 把一段视频或一张照片变成 4–10 秒会说话的数字人短片。**零成本**：只扣软件积分，不填密钥、不绑支付；台词由模型用内置音色念出，可事后替换成自己的原声 | 数字人口播、不露脸出镜、照片说话、先花零成本试效果 | 「做个数字人视频」「让我的照片说话」「AI 替我说话」「做一条十秒口播」「用积分做数字人」 | — |
+| [**wanfeng-digital-human**](wanfeng-digital-human/) | 数字人视频，**两条路线任选**：路线一用软件自带积分生成 4–10 秒零成本短片（不填密钥、不绑支付、素材随手给都能玩）；路线二用 MiniMax H3 生成长视频，文稿或你自己的录音都能驱动口型，四个画质档位任选、按秒计费、**素材先体检再开工** | 数字人口播、不露脸出镜、照片说话、先花零成本试效果、要做长的数字人视频、用我自己的录音、用最好的画质 | 「做个数字人视频」「让我的照片说话」「AI 替我说话」「做一条十秒口播」「用积分做数字人」「生成长一点的数字人视频」「我有录音，用它驱动数字人」「用最好的画质生成数字人」 | — |
 | [**wanfeng-digital-human-pro**](wanfeng-digital-human-pro/) | **开源、不单独售卖的数字人开工前工作台**：长稿切段、参考素材体检、每段提示词排版。平台无关，主流程零 API 调用；产出 `segments.json`、分段提示词、素材清单和施工说明，不直接生成视频或音频。第三方平台生成费用另计 | 30 秒以上长口播开工前、跨平台批量做系列、生成前把素材和脚本列清楚 | 「帮我把稿子切成 <平台> 能用的分段」「数字人开工前需要准备哪些素材」「按 MiniMax 规范给我 prompt」 | — |
 | [**mograph**](mograph/) | 晚枫自动剪视频开源基础版：通用路径按内容生成口播包装；现有晚枫专用路径和封面示例继续作为基础体验保留。需要完整维护版、配套资产、持续更新与交付支持时，选择文末的旗舰开源版 mograph-pro | 口播视频包装、出镜科普、lower-third 数据卡、体验晚枫固定调性 | 「自动剪辑」「口播加动画」「给视频贴片」「上下左右弹卡」「加数据卡」「晚枫专用」 | [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-mograph) |
 | [**mograph-vlog**](mograph-vlog/) | 晚枫自动剪vlog：**素材先行的日常碎片 vlog 线**。只给一个装随手拍视频 / 照片的目录，AI 真看镜头（扫描时长 / 旋转 / 音轨 + 抽帧接触表）→ 选叙事形式 → 写第一人称旁白 → 排转场与丰富动效 → 先出几秒样片再出成片。**不要求口播视频、稿子、字幕、数字人或固定封面**；旁白不逐条念画面花字；可用本人既有克隆音色（加速只做一次并按实测时长回填）；画幅按发布平台单独排（视频号 9:16） | 出差 / 旅行 / 活动记录、日常随手拍、照片视频混剪、只想发视频号竖版 | 「把这些随手拍剪成vlog」「没有稿子只有视频和照片」「你先选形式，动画丰富一点」「先出5秒看转场」「用我的克隆声音配音」「只要竖版」 | — |
@@ -62,7 +62,7 @@ mp-saver
 - **[wanfeng-writing-partner](wanfeng-writing-partner/)** — 长文写作搭子：从选题到成稿 7 步全流程，含暖白插图、截图脱敏、图床上传与格式自检（不携带任何人的图床信息）
 - **[mp-saver](mp-saver/)** — 公众号文章保存器：v2.0 纯 HTTP 版 → MHTML 单文件，不登录、双击可看；v2.0 起只需 Python 标准库
 - **[knowledge-short-video](knowledge-short-video/)** — 短视频：覆盖 20+ 步骤，从口播稿到渲染产物
-- **[wanfeng-digital-human](wanfeng-digital-human/)** — 数字人（零成本）：一段素材 + 一句话，出 4–10 秒会说话的短片，只扣软件积分，模型念台词、可换原声
+- **[wanfeng-digital-human](wanfeng-digital-human/)** — 数字人，两条路线：零成本短片（4–10 秒，只扣软件积分）或 MiniMax H3 长视频（文稿 / 自带录音驱动口型，四个画质档位任选，素材先体检）
 - **[wanfeng-digital-human-pro](wanfeng-digital-human-pro/)** — 开源数字人 Pro：开工前的本地工作台，把长稿切段 + 素材体检 + 每段提示词，产出平台施工图；不单独售卖，第三方生成费用另计
 - **[mograph](mograph/)** — 晚枫自动剪视频开源基础版：真人已出镜的视频 + 口播稿 → 按讲话内容在四周弹卡，保留现有晚枫路径与封面示例
 - **[mograph-vlog](mograph-vlog/)** — 晚枫自动剪vlog：随手拍的视频 / 照片目录 → AI 看素材选形式、写第一人称旁白、排转场与动效，先出几秒样片；不需要口播或稿子
@@ -91,6 +91,8 @@ mp-saver
 | 长文要配图 / 截图脱敏 / 传图床 / 发布前查格式 | [wanfeng-writing-partner](wanfeng-writing-partner/) |
 | 我想做短视频，怎么起步？ | [knowledge-short-video](knowledge-short-video/) |
 | 我想零成本试一条会说话的数字人短片 | [wanfeng-digital-human](wanfeng-digital-human/) |
+| 我要一条长一点的数字人视频，或者用我自己的录音驱动口型 | [wanfeng-digital-human](wanfeng-digital-human/) |
+| 我要用最好的画质生成数字人，能接受多花点钱 | [wanfeng-digital-human](wanfeng-digital-human/) |
 | 30 秒以上的口播长稿开工前，先把分段、素材、提示词准备好 | [wanfeng-digital-human-pro](wanfeng-digital-human-pro/) |
 | 我想搭个博客 / 个人站 | [personal-website-builder](personal-website-builder/) |
 | 我想把代码推到 GitHub | [opensource-housekeeper](opensource-housekeeper/) |
@@ -243,7 +245,7 @@ skills/<skill-name>/
 | doc-speedreader（晚枫速读侠） | ✅ v1.0.0 已上架（frontmatter 已按 WorkBuddy 开放平台标准补齐：display_name / display_name_en / description_zh / description_en / author / examples；reference/ 已改名 references/） | 2026-11-17 |
 | repowiki-generator（晚枫知识库） | ✅ v1.0.0 可用（frontmatter 已按 WorkBuddy 开放平台标准补齐：display_name / display_name_en / description_zh / description_en / author / examples） | 2026-11-17 |
 | free-ai-models | ✅ v1 稳定 | 2026-07-12 |
-| wanfeng-digital-human（晚枫数字人） | ✅ v2.0 可用（只走软件积分，零成本、4–10 秒，无需密钥；frontmatter 已按 WorkBuddy 开放平台标准补齐：display_name / display_name_en / description_zh / description_en / author / examples） | 2026-11-17 |
+| wanfeng-digital-human（晚枫数字人） | ✅ v2.2.0 档位与素材双加固（次版本）：v2.1.0 的两条路线分流保持不变，本版把**路线二的钱花得更明白**——①**形象素材先体检**：脚本每次运行先查 MiniMax 官方硬性限制（图片格式/宽高 256–5760/宽高比 0.4–2.5/体积 ≤30MB；视频 mp4·mov、H.264·H.265、帧率 23.976–60、**总时长 ≤15s**、体积 ≤50MB），不达标直接拦下并给 ffmpeg 修复命令，不进入报价；②**画质档位摊开给用户选**：H3 品质档（★默认，768P/2K，0.50/0.80 元/秒）、H3 高速档、H3 轻量档、H3 极速档，报价输出整张档位表并标注当前选择，默认从 Lite 改为画质最好的 `MiniMax-H3`；③**声音后端二选一**：`minimax`（默认，自然，按字符计费）/ `local`（本机 Ming 克隆，0 元但**说明语气机械**），本机后端缺 `MING_TTS_*` 配置在报价阶段即报出。④修正 **H3 Max 单次最短 5 秒**（其余档位 4 秒）的计费下限，此前会低估。新增 `pricing.VIDEO_TIERS` / `VIDEO_MODEL_INFO` 档位元数据（engine/ 与 Pro 同步，mograph-pro 那份仍是带哈希校验的独立快照，未同步）；`references/h3-longform.md` 扩为 12 节（新增素材规格、声音后端、画质档位三章）；SKILL.md 路线二执行说明由 5 步扩为 7 步，红线由 7 条扩为 11 条 | 2026-11-29 |
 | wanfeng-digital-human-pro（晚枫数字人-Pro） | ✅ v3.0.0 定位收窄（主版本 breaking）：从「三后端×两语音的完整生产线」改为**平台无关的数字人施工图生成器**——只做切段、素材体检、每段提示词排版三件事，零 API 调用，不再交付 mp4 / mp3 / srt / `talking.mp4`。v2 遗留代码（`engine/`、`init_workspace.py`、`preflight.py`、`env.example`）**保留不删**，见 `references/legacy-integration.md`；references/ 重写为 `platform-notes / material-prep / delivery-spec / legacy-integration` 4 份新档 + 精简 `troubleshooting.md`，删除 `setup / engines / cost-and-delivery` 3 份旧档；frontmatter 已按 WorkBuddy 上架标准补齐 | 2026-11-19 |
 | mograph（晚枫自动剪视频） | ✅ v1.3.3 **纯体验版（免费）**：新增**第一步「素材来源与口播稿」**（原 Step 0 的 7 开关顺延为 Step 0.1）——运行时第一件事只问素材来源，A. 我有口播视频 / B. 我没有或不懂什么是口播视频；选 B 或用户没稿时**直接调用内置默认口播稿** `templates/default-script.md`（8 句约 40 秒：「大家好我是程序员晚枫」+ 自我介绍 + 说明这是普通版效果 + 引导去 WorkBuddy 搜「晚枫自动剪视频-Pro」），**不重新生成、不改写、不联网找稿**；该稿同时是演示稿（留「8 张卡 / 26% / 对比 / 首先其次最后 / Python」），实测 `make_spec.py` 自动命中 5–7 张卡，覆盖率不足 40% 时按 Step 3 补卡。前置条件与 frontmatter 三描述同步补默认稿说明；诚实边界写死：体验版不生成视频，无源媒体时先出分镜与动效效果（Step 1–4 离线可跑）再请用户给视频/音频。上游沿用 v1.3.2 的「3 条真片对照」开场与 Python zipfile 打包器 | 2026-11-25 |
 | mograph-pro（晚枫自动剪视频-Pro） | ✅ **开源版（MIT-0）**：**v1.6.0 新增「视频内品牌 logo 自动采集」（Step A2-2）** —— 口播里提到品牌名（GLM / MiniMax / WorkBuddy…）就自动取该品牌的**官方 logo** 用进成片：`brand_scan.py` 离线扫候选 → `brand_logo.py` 扒官网取件（SVG 转 PNG / 去白底 / 裁留白 / 登记台账）→ 品牌角标 / 品牌卡 / 片尾聚合三档上屏；新增 **W26**（提到才上、三关准确、每片 ≤3 次、官方源取不到就退纯文字，不拿近似 logo 硬凑），规范见 `brand-logo.md`。此前：v1.5.0 日常碎片 vlog 分支移出、独立为 `mograph-vlog`；v1.3.0 起有 **W24「说什么出什么」**、**W25「宽屏可选」**、动画优先两阶段支线、**Step I 小绿书贴图**、W22 圆头多帧包络实测。**W1–W26 共 26 条硬规则**、22 条踩坑。数字人真实人脸/口型/云端效果、品牌 logo 上屏的成片效果待实跑验收 | 2026-11-27 |
