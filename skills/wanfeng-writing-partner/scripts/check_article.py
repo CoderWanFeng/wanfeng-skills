@@ -17,9 +17,10 @@
 检查项（对齐 SKILL.md 第 7 步与 references/viral-patterns.md）：
     - frontmatter 五字段（title/date/tags/categories/cover）齐全
     - 标题字数（建议 18–32，硬上限 36）、含具体数字或产品名
-    - 正文汉字数（1500–4000）
+    - 正文汉字数（≥1500，只判下限，不设上限）
     - 主体 ## 小节数量（按类型上限，不再一刀切 ≤3）
     - 代码围栏 ``` 成对
+    - 代码块语言标注（每处 ``` 后必须有类型；text/txt/plaintext 不推荐）
     - 图片为 http(s) 直链、无占位符
     - 参考链接数量与格式（按类型）
     - 固定 Slogan（合作 / 身份公告类可省略）
@@ -63,6 +64,12 @@ EMPATHY_WORDS = (
 
 # 正文里的 markdown 链接（排除图片 ![...]）；只用于「链接位置格式」提醒
 LINK_RE = re.compile(r"(?<!\!)\[[^\]]+\]\((https?://[^)]+)\)")
+
+# 代码围栏行：开头可选缩进，``` 后跟语言标识（可为空）
+CODE_FENCE_RE = re.compile(r"^\s*(`{3,})\s*(\S*)\s*$")
+
+# 写清楚「是文本」但发布工具高亮词表不认的语言，容易被渲染器拦截
+PSEUDO_LANGS = ("text", "txt", "plaintext", "none")
 
 
 def add(level, msg):
@@ -135,14 +142,14 @@ def check(title, fm, body, atype):
     if re.search(r"揭秘|震惊|不看后悔|深度解析|万字长文", t):
         add(WARN, "标题含空洞词，实证 P1 建议改成利益前置")
 
-    # ---- 正文汉字数 ----
+    # ---- 正文汉字数（只判下限，不设上限）----
+    # 口径：只数中日韩汉字，不含标点 / 英文 / 数字 / 链接 URL / Markdown 符号。
+    # 不设上限：篇幅由内容需要决定，不因为字数多而提醒缩减。
     chars = cn_count(body)
     if chars < 1500:
         add(WARN, f"正文 {chars} 汉字，少于建议下限 1500")
-    elif chars > 4000:
-        add(WARN, f"正文 {chars} 汉字，超过建议上限 4000")
     else:
-        add(OK, f"正文 {chars} 汉字，篇幅合规")
+        add(OK, f"正文 {chars} 汉字，达到下限（不设上限）")
 
     # ---- 主体 ## 小节（按类型） ----
     h2 = re.findall(r"^##\s+(.*)$", body, re.MULTILINE)
@@ -159,6 +166,9 @@ def check(title, fm, body, atype):
         add(FAIL, f"代码围栏 ``` 出现 {fences} 次（奇数），未配对")
     else:
         add(OK, "代码围栏成对")
+
+    # ---- 代码块语言标注 ----
+    check_code_langs(body)
 
     # ---- 图片链接 ----
     imgs = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", body)
@@ -261,6 +271,47 @@ def check(title, fm, body, atype):
 
     # ---- 链接位置格式（用户指定，只 WARN） ----
     check_link_position(body)
+
+
+def check_code_langs(body):
+    """代码块必须标语言类型（对齐 writing-guide.md §6.10）。
+
+    裸 ``` 会让发布工具无法高亮甚至直接报错；text/txt/plaintext 不在高亮词表里，
+    同样可能被拦截，统一提醒改成 markdown。
+    """
+    blocks = []  # (行号, 语言)
+    in_block = False
+    for i, line in enumerate(body.splitlines(), 1):
+        m = CODE_FENCE_RE.match(line)
+        if not m:
+            continue
+        if in_block:
+            in_block = False
+        else:
+            in_block = True
+            blocks.append((i, m.group(2)))
+
+    if not blocks:
+        return
+
+    missing = [(idx, ln) for idx, (ln, lang) in enumerate(blocks, 1) if not lang]
+    if missing:
+        idx, ln = missing[0]
+        add(FAIL, "第 %d 处代码块未设置语言（第 %d 行），"
+            "请在 ``` 后补上类型（bash / python / json / yaml / markdown）"
+            % (idx, ln))
+        if len(missing) > 1:
+            add(WARN, "另有 %d 处代码块同样没写语言类型" % (len(missing) - 1))
+    else:
+        add(OK, "%d 处代码块均已标注语言类型" % len(blocks))
+
+    pseudo = [(idx, ln, lang) for idx, (ln, lang) in enumerate(blocks, 1)
+              if lang.lower() in PSEUDO_LANGS]
+    if pseudo:
+        idx, ln, lang = pseudo[0]
+        add(WARN, "第 %d 处代码块用了 `%s`（第 %d 行），"
+            "发布工具的高亮词表不认这类语言，建议改成 `markdown`"
+            % (idx, lang, ln))
 
 
 def check_link_position(body):

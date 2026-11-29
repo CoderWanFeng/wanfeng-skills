@@ -5,7 +5,7 @@ display_name_en: WanFeng Writing Partner
 description: 晚枫写作搭子：把热点事件、官方文档或产品体验变成一篇可以直接发布的中文长文。覆盖全流程——事实核验、按文章类型搭结构、利益前置标题、主动亮短板的反公关写法、配图（暖白插图 + 网页截图）、图床上传、链接位置格式与分类型发布前检查。写法来自 4 篇高互动实证文章归纳。触发词：「写篇文章」「帮我写教程」「这个产品写个评测」「把这篇改写成文章」「起个标题」「配图怎么做」「上传图床」。
 description_zh: "把任何 AI 热点、产品体验或官方资料，变成一篇可以直接复制到公众号的 Markdown 长文。7 步走完全流程：事实核验、按类型搭结构、利益前置标题、主动亮短板、配图（暖白插图和网页截图）、图床上传、链接位置格式和分类型格式检查。写法来自 4 篇高互动实证文章归纳。"
 description_en: "Turn any AI news, product experience, or official document into a publish-ready Chinese long-form article. Full 7-step pipeline: fact verification, type-aware structure, benefit-first headlines, honest limitation disclosure, illustrations (warm-style + web screenshots), image hosting, position-aware link formatting, and type-aware pre-publish checks. Patterns distilled from 4 high-engagement published articles."
-version: 1.2.1
+version: 1.3.0
 author: 晚枫工作室
 examples_zh:
 - "帮我用 WorkBuddy 新功能写篇公众号文章"
@@ -21,7 +21,7 @@ examples_en:
 
 > **它替你解决的事**：从「看到一个 AI 热点/产品，想写一篇公众号文章」到「本地有一份可以直接复制进编辑器的 Markdown 成稿」，中间所有步骤——查资料、起标题、搭结构、做配图、传图床、检查格式——它都带你走一遍。
 >
-> **你会拿到**：一篇 1500–4000 字的中文长文 Markdown 文件，包含 frontmatter、正文、配图外链、参考链接和结尾。
+> **你会拿到**：一篇正文 ≥ 1500 汉字的中文长文 Markdown 文件，**不设字数上限**，包含 frontmatter、正文、配图外链、参考链接和结尾。字数按正文汉字数算（不含标点、英文、数字、链接 URL 与 Markdown 符号），篇幅由内容需要决定，不为了凑数删内容。
 >
 > **这套方法来自晚枫实际在用的流程 + 4 篇高互动实证文章的写法归纳**，不是理论框架。
 > **动笔前先判文章类型**（科普 / 教程 / 产品发布 / 免费福利 / 合作公告），不同类型用不同结构 —— 见 [references/viral-patterns.md](references/viral-patterns.md)。
@@ -246,7 +246,7 @@ picgo -c /你的配置路径/config.json upload /完整路径/图片.jpg
 逐项确认（**标 ⭐ 的按文章类型判断，不是一刀切**）：
 
 - [ ] 标题 18–32 字（硬上限 36），含**具体数字 + 产品名**，前 15 字把利益说完
-- [ ] 正文 1500–4000 字
+- [ ] 正文 ≥ 1500 汉字（只判下限、不设上限；字数提醒属酌情项，**不得据此删减内容**）
 - [ ] ⭐ 主体 `##` 数符合所选类型上限（科普 ≤3 / 教程 ≤6 / 发布 ≤8 / 福利 ≤5 / 公告 ≤4）
 - [ ] ⭐ 科普类才有「讲透 AI 原理」段；教程 / 发布 / 福利 / 公告类不硬塞
 - [ ] **至少 1 处主动亮短板**，且位于读者做决策之前
@@ -261,7 +261,7 @@ picgo -c /你的配置路径/config.json upload /完整路径/图片.jpg
 - [ ] 链接按位置包装：单独成段用 `> 引用块`，嵌入正文用英文引号 `"` 包住
 - [ ] ⭐ 参考链接：科普 / 评测 / 福利类 ≥ 3 条；纯教程 / 公告类不强求
 - [ ] ⭐ 结尾 Slogan：教程 / 福利 / 发布类一字不差；合作公告类可省略
-- [ ] 代码围栏配对（` ``` ` 数量为偶数）
+- [ ] 代码围栏配对（` ``` ` 数量为偶数），且**每处代码块都标了语言类型**（`bash` / `python` / `json` / `yaml` / `markdown`）——不写裸 ` ``` `，也不用 `text` / `txt` / `plaintext`（发布工具的高亮词表不认，会被拦截）
 
 用 `scripts/check_article.py --type <类型> <文章.md>` 自动检查大部分项；`--type auto` 自动推断类型。
 
