@@ -1,4 +1,8 @@
-"""MiniMax 开放平台客户端：语音、图像、视频、文件。"""
+"""MiniMax 开放平台客户端：视频、文件。
+
+只保留生成视频必需的模块。语音合成、图像生成这些与「数字人出片」无关的能力
+已随口播部分一起移除。
+"""
 
 from .base import (
     API_BASE,
@@ -11,8 +15,6 @@ from .base import (
     route_label,
 )
 from .files import mm_ref, upload_file
-from .image import download_image, generate_image
-from .speech import T2AResult, clone_voice, list_voices, t2a
 from .video import (
     content_item_audio,
     content_item_image,
@@ -28,25 +30,19 @@ __all__ = [
     "API_BASE",
     "ROUTES",
     "MiniMaxError",
-    "T2AResult",
     "api_base",
     "api_key",
-    "clone_voice",
     "content_item_audio",
     "content_item_image",
     "content_item_text",
     "content_item_video",
     "create_video_task",
-    "download_image",
     "download_video",
-    "generate_image",
     "get_video_task",
-    "list_voices",
     "load_env_file",
     "minimax_route",
     "mm_ref",
     "route_label",
-    "t2a",
     "upload_file",
     "wait_video_task",
 ]

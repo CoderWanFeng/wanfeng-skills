@@ -42,6 +42,8 @@ git clone https://atomgit.com/CoderWanFeng1/wanfeng-skills.git
 | 「我想搭一个个人博客」 | personal-website-builder |
 | 「我想学 XX 这个开源项目怎么用」 | opensource-housekeeper |
 | 「这条口播视频帮我自动剪辑，加点动效卡」 | mograph |
+| 「这里只有我随手拍的视频和照片，帮我剪成一条 vlog」 | mograph-vlog |
+| 「分析一下账号后台数据，看看什么选题最涨粉」 | wanfeng-hit-ops |
 | 「这个选题做一条不出镜的 MG 短视频，横屏」 | ai-style-video |
 | 「不登录把这篇公众号文章存下来」 | mp-saver |
 
@@ -76,10 +78,10 @@ git clone https://atomgit.com/CoderWanFeng1/wanfeng-skills.git
 | [ai-style-video](skills/ai-style-video/) | 晚枫AI动画：一句话生成 MG 短视频，8 风格 × 6 画幅 × 3 配音档，全程零付费 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-ai-style-video) |
 | [wanfeng-ai-model](skills/wanfeng-ai-model/) | 晚枫模特换装：模特图 + 服装图 → 分步确认参数，自动换装、生成卡点音乐、合成 9:16 短片并逐帧质检（生成前确认积分） |
 | [mograph](skills/mograph/) | 晚枫自动剪视频：给真人口播视频按讲话内容定时弹出字卡 / 数据 / 图表并渲染成片 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-mograph) |
-| [mograph-pro（旗舰开源版）](skills/mograph-pro/) | 真人剪辑 / 文稿生成数字人 A/B 混剪的完整维护版（成片 + 封面），含配套资产与持续更新；源码、文档、引擎全部开源（MIT-0） |
+| [mograph-pro（旗舰开源版）](skills/mograph-pro/) | 真人口播 / 文稿生成数字人两条线的完整成片打法：语义分镜、逐帧动效、宽屏可选、品牌 logo 自动采集、响度归一、封面换皮；源码、文档、引擎全部开源（MIT-0） |
 | [mograph-vlog（晚枫自动剪vlog）](skills/mograph-vlog/) | 日常碎片 vlog：只给随手拍的视频 / 照片目录，AI 看素材、选形式、写第一人称旁白、排转场与动效，先出几秒样片再成片；不需要口播、稿子或数字人 |
-| [wanfeng-digital-human](skills/wanfeng-digital-human/) | 一段视频 / 一张照片 → 4–10 秒会说话的数字人短片，零成本（只扣软件积分）[👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-digital-human) |
-| [wanfeng-digital-human-pro](skills/wanfeng-digital-human-pro/) | 开源 Pro：30 秒以上长稿的切段、素材体检与平台提示词施工图，不单独售卖（第三方平台费用另计） |
+| [wanfeng-digital-human](skills/wanfeng-digital-human/) | 数字人两条路：4–10 秒短片零成本（只扣软件积分）；或用 MiniMax H3 生成长视频，文稿 / 自有录音驱动口型、四档画质按秒计费 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-digital-human) |
+| [wanfeng-digital-human-pro](skills/wanfeng-digital-human-pro/) | 开源 Pro：一次对接八家平台（可灵 / Vidu / HeyGen / D-ID / 百炼万相 / 火山 / MiniMax / ComfyUI）直接调官方 API 出数字人，本地先体检素材与报价，不单独售卖（第三方平台费用另计） |
 
 ### 🌐 建站与开源
 
@@ -108,6 +110,7 @@ Skill 之间相互独立，但串起来就是完整生产线：
 图文线   [选题雷达/AIHOT] → [wanfeng-writing-partner] 写长文（含配图/图床）→ 发布
 短视频线  [选题] → [knowledge-short-video] 出镜片 / [ai-style-video] 不出镜 MG 片 → 发布
 口播包装  已拍口播视频 + 讲稿 → [mograph] 弹卡动效成片 → [cover-hero] 同视觉封面
+vlog 线   随手拍视频 / 照片目录 → [mograph-vlog] 选形式 + 写旁白 + 排转场 → 出片
 存档线    [mp-saver] 公众号文章 → MHTML → [doc-speedreader] 转 Markdown → 喂 LLM
 建站线    [personal-website-builder] 建站 → [opensource-housekeeper] 推 GitHub
 数据线    [wanfeng-hit-ops] 后台数据 → 爆款归因 → 月度报告 → 下期选题实验 → 回到选题

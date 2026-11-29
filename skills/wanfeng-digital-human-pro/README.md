@@ -1,40 +1,35 @@
 # 晚枫数字人-Pro
 
-数字人**开工前的本地工作台**：把一份口播稿切成任何数字人平台都能直接开工的分段脚本——台词切段、参考素材体检、每段提示词排版。
+多平台数字人生成。**选平台 → 本地体检 → 报价 → 调官方 API → 出片**。
 
-**开源、不单独售卖。**「Pro」只表示长稿准备能力，不代表付费或自动出片。
+**开源、不单独售卖。**「Pro」表示多平台适配能力，不代表付费。
 
-**v3 主流程不调用任何数字人平台 API**，产出是文本与 JSON 的施工图。你在哪家平台做就用哪家：MiniMax / 可灵 / Vidu / HeyGen / D-ID / 万相 / 智影 / 火山 / 自托管 ComfyUI 都行。
-
-只要一条 4–10 秒、零成本、不折腾外部接口的短片，用同目录的「晚枫数字人」（免费）。数字人画面已经在平台生成好、接下来加动效做成成片，接「晚枫自动剪视频 Pro」。
+只要一条 4–10 秒、零成本、不折腾外部接口的短片，用同目录的「晚枫数字人」（免费）。
+数字人画面生成好之后，接下来加动效做包装，接「晚枫自动剪视频 Pro」。
 
 ## 它交付什么
 
 | 交付 | 说明 |
 | --- | --- |
-| `segments.json` | 分段脚本：段号 / 台词 / 预计秒数 / 情绪 / 场景 / 参考素材路径 |
-| `prompts/seg_XXX.txt` | 每段独立提示词，按目标平台模板填 |
-| `asset-checklist.md` | 素材体检清单：已到位 ✅ / 缺失 ⚠️ / 建议替换 🔄 |
-| `README-for-platform.md` | 复制到平台后台即可开工的施工说明 |
+| `digital.mp4` | 真实生成的数字人成片，已下载到本地 |
+| 体检与报价记录 | 素材是否达标、要花多少钱、平台限制提醒 |
 
-**不交付**：mp4、mp3、srt、A-roll 拼接片。这些要么是数字人平台自己的产物，要么是后期（「晚枫自动剪视频 Pro」）的输入。
+**不交付**：分段脚本、提示词文件、剪辑包装——写稿与配音那套由别的 skill 实现，剪辑包装交给「晚枫自动剪视频 Pro」。
 
-## 平台怎么选
+## 支持的平台
 
-本 skill 只列差异，不代你做决定：
-
-| 平台 | 建议单段上限 | 需要的参考素材 | Prompt 风格 | 参考 |
+| 平台 | 接受什么 | 素材怎么传 | 单段上限 | 大致计费 |
 | --- | --- | --- | --- | --- |
-| MiniMax H3 | ≤ 10 秒 | 正脸参考 + 参考音频（可选，克隆音色） | 自然语言长句 | `platform-notes.md` |
-| 可灵 Kling | ≤ 10 秒 | 正脸参考 | 自然语言 + 关键词 | 同上 |
-| Vidu | ≤ 8 秒 | 正脸参考 | 自然语言 | 同上 |
-| HeyGen | 无硬切段 | 正面照 + 半身照 + 音频 | 结构化字段 | 同上 |
-| D-ID | ≤ 30 秒 | 正脸照 + 音频 | 结构化字段 | 同上 |
-| 万相 / 智影 / 火山 | 各家产品不同 | 正脸 + 音频 | 后台向导 | 同上 |
-| 自托管 ComfyUI | 由工作流决定 | 正脸 + 参考音频 | 工作流节点参数 | `legacy-integration.md` |
-| 通用 | 6 秒 | 正脸 + 参考音频 | 六要素模板 | 拿不准就走这条 |
+| MiniMax H3 | 音频驱动口型 | 图片/视频 + 音频 | ≤ 15 秒 | 0.16–0.80 元/秒 |
+| 可灵 Kling | 音频驱动口型 | 图片 + 音频，base64 | ≤ 300 秒 | 0.056 / 0.112 美元/秒 |
+| Vidu | 音频或文本 | 图片 base64 或 URL | ≤ 300 秒 | 0.03125 元/秒 |
+| HeyGen | 音频驱动口型 | 图片 + 音频 | ≤ 600 秒 | 按 credit，单价需登录控制台 |
+| D-ID | 音频或文本 | **仅公网 URL** | ≤ 600 秒 | 订阅制折算分钟数 |
+| 阿里云百炼 万相 | 音频驱动口型 | **仅公网 URL** | < 20 秒 | 0.5 / 0.9 元/秒 |
+| 火山引擎 | 音频驱动口型 | 图片 base64 + 音频 URL | ≤ 300 秒 | 官方价需登录 |
+| ComfyUI 自托管 | 由工作流决定 | multipart 上传 | 由工作流决定 | 无平台费 |
 
-字段名、素材规格、单段上限都会随各家平台版本迭代变化。**上表是方向性参考**，最终一定以平台官方文档为准。
+字段名、素材规格、单段上限都会随各家平台版本迭代变化。**上表是方向性参考**，最终以平台官方文档为准。
 
 **通用视频大模型（Sora / Veo / Runway / PixVerse 通用档）不做数字人**：它们不接受参考音频，做不了口型。生成的素材只能当 B-roll 用。
 
@@ -42,72 +37,70 @@
 
 ```
 wanfeng-digital-human-pro/
-├── SKILL.md                    主流程：S0 起手 → S4 交付 + 铁律
+├── SKILL.md                    主流程：S0 起手 → S5 交付 + 铁律
 ├── references/
-│   ├── script-writing.md       文稿写法、双括号、9 种情绪、正反例
-│   ├── platform-notes.md       各家平台差异对照（素材/长度/字段/风格）
-│   ├── material-prep.md        素材准备与本地体检方法
-│   ├── delivery-spec.md        施工图三件套的字段规范与验收清单
-│   ├── troubleshooting.md      切段与素材相关踩坑
-│   ├── visual-style.md         B-roll 素材与封面视觉约定
-│   └── legacy-integration.md   v2.x 遗留：直连 MiniMax / 自托管 / 积分对齐
-├── scripts/                    v2.x 遗留（init_workspace.py / preflight.py）
+│   ├── platform-notes.md       平台选型决策与硬性限制速查
+│   ├── platform-apis.md        各平台完整接口规格（端点、字段、计费、错误码）
+│   ├── material-prep.md        素材要求与本地体检方法
+│   ├── delivery-spec.md        交付规格与验收清单
+│   └── troubleshooting.md      踩坑速查
+├── scripts/
+│   ├── make_digital.py         主入口：体检 → 报价 → 生成
+│   ├── preflight.py            开工前体检（零调用、零费用）
+│   └── init_workspace.py       初始化工作区
 ├── templates/
-│   ├── script-template.txt     可直接改的示例稿
-│   ├── env.example             v2.x 遗留（如需跑老路径）
-│   ├── job-record.md           v2.x 遗留任务卡
+│   ├── env.example             全部平台的密钥变量名
+│   ├── job-record.md           任务卡模板
 │   └── market-frontmatter.yaml 上市场时用的完整 frontmatter
-├── engine/                     生产引擎（含 MiniMax / 本地 Ming / ComfyUI H3 / 积分对齐）
-└── requirements.txt            v2.x 遗留
+├── engine/                     平台适配层与本地媒体处理
+└── requirements.txt            Python 依赖
 ```
-
-`engine/`、`scripts/`、`templates/env.example`、`requirements.txt` 是 **v2.0.1 及之前**的完整调用流水线，**代码保留不删**但不再作为 v3 主流程。要跑老路径见 `references/legacy-integration.md`。
 
 ## 5 分钟上手
 
 ```bash
-# 1. 建工作目录（不装依赖、不写 Key、不发网络请求）
-mkdir -p digital-human-work/{input,prompts}
-cp 你的稿子.txt digital-human-work/input/script.txt
+# 1. 建工作区（不装依赖、不写 Key、不发网络请求）
+python3 scripts/init_workspace.py --target ./digital-human-work \
+  --platform vidu --persona 你的正脸照.jpg --audio 你的录音.mp3
 
-# 2. 打开对话，把稿子与目标平台告诉技能
-#    例："我要用 MiniMax 做数字人，帮我把这份稿子切段、素材列一下、每段写好提示词"
+# 2. 编辑 digital-human-work/.env，填入该平台的密钥
+#    chmod 600 digital-human-work/.env
 
-# 3. 技能按 S0–S4 出四份文件到工作目录，全程零 API 调用
+# 3. 体检（零调用、零费用）
+python3 scripts/preflight.py --root ./digital-human-work --platform vidu
 
-# 4. 打开目标平台后台，按 README-for-platform.md 施工
+# 4. 报价预览（零调用、零费用）
+python3 scripts/make_digital.py --platform vidu \
+  --persona digital-human-work/input/persona/你的正脸照.jpg \
+  --audio digital-human-work/input/audio/你的录音.mp3
+
+# 5. 确认费用后再真正生成
+python3 scripts/make_digital.py --platform vidu \
+  --persona ... --audio ... --run
 ```
 
 ## 典型用法
 
 | 场景 | 怎么走 | 花费 |
 | --- | --- | --- |
-| 只想把长稿切成 8–10 段可用短稿 | S1 单跑 | 0 |
-| 已知目标平台，要提示词 + 素材清单 | S0–S4 全跑 | 0 |
-| 平台还没定，先看看素材齐不齐 | S0 选「通用」+ S2 | 0 |
-| 换平台复用切段结果 | 只重跑 S3 | 0 |
-
-## 与旧版 v2.0.1 的差别
-
-- **v2.0.1**：把 MiniMax 云端、自托管 ComfyUI、软件积分三种后端串成一条 S0–S7 流水线，产出 mp4 + mp3 + `a_roll.srt` + `talking.mp4`。
-- **v3.0.0**：不再做生成。engine/ 与旧脚本作为遗留代码保留在包内，但主流程不再经过它。要跑老路径见 `references/legacy-integration.md`。
-
-因为交付契约变了（不再出 mp4），主版本号从 2 升到 3。**没有代码删除**，只有文档重定位。
+| 先看看素材齐不齐、平台合不合适 | S0 + S2 | 0 |
+| 只想知道要花多少钱 | S0 + S3 | 0 |
+| 确认成本后出一条片 | S0 → S5 | 按平台计费 |
+| 先试一段再决定跑全片 | 加 `--limit-segments 1` | 只付一段 |
 
 ## 安全边界
 
-- **v3 主流程零 API 调用**：不发起任何网络请求，不装依赖，不写 Key；v2 遗留引擎只有用户明确选择旧路径时才使用。
-- 用户素材留在本地。体检只读文件属性（`ffprobe` / `sips`），不上传。
-- v2 遗留的 `.env`、`init_workspace.py`、`preflight.py` 已降级为可选，v3 主流程不使用它们。
-- 包内不携带任何 API Key、音色 ID、本人视频、录音、历史产物、绝对路径。
+- **报价与体检阶段零 API 调用**：不发起任何网络请求，不装依赖。
+- 用户素材留在本地。体检只读文件属性（`ffprobe`），不上传。
+- 包内不携带任何 API Key、本人视频、录音、历史产物、绝对路径。
+- 生成后立即把成片下载到本地——平台链接最短 1 小时就过期。
 
 ## 已知限制
 
-- **不生成数字人画面**。所有出镜段仍需在目标平台里点生成。
-- **不生成配音**。参考音频只用于素材体检与克隆音色提示。
-- **不做 A-roll 拼接、不加字幕、不做 B-roll**。后期请接「晚枫自动剪视频 Pro」。
-- 各家平台的字段名与限制会随时变，`platform-notes.md` 是方向性参考，最终以平台文档为准。
+- **不写稿、不配音、不做剪辑包装**。口播那套由别的 skill 实现。
+- 部分平台只收公网 URL，素材要先传到对象存储。
+- 部分平台的官方单价需登录控制台查看，报价里会明确标注「估算，以平台账单为准」，不猜价格。
 
 ## 版本
 
-3.0.0 · 晚枫工作室
+4.0.0 · 晚枫工作室

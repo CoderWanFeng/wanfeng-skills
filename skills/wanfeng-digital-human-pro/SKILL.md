@@ -1,116 +1,138 @@
 ---
 name: wanfeng-digital-human-pro
-description: AI 数字人**开工前的本地工作台**：把一份口播长稿切成任何数字人平台都能直接开工的分段脚本——台词切段、参考素材体检、每段提示词排版。平台无关，不代你调用 MiniMax / 可灵 / Vidu / HeyGen / D-ID / 万相 / 智影 / 火山 / 自托管 ComfyUI，产出是文本与 JSON 的施工图。当用户说「帮我把稿子切成 <平台> 能用的分段」「数字人开工前需要准备哪些素材」「按 MiniMax 规范给我 prompt」「批量给每段写好提示词」「我在做系列口播，先把素材和脚本对齐」时使用。适合自媒体做系列口播、批量产内容前的准备工作；不生成 mp4、不做 A-roll 拼接、不加字幕，出片交给平台，剪辑交给「晚枫自动剪视频 Pro」。只要一条 4–10 秒的零成本短片，用「晚枫数字人」。
-allowed-tools: Bash, Read, Write, Edit, AskUserQuestion
+display_name: 晚枫数字人-Pro
+display_name_en: WanFeng Digital Human Pro
+description: AI 数字人视频生成，**一次对接多家平台直接出片**。内置可灵 Kling、Vidu、HeyGen、D-ID、阿里云百炼万相、火山引擎、MiniMax H3、ComfyUI 自托管八家平台适配器——用户选平台、填该平台的 Key，本地先做素材体检与费用报价，确认后才调官方 API 生成并拼成一条 mp4。当用户说「做个数字人视频」「用可灵生成数字人」「Vidu 出数字人」「HeyGen 数字人」「百炼万相数字人」「火山数字人」「照片生成会说话的视频」「用我的录音驱动数字人」「数字人平台对比」「数字人多少钱」时使用。素材不达标会在花钱之前拦下来；只做「让一个人物形象把你给的内容说出来」这一件事，写稿、配音、剪辑包装交给别的 skill。要 4–10 秒零成本短片用「晚枫数字人」；成片要加动效卡做包装，交给「晚枫自动剪视频 Pro」。
+description_zh: "AI 数字人视频生成，一次对接多家平台直接出片。可灵、Vidu、HeyGen、D-ID、阿里云百炼、火山引擎、MiniMax、ComfyUI 八家平台适配器，先本地体检素材与报价，确认后才调官方 API 生成成片。"
+description_en: "Generate digital human videos across eight platforms — Kling, Vidu, HeyGen, D-ID, Alibaba Wanxiang, Volcengine, MiniMax and self-hosted ComfyUI. Materials are checked and priced locally first; the official API is called only after you approve the cost."
+version: 4.0.0
+author: 晚枫工作室
+license: MIT-0
+allowed-tools: Bash, Read, Write, Edit, Glob, Grep, AskUserQuestion
 ---
 
 用户输入：$ARGUMENTS
 
 # 晚枫数字人-Pro
 
-数字人开工前的**本地工作台**。做三件事：**切段、素材体检、提示词排版**。产物是任何数字人平台都能直接开工的施工图文本。**v3 主流程**不生成视频、不调任何 API；v2 遗留引擎只有用户明确选择旧路径时才使用。
+多平台数字人生成。**选平台 → 本地体检 → 报价 → 调官方 API → 出片**。
 
-**本 Skill 开源、不单独售卖。**「Pro」只表示长稿准备工作台，不代表付费或自动出片。只要一条 4–10 秒、零成本、不折腾外部接口的短片，用同目录的「晚枫数字人」；数字人画面已经生成好、接下来加动效卡做成片，交给「晚枫自动剪视频 Pro」。
+**本 Skill 开源、不单独售卖。**「Pro」表示多平台适配能力，不代表付费。
 
 ## 与兄弟 skill 的分工
 
 | Skill | 干什么 | 何时用 |
 | --- | --- | --- |
-| 晚枫数字人（免费） | 软件积分跑一条 4–10 秒会说话的短片，零成本 | 只想快速试效果，不要长稿 |
-| **晚枫数字人-Pro（本 skill）** | 长稿切段 + 素材体检 + 每段提示词，产出施工图 | 30 秒以上长口播、跨平台批量做系列、开工前把准备工作做完 |
-| 晚枫自动剪视频 Pro | 数字人 / 真人片段 + 口播稿 → 加动效卡的成片 + 封面 | 数字人画面已在平台生成好，接下来加动效与包装 |
+| 晚枫数字人（免费） | 软件积分跑一条 4–10 秒零成本短片 | 只想快速试效果，不要长片 |
+| **晚枫数字人-Pro（本 skill）** | 多平台接入，直接调官方 API 出片 | 要长片、要挑平台、要控制成本 |
+| 晚枫自动剪视频 Pro | 数字人画面 + 动效卡 → 成片 + 封面 | 数字人画面已生成好，接下来加包装 |
 
-## 三条职责
+**本 skill 不做的事**：写稿、切段、配音克隆音色、剪辑包装。口播那套由别的 skill 实现。
 
-1. **合理安排数字人的提示词**：按目标平台的 prompt 规范给每段生成独立提示词（自然语言型 或 结构化字段型）。
-2. **帮用户凑齐素材**：正脸参考、参考音频、风格锚点，逐项本地体检，缺什么直接告诉他去哪儿补。
-3. **把长稿切得更合理**：按目标平台的单段上限、情绪切换、标点停顿切成独立可跑的段。
+## 支持的平台
+
+| 平台 | 接受什么 | 单段上限 | 大致计费 |
+| --- | --- | --- | --- |
+| MiniMax H3 | 音频驱动口型 | ≤ 15 秒 | 0.16–0.80 元/秒 |
+| 可灵 Kling | 音频驱动口型 | ≤ 300 秒 | 0.056 / 0.112 美元/秒 |
+| Vidu | 音频或文本 | ≤ 300 秒 | 0.03125 元/秒（1 积分） |
+| HeyGen | 音频驱动口型 | ≤ 600 秒 | 按 credit，单价需登录控制台 |
+| D-ID | 音频或文本 | ≤ 600 秒 | 订阅制折算分钟数 |
+| 阿里云百炼 万相 | 音频驱动口型 | < 20 秒 | 0.5 / 0.9 元/秒 |
+| 火山引擎 | 音频驱动口型 | ≤ 300 秒 | 官方价需登录 |
+| ComfyUI 自托管 | 由工作流决定 | 由工作流决定 | 无平台费 |
+
+选型建议见 `references/platform-notes.md`，完整接口规格见 `references/platform-apis.md`。
 
 ## 铁律（违反任何一条立刻停下并解释）
 
-1. **不调用任何数字人平台 API**：不生成 mp4 / mp3 / srt，不做 A-roll 拼接，不上传任何素材。所有产出是文本与 JSON。
-2. **平台由用户选**：skill 只告诉他"要跑通需要哪些字段、素材缺什么"，不代他做决定。用户没说清就用括号里的推荐值。
-3. 文稿里出现单括号 `[A]` / `[B]` 一律先要求改成双括号 `[[A]]` / `[[B]]` 再切段。否则标签会被当正文。
+1. **不替用户选平台**：用户没说清就用括号里的推荐值，并说明为什么推荐它。
+2. **报价没被明确同意，不调接口**。`--run` 之前必须让用户知道要花多少。
+3. **素材体检不达标就停下来改素材**，不硬跑。带着超限素材去生成，钱花了大概率直接报错。
 4. 不打印 `.env` 内容；不把用户素材发给任务无关的第三方。
-5. 交付的是**施工图**，不是成片。对外别说"一键出片"，否则交付时一定错位。
-6. 每段 `duration_hint` ≤ 目标平台单段上限（见 `references/platform-notes.md` §5）。宁少勿长。
+5. 生成物链接**必须下载到本地**，不能只把链接交给用户（最短 1 小时就过期）。
+6. 交付时说清：花了多少钱、用了哪个平台、声音是谁的、有没有去不掉的水印。
 
 ## S0 起手（每次必做，先于一切）
 
-两轮问答，一轮一层，问完确认再问下一层。用户没说清就用括号里的推荐值。
+一轮一层，问完确认再问下一层。
 
-1. **稿子**：口播稿全文（txt / md 均可）。没有稿 → 按 `references/script-writing.md` 帮用户写。
-2. **目标平台**：MiniMax / 可灵 Kling / Vidu / HeyGen / D-ID / 万相 / 智影 / 火山 / 自托管 ComfyUI / 通用。不确定时选**通用**（切段 6 秒/段，prompt 走六要素模板）。
+1. **用哪个平台**：拿不准就按 `references/platform-notes.md` §2 的决策顺序推荐一个，并说清理由。
+2. **素材**：形象（正脸照片）+ 驱动音频（或文本稿，看平台支持）。
+   没给素材时按 `references/material-prep.md` 讲清怎么拍。
 
-工作目录：默认 `./digital-human-work/`。只 `mkdir -p digital-human-work/{input,prompts}`，不写 `.env`、不装依赖、不发网络请求。
+工作目录：默认 `./digital-human-work/`。只 `mkdir`，不写 `.env`、不装依赖、不发网络请求。
 
-## S1 切段（本地，零成本）
+## S1 平台与配置确认
 
-产出 `digital-human-work/segments.json`。字段规范见 `references/delivery-spec.md` §2。
+```bash
+python3 scripts/init_workspace.py --target ./digital-human-work \
+  --platform <平台> --persona <形象> --audio <音频>
+```
 
-切段规则：
+然后让用户把该平台的密钥填进工作目录的 `.env`（变量名见 `templates/env.example`）。
 
-- **硬约束**：目标平台单段上限（`platform-notes.md` §5）。中文口播按 **4 字/秒**折算，超过上限就在标点处再拆。
-- **软约束**：优先在句号、问号、感叹号处断；其次在逗号、破折号处断；情绪切换处必断；`[[A:happy|scene=...]]` 里的 `emotion` 与 `scene` 解析进字段，**不再出现在 `text`**。
-- **场景 / 服装 / 背景变化**必须断段。跨段保持视觉一致会明显穿帮。
-- **B-roll 段**（`[[BROLL]]` 之后）不进 `refs.persona`，`kind` 设成 `"b"`，只保留 `text` 与 `broll_hint`。
+**只收公网 URL 的平台**（阿里云百炼、D-ID、火山音频）要提前告诉用户：
+素材得先传到对象存储拿直链，否则接口直接拒。
 
-产出后向用户念一遍：**一共几段，最长段几秒，哪几段有情绪切换**。用户可以手工改 `segments.json` 里任意字段，重跑只走 S3 即可。
+## S2 本地体检（零调用、零费用）
 
-## S2 素材体检（本地，零成本）
+```bash
+python3 scripts/preflight.py --root ./digital-human-work --platform <平台>
+```
 
-产出 `digital-human-work/asset-checklist.md`。规范见 `references/material-prep.md`。
+体检内容：Python / requests / ffmpeg、密钥是否配好、素材是否满足该平台硬性规格、费用预估。
 
-必查项：
+**有阻断项就停在这里**，把缺口说清楚（缺什么、为什么、改成什么样）。
 
-| 素材 | 通用底线 | 加严项 |
-| --- | --- | --- |
-| 正脸参考（照片或视频） | 单人、正脸、≥ 512×512、光照均匀 | 见 `platform-notes.md` §1 |
-| 参考音频（仅在需要克隆音色时） | 10 秒 – 5 分钟、单人、无 BGM | MiniMax ≤ 20MB |
-| 风格锚点（可选） | 一张氛围参考 | 视平台 |
+## S3 报价预览（零调用、零费用）
 
-体检方法：本地 `sips` / `ffprobe` 只读文件属性，**不上传、不做人脸检测、不做 ASR**。用户素材留在本机。
+```bash
+python3 scripts/make_digital.py --platform <平台> \
+  --persona <形象> --audio <音频> [--text <文本稿>] [--prompt <画面描述>]
+```
 
-每项标 ✅ 已到位 / ⚠️ 缺失 / 🔄 建议替换。**至少一项 persona 是 ✅**，才能进 S3；带 ⚠️ 缺项硬上，产物就是"看起来对但一开工就报错"的施工图。
+不加 `--run` 只出体检与报价。把费用、段数、平台限制讲给用户听，等明确同意。
 
-## S3 提示词排版（本地，零成本）
+## S4 生成
 
-对每一段生成 `digital-human-work/prompts/seg_XXX.txt`。排版规范见 `references/delivery-spec.md` §3。
+```bash
+python3 scripts/make_digital.py --platform <平台> \
+  --persona <形象> --audio <音频> [--text <文本稿>] [--prompt <画面描述>] \
+  --resolution <档位> --out ./digital-human-work/output/digital --run
+```
 
-两种风格：
+产出：`<输出目录>/digital.mp4`。
 
-- **A. 自然语言长句型**（MiniMax / 可灵 / Vidu / 通用）：六要素（主体 / 景别 / 光线 / 情绪 / 动作 / 背景）拼成一段连贯描述，末尾附台词。
-- **B. 结构化字段型**（HeyGen / D-ID / 云厂商控制台）：每行一个 `key: value`，用户直接复制贴到对应输入框。
+**第一次建议先只跑一段试水**（`--limit-segments 1`），确认口型与画质没问题再跑全片。
 
-同时产出 `digital-human-work/README-for-platform.md` —— 复制到平台后台即可开工的施工说明，结构见 `delivery-spec.md` §5。
+## S5 交付
 
-## S4 交付确认
+按 `references/delivery-spec.md` 的验收清单逐项核对，然后给用户：
 
-把四份文件的位置念给用户，然后过一遍 `references/delivery-spec.md` §6 的验收清单。全部通过才算完。
-
-用户如果提"我想让 skill 直接调 API 生成"——不改主流程，把 `references/legacy-integration.md` 指给他。
+1. 成片路径；
+2. 实际花费（视频费与语音费分开说）；
+3. 声音是谁的；
+4. 平台的水印与限制。
 
 ## 常见分支
 
 | 用户说 | 怎么做 |
 | --- | --- |
-| 稿子还没写 | 走 `references/script-writing.md`，先出稿再切段 |
-| 不知道选哪家平台 | 选「通用」，同时列 3 家常用平台的差异（`platform-notes.md` §1） |
-| 素材不齐 | 在 `asset-checklist.md` 明确列出缺什么、去哪儿补；**不要凑合出提示词** |
-| 某段超过平台上限 | 拆到符合上限，改 `segments.json` 后只重跑 S3 |
-| 换了目标平台 | 保留切段结果，只重跑 S3；`target_platform` 与 `max_seconds_per_segment` 跟着改 |
-| 想直接调 API 生成 | 本 skill 不做；见 `references/legacy-integration.md`（v2 遗留路径） |
+| 不知道选哪家平台 | 走 `references/platform-notes.md` §2 的决策顺序，推荐一个并说明理由 |
+| 只有照片没有录音 | 问平台是否支持文本（Vidu / D-ID 支持）；其余平台提示需要一段自己的录音 |
+| 素材是视频 | 抽一帧正脸当参考图：`ffmpeg -i in.mov -ss 1 -vframes 1 -q:v 2 face.jpg` |
+| 平台报参数错 | 看 `references/troubleshooting.md` 的接口调用表，逐条对照改 |
+| 报余额不足 | 充值；Vidu 要 ≥ 45 积分（约 1.4 元）才能发任务 |
+| 生成的链接下载不到 | 链接过期了，重新生成一次并立刻下载 |
+| 想要中文的提示词 | `--prompt` 直接写中文，各平台都吃中文提示词 |
+| 生成的时长不对 | 部分平台单段有上限，长音频要分段生成再本地拼接 |
 
 ## 参考文档（按需读）
 
-- `references/script-writing.md` — 文稿写法、双括号标记、9 种情绪、正反例
-- `references/platform-notes.md` — 各家平台对参考素材 / prompt / 切段长度 / 字段名的差异
-- `references/material-prep.md` — 素材准备与本地体检方法
-- `references/delivery-spec.md` — 施工图三件套的字段规范与验收清单
-- `references/troubleshooting.md` — 切段与素材相关踩坑
-- `references/visual-style.md` — B-roll 素材与封面视觉约定
-- `references/legacy-integration.md` — v2.x 遗留：直连 MiniMax / 自托管 ComfyUI / 积分对齐
-
----
-
-上一版的执行引擎在 `engine/`，v3.0 起主流程不再经过它；如需真调用云端，按 `references/legacy-integration.md` 走。
+- `references/platform-notes.md` — 平台选型决策与硬性限制速查
+- `references/platform-apis.md` — 各平台完整接口规格（端点、字段、计费、错误码）
+- `references/material-prep.md` — 素材要求与本地体检方法
+- `references/delivery-spec.md` — 交付规格与验收清单
+- `references/troubleshooting.md` — 踩坑速查
+- `templates/env.example` — 全部平台的密钥变量名

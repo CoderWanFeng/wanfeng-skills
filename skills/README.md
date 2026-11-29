@@ -63,7 +63,7 @@ mp-saver
 - **[mp-saver](mp-saver/)** — 公众号文章保存器：v2.0 纯 HTTP 版 → MHTML 单文件，不登录、双击可看；v2.0 起只需 Python 标准库
 - **[knowledge-short-video](knowledge-short-video/)** — 短视频：覆盖 20+ 步骤，从口播稿到渲染产物
 - **[wanfeng-digital-human](wanfeng-digital-human/)** — 数字人，两条路线：零成本短片（4–10 秒，只扣软件积分）或 MiniMax H3 长视频（文稿 / 自带录音驱动口型，四个画质档位任选，素材先体检）
-- **[wanfeng-digital-human-pro](wanfeng-digital-human-pro/)** — 开源数字人 Pro：开工前的本地工作台，把长稿切段 + 素材体检 + 每段提示词，产出平台施工图；不单独售卖，第三方生成费用另计
+- **[wanfeng-digital-human-pro](wanfeng-digital-human-pro/)** — 开源数字人 Pro：一次对接八家平台（可灵 / Vidu / HeyGen / D-ID / 百炼万相 / 火山 / MiniMax / ComfyUI 自托管）直接出片，本地先体检素材与报价；不单独售卖，第三方生成费用另计
 - **[mograph](mograph/)** — 晚枫自动剪视频开源基础版：真人已出镜的视频 + 口播稿 → 按讲话内容在四周弹卡，保留现有晚枫路径与封面示例
 - **[mograph-vlog](mograph-vlog/)** — 晚枫自动剪vlog：随手拍的视频 / 照片目录 → AI 看素材选形式、写第一人称旁白、排转场与动效，先出几秒样片；不需要口播或稿子
 - **[ai-style-video](ai-style-video/)** — 晚枫AI动画，不出镜的风格 MG 片：任何选题 → 选风格（8 种 + 自定义）→ 选画幅（6 种，竖屏到横屏都行）→ 选配音 → 按清单交素材 → 样片
@@ -93,7 +93,8 @@ mp-saver
 | 我想零成本试一条会说话的数字人短片 | [wanfeng-digital-human](wanfeng-digital-human/) |
 | 我要一条长一点的数字人视频，或者用我自己的录音驱动口型 | [wanfeng-digital-human](wanfeng-digital-human/) |
 | 我要用最好的画质生成数字人，能接受多花点钱 | [wanfeng-digital-human](wanfeng-digital-human/) |
-| 30 秒以上的口播长稿开工前，先把分段、素材、提示词准备好 | [wanfeng-digital-human-pro](wanfeng-digital-human-pro/) |
+| 我要在可灵 / Vidu / HeyGen / 百炼 / 火山这些平台上生成数字人 | [wanfeng-digital-human-pro](wanfeng-digital-human-pro/) |
+| 我想比较不同数字人平台的价格与限制 | [wanfeng-digital-human-pro](wanfeng-digital-human-pro/) |
 | 我想搭个博客 / 个人站 | [personal-website-builder](personal-website-builder/) |
 | 我想把代码推到 GitHub | [opensource-housekeeper](opensource-housekeeper/) |
 | 我想学一个开源项目、把它真正用起来 | [opensource-housekeeper](opensource-housekeeper/) |
