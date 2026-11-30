@@ -15,14 +15,81 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import os
 import re
 import shutil
 import sys
+import tarfile
+import tempfile
 from pathlib import Path
 
+
+def _engine_cache_dir(skill_root: Path) -> Path:
+    """挑一个可写的缓存目录，用来放解包后的引擎。
+
+    优先技能目录里，其次用户缓存目录，最后系统临时目录——
+    装包后的技能目录未必可写，所以要留退路。
+    """
+    for candidate in (
+        skill_root / ".engine-cache",
+        Path.home() / ".cache" / "wanfeng-digital-human",
+        Path(tempfile.gettempdir()) / "wanfeng-digital-human-engine",
+    ):
+        try:
+            candidate.mkdir(parents=True, exist_ok=True)
+            probe = candidate / ".write-test"
+            probe.write_text("", encoding="utf-8")
+            probe.unlink()
+            return candidate
+        except OSError:
+            continue
+    raise RuntimeError("找不到可写的目录来放引擎")
+
+
+def _prepare_engine_src(skill_root: Path) -> Path:
+    """返回可以 import 的引擎源码目录。
+
+    源码形态：技能目录里有 engine/，直接用 engine/src。
+
+    分发形态：engine/ 在打包时被压成 engine.tar.gz 放在包根——平台限制包内
+    目录层级，engine/src/ai_digital_human/client/base.py 这种深度装不进去。
+    这里把归档解到缓存目录再 import，两种形态用同一份脚本。
+    """
+    src = skill_root / "engine" / "src"
+    if src.is_dir():
+        return src
+
+    archive = skill_root / "engine.tar.gz"
+    if not archive.is_file():
+        raise RuntimeError("引擎缺失：技能目录里既没有 engine/ 也没有 engine.tar.gz")
+
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    cache = _engine_cache_dir(skill_root)
+    target = cache / "engine"
+    stamp = cache / "engine.stamp"
+    intact = (
+        stamp.is_file()
+        and stamp.read_text(encoding="utf-8").strip() == digest
+        and (target / "src" / "ai_digital_human" / "__init__.py").is_file()
+    )
+    if not intact:
+        shutil.rmtree(target, ignore_errors=True)
+        target.mkdir(parents=True, exist_ok=True)
+        with tarfile.open(archive, "r:gz") as tar:
+            try:
+                tar.extractall(target, filter="data")
+            except TypeError:  # Python 3.11 之前没有 filter 参数
+                tar.extractall(target)
+        stamp.write_text(digest, encoding="utf-8")
+    return target / "src"
+
+
 SKILL_ROOT = Path(__file__).resolve().parents[1]
-ENGINE_SRC = SKILL_ROOT / "engine" / "src"
+try:
+    ENGINE_SRC = _prepare_engine_src(SKILL_ROOT)
+except RuntimeError as exc:
+    raise SystemExit(f"引擎不可用：{exc}") from exc
 if str(ENGINE_SRC) not in sys.path:
     sys.path.insert(0, str(ENGINE_SRC))
 

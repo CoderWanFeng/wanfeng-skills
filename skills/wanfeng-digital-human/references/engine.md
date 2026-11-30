@@ -31,9 +31,26 @@
 
 **顶层符号是惰性导出的**：只做报价与切段测算时不会连带加载网络客户端，所以没装 `requests` 也能跑报价预览——报价这一步本来就是不花钱的动作，不该被依赖卡住。
 
+## 打包分发形态
+
+上架平台的包内路径最多三层（顶层目录 / 一级目录 / 文件），而 `engine/src/ai_digital_human/pipeline/h3_line.py` 有六层，装不进去。
+
+所以打包时 `engine/` 整份压成 `engine.tar.gz` 放在包根（包内两层），入口 `scripts/build_digital.py` 会自己把它解到缓存目录再 import——**源码形态和分发形态用同一份脚本**，调用方式不用变。
+
+| 形态 | 引擎在包里 | 引擎源码根 |
+| --- | --- | --- |
+| 源码形态（仓库里） | `engine/` 目录 | `engine/src` |
+| 分发形态（装好的 zip） | `engine.tar.gz`（包根） | 缓存目录下的 `engine/src` |
+
+缓存目录按可写性依次尝试：技能目录 `.engine-cache/` → `~/.cache/wanfeng-digital-human/` → 系统临时目录。每次解包写一个 sha256 标记，归档没变就直接复用，不重复解。
+
+上面表格里的 `engine/src/...` 路径按源码形态写。分发形态下这些文件落在缓存目录里，**目录结构完全一致**，所以 `client/base.py` 用 `parents[3]` 定位 `.env`、`pipeline/h3_r2v_workflow.json` 靠同级引用拿工作流，两件事都照常工作。
+
 ## 改代码
 
 `engine/` 是从上游项目同步下来的快照。改逻辑先改源头，验证后再同步到本目录，不要在技能包里直接改，否则两边会分叉。
+
+分发包里的 `engine.tar.gz` 由打包脚本（`.build/package-wanfeng-digital-human.py`）从这个目录现打，不需要手动维护。
 
 「晚枫数字人-Pro」里有一份同样的副本，改动要同步过去。
 

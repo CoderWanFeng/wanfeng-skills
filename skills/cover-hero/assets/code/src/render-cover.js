@@ -17,7 +17,7 @@ try {
   puppeteer = require('puppeteer-core');
 } catch (_) {
   const fs = require('fs');
-  const npxCache = path.join(process.env.HOME || '/Users/wanfeng', '.npm/_npx');
+  const npxCache = path.join(process.env.HOME || '', '.npm/_npx');
   if (fs.existsSync(npxCache)) {
     for (const sub of fs.readdirSync(npxCache)) {
       const candidate = path.join(npxCache, sub, 'node_modules', 'puppeteer-core');

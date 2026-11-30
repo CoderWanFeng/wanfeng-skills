@@ -174,5 +174,5 @@ class ViduAdapter(PlatformAdapter):
             raise PlatformError(f"Vidu 任务没有返回视频链接：{result}")
 
         dest = out_dir / "digital.mp4"
-        download(url, dest)
+        download(url, dest, platform=self.label)
         return [dest]

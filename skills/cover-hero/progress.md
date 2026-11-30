@@ -6,11 +6,11 @@
 - **首次封装**：2026-06-30
 - **第二次优化（聚焦公众号）**：2026-06-30
 - **第三次扩展（多平台）**：2026-07-01（用户需求：支持 8 个平台分发 + 风格档位）
-- **源材料**：`/Users/wanfeng/晚枫工作室/内容更新/个人网站/python4office.cn/hexo/hexo/source/_posts/workflow/公众号/`
+- **源材料**：`内容更新/个人网站/python4office.cn/hexo/source/_posts/workflow/公众号/`
   - 主 SOP：`guide/公众号封面&配图的创作指南.md`
   - 代码 + 模板：`code/src/` + `code/templates/`
   - 历史范例：`task/{ai-photo-father, netflix-headroom-save-token}/`
-- **目标位置**：`/Users/wanfeng/code/wanfeng-skills/skills/cover-hero/`
+- **目标位置**：`skills/cover-hero/`
 
 ## 用户决策（已确认）
 

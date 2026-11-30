@@ -265,5 +265,5 @@ class VolcengineAdapter(PlatformAdapter):
             raise PlatformError(f"火山任务完成但没有返回视频链接：{result}")
 
         dest = out_dir / "digital.mp4"
-        download(url, dest)
+        download(url, dest, platform=self.label)
         return [dest]

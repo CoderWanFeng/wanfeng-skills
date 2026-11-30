@@ -215,5 +215,5 @@ class WanxiangAdapter(PlatformAdapter):
             raise PlatformError(f"万相任务没有返回视频链接：{result}")
 
         dest = out_dir / "digital.mp4"
-        download(url, dest)
+        download(url, dest, platform=self.label)
         return [dest]

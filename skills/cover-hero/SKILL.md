@@ -1,6 +1,20 @@
 ---
 name: cover-hero
+display_name: 封面侠
+display_name_en: Cover Hero
 description: 为多平台文章 / 内容生成 HyperFrames 视觉风格的封面 + 配图。支持公众号、小红书、抖音、知乎、B站、微博、OG Card、Twitter Card 8 个平台 + 任意自定义尺寸（--width/--height/--ratio）。v5 起小红书 / 抖音有专用竖版模板（不再套横版崩布局），每个平台自动适配尺寸 + 风格档位 + 渲染后自检（字数 / 文件大小 / 尺寸 / 安全区 / 卡片数）。封装 HTML 手写 + Puppeteer 渲染 + 平台适配层（独立 CSS 文件）；8 套空白模板（v5 +2 套竖版）、严格的命名规范、不可改动的视觉 DNA。支持 `--article` 自动读 MD frontmatter、`-i` 交互模式、多平台一键（`--platform wechat,xhs,douyin`）；v5.3 起 `--all-platforms` 一键全 8 平台 + `--output <dir>/` 自动按平台分子目录；v5.4 起免手改 HTML —— `--kicker/--hammer/--sub`、frontmatter `cards` 缩进列表、交互模式逐步问内容，全部自动注入模板。当用户提到"做封面"、"配图"、"做头图"、"做信息图"、"小红书封面"、"抖音封面"、"视频帧"且文章主题明确时立即触发。
+description_zh: "为多平台文章生成 HyperFrames 风格的封面和配图，支持 8 大主流平台，自动适配尺寸和风格，渲染后自检，无需手动改 HTML，一键生成多平台内容。"
+description_en: "Generate HyperFrames style covers and images for multi-platform articles, supporting 8 major platforms, auto-adapting sizes and styles, with built-in self-checks."
+version: 5.4.0
+author: 晚枫工作室
+examples_zh:
+- "给公众号文章做封面和配图"
+- "小红书竖版封面怎么做"
+- "抖音视频封面生成"
+examples_en:
+- "Make cover and images for WeChat article"
+- "How to make Xiaohongshu vertical cover"
+- "Generate cover for Douyin video"
 ---
 
 # cover-hero · 封面侠（多平台封面 & 配图）
@@ -458,4 +472,5 @@ node pick-template.js -i
 │   4. 看到 4 项 ✓ = 发布。                                  │
 │      看到 ❌ = 改 HTML 重新跑。                            │
 └────────────────────────────────────────────────────────────┘
+```
 ```
