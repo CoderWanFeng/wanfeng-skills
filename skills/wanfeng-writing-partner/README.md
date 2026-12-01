@@ -10,12 +10,26 @@
 
 **核心特性**：
 
-- 7 步工作流：选题素材 → 起标题 → 判类型搭结构 → 配图 → 上传图床 → 插入图片与链接 → 发布前检查
+- 8 步工作流：选题素材 → 起标题 → 判类型搭结构 → 配图 → 上传图床 → 插入图片与链接 → 发布前检查 → 排版预览 + 一键复制到公众号
+- **最后一步出本地预览页，不上传草稿**：全标签 inline style 的 HTML + 复制按钮（富文本 `text/html` + 纯文本 `text/plain`，带降级），粘到公众号排版不丢；不联网、不调公众号 API
 - **写法来自 4 篇高互动实证文章**：利益前置标题、第一句给结果、主动亮短板、共情自嘲、决策信息表格化、结尾按类型（见 `references/viral-patterns.md`）
 - **按文章类型分叉**：科普 / 教程 / 产品发布 / 免费福利 / 合作公告，不再一刀切「必含 AI 原理段、≤3 小节、Slogan 必写」
 - 两套配图方法：暖白风格插图（Pillow 自绘）+ 网页截图（含脱敏）
 - 图床流程**通用化**：只讲"上传到你的图床"，不绑定任何人的账号 / 仓库 / 密钥
 - 附带按类型判定的文章格式自检脚本，发布前一键过一遍硬性规则
+
+---
+
+## v1.4.0：排版预览 + 一键复制（不上传后台草稿）
+
+第 8 步替代「上传公众号后台草稿」：定稿后由 `scripts/typeset_preview.py` 在本地生成预览页，点「复制到公众号」把带排版的全文写进剪贴板，用户自己到公众号编辑器粘贴。
+
+- **为什么全是 inline style**：公众号编辑器粘贴时会过滤 `<style>` / `class` / `id` / CSS 变量 / 伪元素，只保留标签上的 `style`。脚本直接把样式写进每个标签，生成后自检 `all_inline`（本次实测 119 个开始标签全部带 style）。
+- **复制双路径**：优先 `ClipboardItem` 同时写 `text/html` + `text/plain`；`file://` 或旧 webview 不可用时降级到 `contenteditable` + `execCommand('copy')`。
+- **三套主题 + 主色实时切换**：`simple` / `grace` / `modern`，主色默认晚枫橙红 `#F07628`；预览页内切换不重跑脚本（模板里用 token，JS 按当前色还原）。
+- **中文排版修正**：只做中英/中数之间加空格，跳过 frontmatter、代码块、URL、链接目标；不改任何一个字，可用 `--no-cjk-fix` 关闭。
+- **明确不做**：上传草稿、调用公众号 API、发布、联网、修改文章内容。
+- **许可**：排版思路参考 `JimLiu/baoyu-skills`（MIT，Copyright (c) 2026 Jim Liu）与 `doocs/md`（WTFPL），以及 MDnice 的交互形态；**未复制任何源码或 CSS**，渲染器独立实现，署名见 `references/wechat-typesetting.md §7`。
 
 ---
 
@@ -68,17 +82,19 @@ v1.1.0 将平台入口示例与本地示例库分开：`examples_zh` / `examples
 
 ```
 wanfeng-writing-partner/
-├── SKILL.md                       # ⭐ 主入口（7 步工作流 + frontmatter）
+├── SKILL.md                       # ⭐ 主入口（8 步工作流 + frontmatter）
 ├── README.md                      # 本文件（维护说明）
 ├── references/
 │   ├── viral-patterns.md          # ⭐ 高互动写法实证（4 篇样本，冲突时以此为准）
 │   ├── writing-guide.md           # 写作规范详解（标题 / 结构 / 排版 / 链接）
 │   ├── image-workflow.md          # 配图与图床流程（截图 / 插图 / 上传 / 引用）
-│   └── privacy-checklist.md       # 发布前脱敏检查清单
+│   ├── privacy-checklist.md       # 发布前脱敏检查清单
+│   └── wechat-typesetting.md      # 公众号排版规范（内联样式 / 主题 / 许可署名）
 ├── scripts/
 │   ├── init_examples.py           # 首次提示前准备本地使用示例（纯标准库，只补缺）
 │   ├── warm_illustration.py       # 暖白插图生成器（Pillow，跨平台字体探测）
-│   └── check_article.py           # 文章格式自检（纯标准库，无依赖）
+│   ├── check_article.py           # 文章格式自检（纯标准库，无依赖）
+│   └── typeset_preview.py         # 排版预览 + 一键复制（纯标准库，全本地）
 └── templates/
     └── article-template.md        # 标准文章骨架模板
 ```
@@ -116,4 +132,7 @@ python3 scripts/warm_illustration.py --out /tmp/illus
 # 文章发布前自检（--type 可指定 science/tutorial/release/benefit/announce，默认 auto 推断）
 python3 scripts/check_article.py /path/to/article.md
 python3 scripts/check_article.py --type tutorial /path/to/article.md
+
+# 第 8 步：生成排版预览页（用 present_files 打开，点「复制到公众号」）
+python3 scripts/typeset_preview.py /path/to/article.md --theme simple --color orange
 ```

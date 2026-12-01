@@ -2,10 +2,10 @@
 name: wanfeng-writing-partner
 display_name: 晚枫写作搭子
 display_name_en: WanFeng Writing Partner
-description: 晚枫写作搭子：把热点事件、官方文档或产品体验变成一篇可以直接发布的中文长文。覆盖全流程——事实核验、按文章类型搭结构、利益前置标题、主动亮短板的反公关写法、配图（暖白插图 + 网页截图）、图床上传、链接位置格式与分类型发布前检查。写法来自 4 篇高互动实证文章归纳。触发词：「写篇文章」「帮我写教程」「这个产品写个评测」「把这篇改写成文章」「起个标题」「配图怎么做」「上传图床」。
-description_zh: "把任何 AI 热点、产品体验或官方资料，变成一篇可以直接复制到公众号的 Markdown 长文。7 步走完全流程：事实核验、按类型搭结构、利益前置标题、主动亮短板、配图（暖白插图和网页截图）、图床上传、链接位置格式和分类型格式检查。写法来自 4 篇高互动实证文章归纳。"
-description_en: "Turn any AI news, product experience, or official document into a publish-ready Chinese long-form article. Full 7-step pipeline: fact verification, type-aware structure, benefit-first headlines, honest limitation disclosure, illustrations (warm-style + web screenshots), image hosting, position-aware link formatting, and type-aware pre-publish checks. Patterns distilled from 4 high-engagement published articles."
-version: 1.3.0
+description: 晚枫写作搭子：把热点事件、官方文档或产品体验变成一篇可以直接发布的中文长文。覆盖全流程——事实核验、按文章类型搭结构、利益前置标题、主动亮短板的反公关写法、配图（暖白插图 + 网页截图）、图床上传、链接位置格式、分类型发布前检查，最后生成本地排版预览页（参考 MDnice），点「复制到公众号」即可带排版粘贴，不上传后台草稿、不调用公众号接口。写法来自 4 篇高互动实证文章归纳。触发词：「写篇文章」「帮我写教程」「这个产品写个评测」「把这篇改写成文章」「起个标题」「配图怎么做」「上传图床」「排版预览」「复制到公众号」。
+description_zh: "把任何 AI 热点、产品体验或官方资料，变成一篇可以直接发到公众号的中文长文。8 步走完全流程：事实核验、按类型搭结构、利益前置标题、主动亮短板、配图（暖白插图和网页截图）、图床上传、链接位置格式、分类型格式检查，最后出一份本地排版预览页，一键复制带排版的全文到公众号编辑器，不上传草稿、不联网、不调接口。写法来自 4 篇高互动实证文章归纳。"
+description_en: "Turn any AI news, product experience, or official document into a publish-ready Chinese long-form article. Full 8-step pipeline: fact verification, type-aware structure, benefit-first headlines, honest limitation disclosure, illustrations (warm-style + web screenshots), image hosting, position-aware link formatting, type-aware pre-publish checks, and a local typeset preview page with a one-click 'copy to WeChat' button (inline-styled HTML to the clipboard, no draft upload or API calls). Patterns distilled from 4 high-engagement published articles."
+version: 1.4.0
 author: 晚枫工作室
 examples_zh:
 - "帮我用 WorkBuddy 新功能写篇公众号文章"
@@ -22,6 +22,8 @@ examples_en:
 > **它替你解决的事**：从「看到一个 AI 热点/产品，想写一篇公众号文章」到「本地有一份可以直接复制进编辑器的 Markdown 成稿」，中间所有步骤——查资料、起标题、搭结构、做配图、传图床、检查格式——它都带你走一遍。
 >
 > **你会拿到**：一篇正文 ≥ 1500 汉字的中文长文 Markdown 文件，**不设字数上限**，包含 frontmatter、正文、配图外链、参考链接和结尾。字数按正文汉字数算（不含标点、英文、数字、链接 URL 与 Markdown 符号），篇幅由内容需要决定，不为了凑数删内容。
+>
+> **最后还多给一份**：本地排版预览页（HTML），打开就能看到公众号里的实际排版效果，点「复制到公众号」直接粘贴成稿，**不上传后台草稿、不调用任何接口、不联网**。
 >
 > **这套方法来自晚枫实际在用的流程 + 4 篇高互动实证文章的写法归纳**，不是理论框架。
 > **动笔前先判文章类型**（科普 / 教程 / 产品发布 / 免费福利 / 合作公告），不同类型用不同结构 —— 见 [references/viral-patterns.md](references/viral-patterns.md)。
@@ -77,7 +79,7 @@ examples_en:
 
 ---
 
-## 七步工作流
+## 八步工作流
 
 ### 第1步 · 确认选题与素材
 
@@ -262,8 +264,38 @@ picgo -c /你的配置路径/config.json upload /完整路径/图片.jpg
 - [ ] ⭐ 参考链接：科普 / 评测 / 福利类 ≥ 3 条；纯教程 / 公告类不强求
 - [ ] ⭐ 结尾 Slogan：教程 / 福利 / 发布类一字不差；合作公告类可省略
 - [ ] 代码围栏配对（` ``` ` 数量为偶数），且**每处代码块都标了语言类型**（`bash` / `python` / `json` / `yaml` / `markdown`）——不写裸 ` ``` `，也不用 `text` / `txt` / `plaintext`（发布工具的高亮词表不认，会被拦截）
+- [ ] 已生成排版预览页（第 8 步），`checks` 全绿、图片均为图床公开 URL，并用复制按钮自测一次
 
 用 `scripts/check_article.py --type <类型> <文章.md>` 自动检查大部分项；`--type auto` 自动推断类型。
+
+### 第8步 · 排版预览 + 一键复制（最后一步，替代上传草稿）
+
+文章定稿、第 7 步检查通过后，**不再上传公众号后台草稿，也不调用任何公众号接口**。本地直接生成一份预览页，点一下按钮就能把排版好的全文复制到剪贴板，到公众号编辑器 `Cmd/Ctrl + V` 粘贴。
+
+```bash
+python3 "<Skill>/scripts/typeset_preview.py" "<文章.md>" \
+  --theme simple \
+  --color orange
+```
+
+产出（默认与文章同目录）：
+
+| 文件 | 用途 |
+|---|---|
+| `<文章名>-预览.html` | 预览页：顶部可切主题 / 主色，右侧「复制到公众号」按钮 |
+| `<文章名>-公众号正文.html` | 纯内联样式片段，备用排查 |
+
+**Agent 必须做的三件事**：
+
+1. 跑完脚本读 stdout 的 JSON，确认 `checks` 全为 `true`、`warnings` 为空（图片必须是图床公开 URL，本地路径粘到公众号会丢）。
+2. **用 `present_files` 把预览页打开给用户看**，不要只报一个路径。
+3. 告诉用户：点「复制到公众号」→ 到公众号编辑器粘贴；标题在公众号里单独填（正文已自动去掉 H1）。
+
+**可选参数**：`--theme simple|grace|modern`、`--color orange|blue|green|red|graphite|#RRGGBB`、`--no-cjk-fix`（关闭中英空格修正）、`--keep-title`（保留正文 H1）、`--out <路径>`。
+
+**原理与边界**：公众号编辑器只保留标签上的 inline style，所以脚本把每条样式写进每个标签；复制时同时写入 `text/html`（带排版）与 `text/plain`（纯文字），`ClipboardItem` 不可用时自动降级到 `execCommand`。全本地、零联网。详见 [references/wechat-typesetting.md](references/wechat-typesetting.md)。
+
+> ⛔ 这一步**不做**的事：上传草稿、调用公众号 API、发布、联网、改文章内容（不增删句、不重写、不自动加标题）。排版思路参考宝玉 skills 与 MDnice，许可证与署名见该文档 §7。
 
 ---
 
@@ -276,7 +308,9 @@ picgo -c /你的配置路径/config.json upload /完整路径/图片.jpg
 | 打开网页截图 | ✅ |
 | 裁剪/脱敏截图 | ✅ |
 | 上传到用户自己的图床 | ✅（用户授权后） |
+| 生成本地排版预览页 + 复制到剪贴板 | ✅ |
 | 部署网站 / 发布到公众号 | ❌ |
+| 上传公众号后台草稿 / 调用公众号 API | ❌ |
 | 在文章中编造数据 | ❌ |
 | 写成只夸不提代价 / 边界的公关稿 | ❌ |
 | 暴露任何人的图床地址、账号、密钥 | ❌ |
@@ -290,6 +324,8 @@ picgo -c /你的配置路径/config.json upload /完整路径/图片.jpg
 - 官方页面打不开：换浏览器 UA 重试 → 用 WebFetch → 找缓存/存档 → 标注"截至发稿时无法验证"
 - 图床上传失败：检查网络 → 确认文件路径是绝对路径 → 手动拖入图床面板 → 换图床
 - 插图文字溢出：减小内容量或增大卡片尺寸 → 拆成两张图
+- 预览页复制失败：换系统浏览器打开同一个 HTML → 确认剪贴板权限 → 用「仅复制文字」按钮兜底
+- 粘贴到公众号后图片丢失：确认图片是图床公开 URL（第 5 步），本地路径先上传再重跑第 8 步
 
 ---
 
@@ -302,4 +338,6 @@ picgo -c /你的配置路径/config.json upload /完整路径/图片.jpg
 - **暖白插图脚本**：[scripts/warm_illustration.py](scripts/warm_illustration.py)
 - **本地示例初始化脚本**：[scripts/init_examples.py](scripts/init_examples.py)
 - **文章检查脚本**：[scripts/check_article.py](scripts/check_article.py)
+- **公众号排版规范（内联样式 / 主题 / 许可署名）**：[references/wechat-typesetting.md](references/wechat-typesetting.md)
+- **排版预览生成器（含一键复制）**：[scripts/typeset_preview.py](scripts/typeset_preview.py)
 - **文章模板**：[templates/article-template.md](templates/article-template.md)
