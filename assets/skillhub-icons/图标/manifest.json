@@ -170,6 +170,23 @@
     "under_limit": true
   },
   {
+    "name": "wanfeng-hit-ops",
+    "original": "assets/skillhub-icons/图标/wanfeng-hit-ops.png",
+    "original_bytes": 841513,
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "compressed": "assets/skillhub-icons/图标/512x512-500KB/wanfeng-hit-ops.png",
+    "compressed_bytes": 249371,
+    "compressed_dimensions": [
+      512,
+      512
+    ],
+    "compressed_format": "PNG",
+    "under_limit": true
+  },
+  {
     "name": "wanfeng-writing-partner",
     "original": "assets/skillhub-icons/图标/wanfeng-writing-partner.png",
     "original_bytes": 837040,
