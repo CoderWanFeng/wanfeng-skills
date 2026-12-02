@@ -2,15 +2,16 @@
 name: wanfeng-writing-partner
 display_name: 晚枫写作搭子
 display_name_en: WanFeng Writing Partner
-description: 晚枫写作搭子：把热点事件、官方文档或产品体验变成一篇可以直接发布的中文长文。覆盖全流程——事实核验、按文章类型搭结构、利益前置标题、主动亮短板的反公关写法、配图（暖白插图 + 网页截图）、图床上传、链接位置格式、分类型发布前检查，最后生成本地排版预览页（参考 MDnice），点「复制到公众号」即可带排版粘贴，不上传后台草稿、不调用公众号接口。写法来自 4 篇高互动实证文章归纳。触发词：「写篇文章」「帮我写教程」「这个产品写个评测」「把这篇改写成文章」「起个标题」「配图怎么做」「上传图床」「排版预览」「复制到公众号」。
-description_zh: "把任何 AI 热点、产品体验或官方资料，变成一篇可以直接发到公众号的中文长文。8 步走完全流程：事实核验、按类型搭结构、利益前置标题、主动亮短板、配图（暖白插图和网页截图）、图床上传、链接位置格式、分类型格式检查，最后出一份本地排版预览页，一键复制带排版的全文到公众号编辑器，不上传草稿、不联网、不调接口。写法来自 4 篇高互动实证文章归纳。"
-description_en: "Turn any AI news, product experience, or official document into a publish-ready Chinese long-form article. Full 8-step pipeline: fact verification, type-aware structure, benefit-first headlines, honest limitation disclosure, illustrations (warm-style + web screenshots), image hosting, position-aware link formatting, type-aware pre-publish checks, and a local typeset preview page with a one-click 'copy to WeChat' button (inline-styled HTML to the clipboard, no draft upload or API calls). Patterns distilled from 4 high-engagement published articles."
-version: 1.4.0
+description: 晚枫写作搭子：把热点事件、官方文档或产品体验变成一篇可以直接发布的中文长文。覆盖全流程——事实核验、按文章类型搭结构、利益前置标题、主动亮短板的反公关写法、配图（默认代码生图，多风格插图 + 网页截图）、素材归档（一篇文章一个子目录，不需要图床）、链接位置格式、分类型发布前检查，最后生成本地排版预览页（参考 MDnice），点「复制到公众号」即可带排版粘贴，不上传后台草稿、不调用公众号接口。写法来自 4 篇高互动实证文章归纳。触发词：「写篇文章」「帮我写教程」「这个产品写个评测」「把这篇改写成文章」「起个标题」「配图怎么做」「新建文章目录」「排版预览」「复制到公众号」。
+description_zh: "把任何 AI 热点、产品体验或官方资料，变成一篇可以直接发到公众号的中文长文。8 步走完全流程：事实核验、按类型搭结构、利益前置标题、主动亮短板、配图（默认代码生图多风格插图和网页截图）、素材归档（一篇文章一个子目录，不需要图床）、链接位置格式、分类型格式检查，最后出一份本地排版预览页，一键复制带排版的全文到公众号编辑器，不上传草稿、不联网、不调接口。写法来自 4 篇高互动实证文章归纳。"
+description_en: "Turn any AI news, product experience, or official document into a publish-ready Chinese long-form article. Full 8-step pipeline: fact verification, type-aware structure, benefit-first headlines, honest limitation disclosure, illustrations (code-drawn multi-style by default + web screenshots), a per-article asset folder (no image host needed), position-aware link formatting, type-aware pre-publish checks, and a local typeset preview page with a one-click 'copy to WeChat' button (inline-styled HTML to the clipboard, no draft upload or API calls). Patterns distilled from 4 high-engagement published articles."
+version: 1.6.0
 author: 晚枫工作室
 examples_zh:
 - "帮我用 WorkBuddy 新功能写篇公众号文章"
 - "这个 AI 产品怎么起一个吸引人的标题"
 - "文章写完了，帮我生成一张流程插图"
+- "新建一篇文章，图片素材都放一起"
 examples_en:
 - "Write an article about this new AI feature"
 - "Help me come up with a title for this product review"
@@ -19,11 +20,11 @@ examples_en:
 
 # 晚枫写作搭子（wanfeng-writing-partner）
 
-> **它替你解决的事**：从「看到一个 AI 热点/产品，想写一篇公众号文章」到「本地有一份可以直接复制进编辑器的 Markdown 成稿」，中间所有步骤——查资料、起标题、搭结构、做配图、传图床、检查格式——它都带你走一遍。
+> **它替你解决的事**：从「看到一个 AI 热点/产品，想写一篇公众号文章」到「本地有一份可以直接复制进编辑器的 Markdown 成稿」，中间所有步骤——查资料、起标题、搭结构、做配图、归档素材、检查格式——它都带你走一遍，**全程不需要图床**。
 >
-> **你会拿到**：一篇正文 ≥ 1500 汉字的中文长文 Markdown 文件，**不设字数上限**，包含 frontmatter、正文、配图外链、参考链接和结尾。字数按正文汉字数算（不含标点、英文、数字、链接 URL 与 Markdown 符号），篇幅由内容需要决定，不为了凑数删内容。
+> **你会拿到**：一篇正文 ≥ 1500 汉字的中文长文 Markdown 文件，**不设字数上限**，放在「一篇文章一个子目录」的目录里（图片、GIF、参考资料都在该子目录的 素材/ 里），包含 frontmatter、正文、配图、参考链接和结尾。字数按正文汉字数算（不含标点、英文、数字、链接 URL 与 Markdown 符号），篇幅由内容需要决定，不为了凑数删内容。
 >
-> **最后还多给一份**：本地排版预览页（HTML），打开就能看到公众号里的实际排版效果，点「复制到公众号」直接粘贴成稿，**不上传后台草稿、不调用任何接口、不联网**。
+> **最后还多给一份**：本地排版预览页（HTML），打开就能看到公众号里的实际排版效果——预览直接引用本地图片；点「复制到公众号」时本地图自动压缩内嵌、随正文一起粘过去，**不上传后台草稿、不调用任何接口、不联网、不需要图床**。
 >
 > **这套方法来自晚枫实际在用的流程 + 4 篇高互动实证文章的写法归纳**，不是理论框架。
 > **动笔前先判文章类型**（科普 / 教程 / 产品发布 / 免费福利 / 合作公告），不同类型用不同结构 —— 见 [references/viral-patterns.md](references/viral-patterns.md)。
@@ -37,7 +38,7 @@ examples_en:
 - 看到一个 AI 热点/产品发布，想写一篇公众号文章
 - 已有素材（官方文档、截图、体验记录），需要整理成结构化长文
 - 文章写完了，需要起标题、检查格式、生成配图
-- 需要把网页截图脱敏后上传图床、插入文章
+- 需要把网页截图脱敏后放进本文素材目录、插入文章
 - 想把一篇旧文章按新规范改写
 
 ❌ **不要使用**：
@@ -56,10 +57,10 @@ examples_en:
 
 - `examples_zh` / `examples_en` 是平台入口示例，**各最多 3 条**；更多示例只在运行时生成到用户项目，禁止回写 frontmatter。
 - 从用户指定的项目或当前已打开的工作区确定项目根目录，不把 Skill 安装目录当项目，不猜测用户主目录、不扫描私人资料。输出固定为 `<用户项目>/workflow/写作搭子/示例/`。
-- 默认生成 **12 类场景，每类中文请求和英文请求各 1 条，共 24 条**：热点长文、官方文档教程、产品体验评测、标题优化、正文结构、旧文改写、暖白流程插图、网页截图规划、截图脱敏、图床上传、图片与引用链接、发布前检查。
+- 默认生成 **12 类场景，每类中文请求和英文请求各 1 条，共 24 条**：热点长文、官方文档教程、产品体验评测、标题优化、正文结构、旧文改写、暖白流程插图、网页截图规划、截图脱敏、素材归档、图片与引用链接、发布前检查。
 - 每类单独一个 Markdown 文件，包含「需要准备、中文请求、英文请求、预期产物、注意边界」，另生成 `00-使用说明.md` 作为索引。内容由 [scripts/init_examples.py](scripts/init_examples.py) 的场景规则生成。
 - 示例只教用户怎么提需求，产品、素材、URL 用明确占位符；不生成冒充实测的完整文章，不包含真实账号、配置或密钥。
-- 初始化仅离线写文本：**不执行示例请求、不联网、不安装依赖、不绘图、不上传图床、不发布、不调用付费接口**。
+- 初始化仅离线写文本：**不执行示例请求、不联网、不安装依赖、不绘图、不上传任何远程服务、不发布、不调用付费接口**。
 - 每个项目首次调用时生成，后续调用检查并只补缺；已存在的非空 UTF-8 文件保留，包括用户修改的内容。空文件、目录占位、符号链接或权限问题均报错，不自动覆盖、删除或跟随。
 
 ### Agent 执行动作
@@ -79,6 +80,28 @@ examples_en:
 
 ---
 
+## 文章目录约定（一篇文章一个子目录）
+
+用户只指定一个根目录 A（默认 `<用户项目>/workflow/写作搭子/`，用户另有指定就听用户的），每篇文章在 A 下面占一个子目录，这篇文章相关的一切都在里面：
+
+```text
+<A>/<YYMMDD>-<文章短标题>/
+├── article.md                     ← 文章（正文引用图片只写相对路径 素材/xxx.jpg）
+├── 素材/                           ← 代码生成的插图、下载的图、截图、GIF、参考资料
+│   └── README.md                  ← 放什么、怎么命名、怎么引用（首次创建时写入）
+├── article-排版预览.html            ← 第 8 步生成，预览直接读 素材/ 里的本地文件
+└── article-排版预览-公众号正文.html  ← 备用片段（图片已内嵌，文本编辑器复制也能带图）
+```
+
+- **不需要图床**：预览页直接引用本地文件就能显示；复制到公众号时，本地图自动压缩成
+  内嵌图片随正文一起粘过去（单张 ≤100KB、宽 ≤1000px，压不到的会明确告警并列出文件名）。
+- 开新文章用：`python3 "<Skill>/scripts/init_article_dir.py" --root <A> --title "短标题"`，
+  已有文件一律保留、绝不覆盖；老文章没有 素材/ 目录的，先补建再继续。
+- 文章里引用图片**只写相对路径**：`![说明](素材/261201-xxx.jpg)`；不写绝对路径、
+  不写 `file://`、不需要图床 URL。外链 http(s) 图片也可以，微信编辑器会自行转存。
+
+---
+
 ## 八步工作流
 
 ### 第1步 · 确认选题与素材
@@ -94,6 +117,9 @@ examples_en:
 - 打开官方文档/产品页，确认功能描述、价格、规则与你的理解一致
 - 数字（价格、用户数、日期）必须有可溯源的出处
 - 规则类信息（退款、收费、限制）以官方当前文档为准，不凭旧记忆
+
+**文章目录**：按上面的目录约定确认本文子目录（用户没指定根目录就问一句）；新文章用
+`scripts/init_article_dir.py` 创建，老文章没有 素材/ 目录先补建，后续所有产物都落在这里。
 
 ### 第2步 · 起标题
 
@@ -120,7 +146,7 @@ examples_en:
 | 免费福利 / 活动 | 3–5 | 「不当 X，也有 Y 的办法」 | 不必 |
 | 合作 / 身份公告 | 3 | 时间线（去年 → 今年 → 接下来） | 不必 |
 
-```
+```text
 [开头] 固定问候「大家好，我是程序员晚枫」+ 第一句给结果 + 具体日期/身份 + 读者原话当钩子
    ↓
 [主体] 按上表选结构，语义递进
@@ -160,8 +186,8 @@ cover: 已验证的封面图URL
 | 内容类型 | 用什么图 | 方法 |
 |---------|---------|------|
 | 工具/网站/后台怎么用 | **真实截图** | 打开官网 → 截取相关区域 → 脱敏 |
-| 流程/原理/数据/对比 | **暖白插图** | 运行 `scripts/warm_illustration.py` |
-| 品牌/产品/发布会 | 官网素材 | 从 Press Kit 或产品页下载 |
+| 流程/原理/数据/对比/清单/观点 | **代码生图插图** | `scripts/illustrate.py`（默认；4 风格 4 版式可选） |
+| 品牌/产品/发布会 | 官网素材 | 从 Press Kit 或产品页下载 → 存入本文 素材/ |
 
 **截图规范**：
 
@@ -171,60 +197,53 @@ cover: 已验证的封面图URL
 4. 商品公开昵称（如开发者展示名）可以保留
 5. 图片下方用斜体标注来源
 
-**插图规范**：
+**插图规范（默认代码生图，不调生图模型、不联网、不花钱）**：
 
-- 暖白底 `#FAF7F1` + 橙红强调 `#F07628`，色板固定不可自创
-- 2 倍超采样，LANCZOS 缩回，边缘不毛刺
-- 所有文字走 `fit_text`（自适应宽度，防溢出）
-- 一张图只讲一件事
-- 生成后逐张打开目检
+- Agent 读文章后，把要画的段落内容写进 spec.json —— **图里的字严格来自原文，不编造**
+- 运行 `python3 "<Skill>/scripts/illustrate.py" --spec spec.json --out "<文章目录>/素材/<YYMMDD>-xxx.jpg"`
+- **风格让用户选，不选就用 warm**：`warm` 暖白橙（默认）/ `ink` 纯白极简 /
+  `note` 浅黄便签 / `mograph` 剪视频（晚枫）——与 mograph-pro 自动剪视频同一套
+  设计令牌（冷深墨 + 品牌绿），**与排版主题 `--theme mograph` 成套使用**：
+  选了剪视频排版，配图就默认用 mograph，排版与插图整体一致
+- **版式按内容选**：`flow` 步骤流程 / `compare` 多列对比 / `checklist` 边界清单 / `quote` 观点卡
+- 生成的图、下载的图、截图、GIF、参考资料**全部放本文 素材/ 子目录**，命名
+  `<YYMMDD>-<主题>-<用途>.jpg`
+- 2 倍超采样 + `fit_text` 防溢出；生成后逐张打开目检：文字不溢出、脚注没被压住、一张图只讲一件事
+- 旧的多张示例图脚本 `warm_illustration.py` 保留可用；给文章配图优先用 illustrate.py
 
 详细配图流程见 [references/image-workflow.md](references/image-workflow.md)。
 
-### 第5步 · 上传图床
+### 第5步 · 素材归档（不需要图床）
 
-图片处理完，需要上传到**你自己的图床**，拿到公开 URL 后才能插入文章。
+图片处理完，**直接放进本文的 素材/ 子目录**，文章里用相对路径引用：
 
-**图床选择**（按难度递增）：
+1. 图片统一放 `<文章目录>/素材/`，命名 `<YYMMDD>-<主题>-<用途>.jpg`
+2. 文章里写 `![说明](素材/文件名.jpg)` —— **相对路径，不写绝对路径、不写 `file://`**
+3. 预览页（第 8 步）直接引用这些本地文件，打开就能看到图
+4. 复制到公众号时，本地图自动压缩成内嵌图片随正文一起粘过去（单张 ≤100KB、
+   宽 ≤1000px；压不到的图脚本会告警并列出文件名，到时在公众号编辑器里从
+   素材/ 手动拖入即可）
+5. GIF 会被拍成首帧静态图，要保留动效在编辑器里手动插入原 GIF
 
-| 方案 | 适合谁 | 特点 |
-|------|--------|------|
-| [SM.MS](https://sm.ms) | 新手 | 注册即用，免费额度够日常 |
-| [图壳](https://imgkr.com) | 中文用户 | 国内访问快 |
-| GitHub + PicGo | 有 GitHub 账号 | 免费无限容量，需配置仓库和 Token |
-| 阿里云 OSS / 腾讯云 COS | 长期运营 | 稳定、有 CDN，但按量付费 |
-
-**通用流程**：
-
-1. 本地图片准备好（JPG/PNG，语义文件名如 `261119-product-screenshot.jpg`）
-2. 上传到图床（用图床自带面板，或 PicGo 等客户端工具）
-3. 拿到返回的**公开直链 URL**
-4. 浏览器打开 URL 验证：状态 200、Content-Type 是 image、尺寸正常
-5. 在文章里写 `![描述](你的图床URL)`
-
-**PicGo 命令行用法**（如果你选择用 PicGo）：
-
-```bash
-# 安装（一次性）
-npm install -g picgo
-
-# 上传单张（必须传绝对路径，不能用通配符）
-picgo upload /完整路径/图片文件名.jpg
-
-# 指定配置文件
-picgo -c /你的配置路径/config.json upload /完整路径/图片.jpg
-```
-
-> ⚠️ 具体图床配置（仓库地址、Token、域名）因人而异。本 Skill 不携带任何人的图床信息，请自行配置属于你的图床。
+> ⛔ 本 Skill **不碰图床**：不要求用户注册图床、不调用任何上传接口、
+> 不把任何人的图床地址 / Token 写进文章。用户已有的外链图想用也可以，微信会自动转存。
 
 ### 第6步 · 插入图片与链接
 
-图片 URL 确认后，按格式写入文章：
+图片放好之后，按格式写入文章：
 
 ```markdown
-![这段在解释什么](https://你的图床/文件名.jpg)
+![这段在解释什么](素材/261201-xxx.jpg)
 
-*图：说明文字 · 来源：[官方页面名：https://example.com/page](https://example.com/page)*
+*图：说明文字 · 晚枫自制插图*
+```
+
+截图类（来源必须标）：
+
+```markdown
+![产品功能页面](素材/261201-product-page.jpg)
+
+*图：XXX 功能界面 · 来源：[官方文档：https://example.com/docs](https://example.com/docs)*
 ```
 
 **链接格式**：非微信链接本体统一 `[标题：完整URL](完整URL)`，**再按它在正文里的位置包装**，本体写法不变：
@@ -257,14 +276,14 @@ picgo -c /你的配置路径/config.json upload /完整路径/图片.jpg
 - [ ] 权益 / 费用 / 入选类信息带「以官方为准」口径
 - [ ] 结尾有具体互动 + 一条可复制指令 + 入口
 - [ ] 所有数字可溯源（官方文档 / 自己的截图），无编造
-- [ ] 图片 URL 全部能打开（HTTP 200 + image content-type），没有占位链接
+- [ ] 图片为相对路径 `素材/…`（文件真实存在）或可访问的外链，没有占位链接
 - [ ] 截图已脱敏（无真实姓名、头像、账号 ID）
 - [ ] 链接格式正确（非微信链接用 `[标题：URL](URL)`）
 - [ ] 链接按位置包装：单独成段用 `> 引用块`，嵌入正文用英文引号 `"` 包住
 - [ ] ⭐ 参考链接：科普 / 评测 / 福利类 ≥ 3 条；纯教程 / 公告类不强求
 - [ ] ⭐ 结尾 Slogan：教程 / 福利 / 发布类一字不差；合作公告类可省略
 - [ ] 代码围栏配对（` ``` ` 数量为偶数），且**每处代码块都标了语言类型**（`bash` / `python` / `json` / `yaml` / `markdown`）——不写裸 ` ``` `，也不用 `text` / `txt` / `plaintext`（发布工具的高亮词表不认，会被拦截）
-- [ ] 已生成排版预览页（第 8 步），`checks` 全绿、图片均为图床公开 URL，并用复制按钮自测一次
+- [ ] 已生成排版预览页（第 8 步），`checks` 全绿、本地图已内嵌或已把手动插入清单转告用户，并用复制按钮自测一次
 
 用 `scripts/check_article.py --type <类型> <文章.md>` 自动检查大部分项；`--type auto` 自动推断类型。
 
@@ -282,18 +301,18 @@ python3 "<Skill>/scripts/typeset_preview.py" "<文章.md>" \
 
 | 文件 | 用途 |
 |---|---|
-| `<文章名>-预览.html` | 预览页：顶部可切主题 / 主色，右侧「复制到公众号」按钮 |
-| `<文章名>-公众号正文.html` | 纯内联样式片段，备用排查 |
+| `<文章名>-排版预览.html` | 预览页：顶部可切主题 / 主色，右上「复制到公众号」按钮；图片直接引用 素材/ 本地文件 |
+| `<文章名>-排版预览-公众号正文.html` | 备用片段：图片已内嵌成 data URI，文本编辑器全选复制也能带图 |
 
 **Agent 必须做的三件事**：
 
-1. 跑完脚本读 stdout 的 JSON，确认 `checks` 全为 `true`、`warnings` 为空（图片必须是图床公开 URL，本地路径粘到公众号会丢）。
+1. 跑完脚本读 stdout 的 JSON，确认 `checks` 全为 `true`；`embedded` 是随复制内嵌的本地图张数，`embedSkipped` > 0 时把 warnings 里的手动插入清单转告用户。
 2. **用 `present_files` 把预览页打开给用户看**，不要只报一个路径。
-3. 告诉用户：点「复制到公众号」→ 到公众号编辑器粘贴；标题在公众号里单独填（正文已自动去掉 H1）。
+3. 告诉用户：点「复制到公众号」→ 到公众号编辑器粘贴；标题在公众号里单独填（正文已自动去掉 H1），封面图在后台单独上传（文件在 素材/ 里）。
 
-**可选参数**：`--theme simple|grace|modern`、`--color orange|blue|green|red|graphite|#RRGGBB`、`--no-cjk-fix`（关闭中英空格修正）、`--keep-title`（保留正文 H1）、`--out <路径>`。
+**可选参数**：`--theme simple|grace|modern|mograph`（`mograph` = 剪视频（晚枫）冷深墨品牌绿，固定配色不随主色变，对应 mograph-pro W7「令牌勿改」）、`--color orange|brand|blue|green|red|graphite|#RRGGBB`（`brand` = 品牌绿（晚枫·剪视频）；对 mograph 主题无效）、`--no-cjk-fix`（关闭中英空格修正）、`--keep-title`（保留正文 H1）、`--out <路径>`。
 
-**原理与边界**：公众号编辑器只保留标签上的 inline style，所以脚本把每条样式写进每个标签；复制时同时写入 `text/html`（带排版）与 `text/plain`（纯文字），`ClipboardItem` 不可用时自动降级到 `execCommand`。全本地、零联网。详见 [references/wechat-typesetting.md](references/wechat-typesetting.md)。
+**原理与边界**：公众号编辑器只保留标签上的 inline style，所以脚本把每条样式写进每个标签；本地图片按微信实测硬阈值（单张 ≤100KB、宽 ≤1000px）压缩成 data URI，复制时随 `text/html` 一起进剪贴板——粘贴后图片直接出现在公众号编辑器里，无需图床；外链图保持原 URL，微信会自动转存；没有 Pillow 时跳过内嵌并给出手动插入清单。复制时同时写入 `text/html`（带排版）与 `text/plain`（纯文字），`ClipboardItem` 不可用时自动降级到 `execCommand`。全本地、零联网。详见 [references/wechat-typesetting.md](references/wechat-typesetting.md)。
 
 > ⛔ 这一步**不做**的事：上传草稿、调用公众号 API、发布、联网、改文章内容（不增删句、不重写、不自动加标题）。排版思路参考宝玉 skills 与 MDnice，许可证与署名见该文档 §7。
 
@@ -304,13 +323,14 @@ python3 "<Skill>/scripts/typeset_preview.py" "<文章.md>" \
 | 行为 | 是否执行 |
 |------|---------|
 | 联网查官方文档核实事实 | ✅ |
-| 生成暖白风格插图 | ✅ |
+| 生成暖白 / 剪视频（晚枫）风格插图 | ✅ |
 | 打开网页截图 | ✅ |
 | 裁剪/脱敏截图 | ✅ |
-| 上传到用户自己的图床 | ✅（用户授权后） |
-| 生成本地排版预览页 + 复制到剪贴板 | ✅ |
+| 图片/截图/下载图放进本文 素材/ 目录 | ✅ |
+| 生成本地排版预览页 + 复制到剪贴板（含图片内嵌） | ✅ |
 | 部署网站 / 发布到公众号 | ❌ |
 | 上传公众号后台草稿 / 调用公众号 API | ❌ |
+| 上传图床 / 要求用户注册图床 | ❌ |
 | 在文章中编造数据 | ❌ |
 | 写成只夸不提代价 / 边界的公关稿 | ❌ |
 | 暴露任何人的图床地址、账号、密钥 | ❌ |
@@ -322,10 +342,10 @@ python3 "<Skill>/scripts/typeset_preview.py" "<文章.md>" \
 遇到以下情况，按「原文 + 人话 + 根因 + 3 步 + 兜底」回应：
 
 - 官方页面打不开：换浏览器 UA 重试 → 用 WebFetch → 找缓存/存档 → 标注"截至发稿时无法验证"
-- 图床上传失败：检查网络 → 确认文件路径是绝对路径 → 手动拖入图床面板 → 换图床
+- 本地图压不到内嵌阈值（100KB）：缩尺寸或降质量后重跑 → 还不行把文件名列给用户 → 在公众号编辑器从 素材/ 手动拖入
 - 插图文字溢出：减小内容量或增大卡片尺寸 → 拆成两张图
 - 预览页复制失败：换系统浏览器打开同一个 HTML → 确认剪贴板权限 → 用「仅复制文字」按钮兜底
-- 粘贴到公众号后图片丢失：确认图片是图床公开 URL（第 5 步），本地路径先上传再重跑第 8 步
+- 粘贴到公众号后图片丢失：确认复制时勾了「图片随复制内嵌」→ 看预览页底部的未内嵌清单 → 从 素材/ 目录拖进公众号编辑器
 
 ---
 
@@ -333,9 +353,11 @@ python3 "<Skill>/scripts/typeset_preview.py" "<文章.md>" \
 
 - **⭐ 高互动写法实证（冲突时以此为准）**：[references/viral-patterns.md](references/viral-patterns.md)
 - **写作规范详解**：[references/writing-guide.md](references/writing-guide.md)
-- **配图与图床流程**：[references/image-workflow.md](references/image-workflow.md)
+- **配图与素材归档流程**：[references/image-workflow.md](references/image-workflow.md)
 - **脱敏检查清单**：[references/privacy-checklist.md](references/privacy-checklist.md)
-- **暖白插图脚本**：[scripts/warm_illustration.py](scripts/warm_illustration.py)
+- **多风格代码生图脚本（默认配图方式）**：[scripts/illustrate.py](scripts/illustrate.py)
+- **新建文章子目录脚本**：[scripts/init_article_dir.py](scripts/init_article_dir.py)
+- **暖白示例插图脚本**：[scripts/warm_illustration.py](scripts/warm_illustration.py)
 - **本地示例初始化脚本**：[scripts/init_examples.py](scripts/init_examples.py)
 - **文章检查脚本**：[scripts/check_article.py](scripts/check_article.py)
 - **公众号排版规范（内联样式 / 主题 / 许可署名）**：[references/wechat-typesetting.md](references/wechat-typesetting.md)

@@ -3,7 +3,7 @@ title: 这里填文章标题（18-32字，含具体数字 + 产品名）
 date: YYYY-MM-DD HH:MM:SS
 tags: [公众号文章, 标签1, 标签2]
 categories: [公众号文章]
-cover: https://已验证可访问的封面图URL.jpg
+cover: 素材/封面图.jpg
 ---
 
 <!-- more -->
@@ -22,7 +22,7 @@ cover: https://已验证可访问的封面图URL.jpg
 
 【共情或自嘲一句，站读者一边】例：大家都是靠薅免费额过日子的穷人，懂你。
 
-![第一张图：写清它在解释什么](https://你的图床/YYMMDD-主题-用途.jpg)
+![第一张图：写清它在解释什么](素材/YYMMDD-主题-用途.jpg)
 
 *图片来源：＜谁提供＞ · ＜出自哪个页面＞ · ＜截取日期＞*
 
@@ -68,7 +68,7 @@ cover: https://已验证可访问的封面图URL.jpg
 
 这里插入一张暖白风格插图（运行 `scripts/warm_illustration.py` 生成）：
 
-![流程/原理示意图](https://你的图床/YYMMDD-flow.jpg)
+![流程/原理示意图](素材/YYMMDD-flow.jpg)
 
 *图：流程说明 · 自制插图*
 
@@ -113,4 +113,4 @@ cover: https://已验证可访问的封面图URL.jpg
 - [相关文章标题一（微信公众号）](https://mp.weixin.qq.com/s/xxxxx)
 - [相关文章标题二（微信公众号）](https://mp.weixin.qq.com/s/yyyyy)
 
-![免费用AI](https://你的图床/free-ai.jpg)
+![免费用AI](素材/free-ai.jpg)

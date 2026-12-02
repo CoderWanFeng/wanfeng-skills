@@ -21,7 +21,7 @@
     - 主体 ## 小节数量（按类型上限，不再一刀切 ≤3）
     - 代码围栏 ``` 成对
     - 代码块语言标注（每处 ``` 后必须有类型；text/txt/plaintext 不推荐）
-    - 图片为 http(s) 直链、无占位符
+    - 图片为外链 http(s) 或本文 素材/ 目录下的本地相对路径（文件须真实存在）、无占位符
     - 参考链接数量与格式（按类型）
     - 固定 Slogan（合作 / 身份公告类可省略）
     - 实证写法 WARN：固定开场白 / 主动亮短板 / 共情自嘲 / 表格化 /
@@ -31,6 +31,7 @@
 纯标准库实现，无需第三方依赖。
 """
 import argparse
+import os
 import re
 import sys
 
@@ -102,7 +103,7 @@ def infer_type(title):
     return "science"
 
 
-def check(title, fm, body, atype):
+def check(title, fm, body, atype, article_dir=None):
     rule = TYPE_RULES[atype]
 
     # ---- frontmatter 字段 ----
@@ -177,14 +178,24 @@ def check(title, fm, body, atype):
         re.IGNORECASE)
     if not imgs and "cover" not in fields:
         add(WARN, "正文未发现图片，确认是否漏配图")
-    bad = [u for u in imgs if not u.startswith("http")]
-    if bad:
-        add(FAIL, f"存在非 http 图片链接：{bad}")
+    # 写作搭子按「一篇文章一个子目录」组织：图片可以是外链 http(s)，
+    # 也可以是本文 素材/ 下的本地相对路径（预览直接引用、复制时内嵌）。
+    local_imgs = [u for u in imgs if not u.startswith("http")]
+    abs_imgs = [u for u in local_imgs if u.startswith("/") or u.startswith("file:")]
+    if abs_imgs:
+        add(FAIL, f"本地图片请写相对 素材/ 的路径，不要用绝对路径或 file: ：{abs_imgs}")
     ph = [u for u in imgs if placeholder_pat.search(u)]
     if ph:
-        add(FAIL, f"图片链接含占位符/本地路径：{ph}")
+        add(FAIL, f"图片链接含占位符：{ph}")
     elif imgs:
-        add(OK, f"{len(imgs)} 张图片链接格式正常")
+        add(OK, f"{len(imgs)} 张图片格式正常（本地 {len(local_imgs)} / 外链 {len(imgs) - len(local_imgs)}）")
+    if local_imgs and article_dir:
+        missing = [u for u in local_imgs
+                   if not os.path.isfile(os.path.join(article_dir, u))]
+        if missing:
+            add(FAIL, f"本地图片文件不存在（应放在本文 素材/ 目录）：{missing}")
+        else:
+            add(OK, f"{len(local_imgs)} 张本地图片文件均存在")
 
     cover = fields.get("cover", "")
     if cover and placeholder_pat.search(cover):
@@ -389,7 +400,8 @@ def main():
         atype = args.type
         type_note = f"{TYPE_RULES[atype]['label']}（{atype}，手动指定）"
 
-    check(title, fm, body, atype)
+    check(title, fm, body, atype,
+          os.path.dirname(os.path.abspath(args.article)))
 
     print("=" * 56)
     print("文章自检：%s" % args.article)

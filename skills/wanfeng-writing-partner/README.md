@@ -10,15 +10,34 @@
 
 **核心特性**：
 
-- 8 步工作流：选题素材 → 起标题 → 判类型搭结构 → 配图 → 上传图床 → 插入图片与链接 → 发布前检查 → 排版预览 + 一键复制到公众号
-- **最后一步出本地预览页，不上传草稿**：全标签 inline style 的 HTML + 复制按钮（富文本 `text/html` + 纯文本 `text/plain`，带降级），粘到公众号排版不丢；不联网、不调公众号 API
+- 8 步工作流：选题素材 → 起标题 → 判类型搭结构 → 配图 → 素材归档 → 插入图片与链接 → 发布前检查 → 排版预览 + 一键复制到公众号
+- **一篇文章一个子目录，不需要图床**：文章、图片、GIF、参考资料都在本文子目录的 `素材/` 里，预览直接引用本地文件，`scripts/init_article_dir.py` 一键建目录
+- **最后一步出本地预览页，不上传草稿**：全标签 inline style 的 HTML + 复制按钮（富文本 `text/html` + 纯文本 `text/plain`，带降级），粘到公众号排版不丢；**本地图片自动压缩内嵌（单张 ≤100KB、宽 ≤1000px）随正文一起粘过去**；不联网、不调公众号 API
 - **写法来自 4 篇高互动实证文章**：利益前置标题、第一句给结果、主动亮短板、共情自嘲、决策信息表格化、结尾按类型（见 `references/viral-patterns.md`）
 - **按文章类型分叉**：科普 / 教程 / 产品发布 / 免费福利 / 合作公告，不再一刀切「必含 AI 原理段、≤3 小节、Slogan 必写」
-- 两套配图方法：暖白风格插图（Pillow 自绘）+ 网页截图（含脱敏）
-- 图床流程**通用化**：只讲"上传到你的图床"，不绑定任何人的账号 / 仓库 / 密钥
+- 配图默认**代码生图**（不调生图模型）：`scripts/illustrate.py`，4 种风格（warm / ink / note / mograph）× 4 种版式（flow / compare / checklist / quote），图里的字全部来自文章原文；另有暖白示例图脚本与截图脱敏流程
 - 附带按类型判定的文章格式自检脚本，发布前一键过一遍硬性规则
 
 ---
+
+## v1.6.0：剪视频（晚枫）——排版与配图与自动剪视频同源成套
+
+晚枫的两套风格都标「（晚枫）」：`橙红（晚枫）` 是写作搭子自家的暖白系，新增的
+`剪视频（晚枫）` 与 mograph-pro 自动剪视频**同一套设计令牌**（冷深墨 `#0A0E13` +
+品牌绿 `#00D693`，令牌值冲突时以 mograph-pro `references/wanfeng-path.md` §4.1 为准）。
+
+- **第 4 套排版主题 `mograph`**：整篇正文一块冷深墨卡片（渐变 `#0A0E13 → #101720`，`background-color` 兜底防微信剥渐变），白字 `#F3F6F8`；H2/引用左侧绿色刻度条、H3 与加粗走品牌绿（关键词染色，同视频字幕 `split_parts()` 走 ACCENT）、斜体走琥珀（§5.7「AMBER 只用于利益点」）、行内代码/表头/链接走亮青 `#9BF0D4`。**全部色值写死、不用 token**——预览页切主色对它无效，对应 mograph-pro W7「设计令牌勿改」；预览页整页同步切深色，纸张内边距交给正文 section，预览 = 粘贴后效果。
+- **第 4 种配图风格 `--style mograph`**：竖向渐变 + 6% 白网格 + 左上品牌绿晕光（半透明元素走独立 RGBA 图层 alpha_composite，避免 Pillow 写死 RGB）、卡片白描边 + 左侧 6 段递减绿刻度条、实心绿胶囊配深墨字（§5.7 W10）、琥珀眉线。quote 版式自带实心长竖条，不再叠加刻度条。
+- **成套使用**：`--theme mograph` 排版 ↔ `--style mograph` 配图，两套都是晚枫自家的视觉，不是第三方模板。warm / ink / note 三种旧风格与三套旧主题行为完全不变（回归已验证）。
+- **主色预设新增 `brand` `#00D693`（品牌绿（晚枫·剪视频））**；浅色三主题也可用品牌绿，只是不与深色主题联动。
+
+## v1.5.0：一篇文章一个子目录 + 本地图随复制进公众号
+
+- **目录约定**：用户只指定一个根目录，每篇文章一个子目录；`article.md`、`素材/`（插图、下载图、截图、GIF、参考资料）、排版预览都在里面。新脚本 `scripts/init_article_dir.py` 一键创建，不覆盖已有文件。
+- **不再需要图床**：文章图片用相对路径 `素材/xxx.jpg` 引用；预览页直接显示本地图；复制到公众号时本地图自动压成 data URI 内嵌进 `text/html`。第 5 步从「上传图床」改为「素材归档」，校验脚本接受本地相对路径并检查文件真实存在。
+- **内嵌阈值（微信实测）**：单张 ≤100KB、宽 ≤1000px，超了微信编辑器会把 data URI 当纯字符串吐出来导致整页乱码——脚本自动按宽度/质量递降压到阈值内（PNG 调色板量化优先，保文字锐度），压不到的不内嵌并明确告警 + 列出手动插入清单；GIF 取首帧并提示手动插入原图。
+- **配图默认代码生图**：新脚本 `scripts/illustrate.py`，spec 文字必须来自文章原文（脚本不编造内容）；风格 warm / ink / note 可选，版式 flow / compare / checklist / quote 按内容选。
+- **备用片段带图**：`*-公众号正文.html` 写入的是已内嵌图片的版本，文本编辑器全选复制也能带图。
 
 ## v1.4.0：排版预览 + 一键复制（不上传后台草稿）
 
@@ -87,14 +106,16 @@ wanfeng-writing-partner/
 ├── references/
 │   ├── viral-patterns.md          # ⭐ 高互动写法实证（4 篇样本，冲突时以此为准）
 │   ├── writing-guide.md           # 写作规范详解（标题 / 结构 / 排版 / 链接）
-│   ├── image-workflow.md          # 配图与图床流程（截图 / 插图 / 上传 / 引用）
+│   ├── image-workflow.md          # 配图与素材归档流程（截图 / 插图 / 归档 / 引用）
 │   ├── privacy-checklist.md       # 发布前脱敏检查清单
-│   └── wechat-typesetting.md      # 公众号排版规范（内联样式 / 主题 / 许可署名）
+│   └── wechat-typesetting.md      # 公众号排版规范（内联样式 / 图片内嵌阈值 / 许可署名）
 ├── scripts/
 │   ├── init_examples.py           # 首次提示前准备本地使用示例（纯标准库，只补缺）
-│   ├── warm_illustration.py       # 暖白插图生成器（Pillow，跨平台字体探测）
+│   ├── init_article_dir.py        # 新建「一篇文章一个子目录」（含 素材/，不覆盖）
+│   ├── illustrate.py              # 多风格代码生图（默认配图方式，Pillow）
+│   ├── warm_illustration.py       # 暖白示例插图生成器（Pillow，跨平台字体探测）
 │   ├── check_article.py           # 文章格式自检（纯标准库，无依赖）
-│   └── typeset_preview.py         # 排版预览 + 一键复制（纯标准库，全本地）
+│   └── typeset_preview.py         # 排版预览 + 一键复制 + 图片内嵌（核心纯标准库）
 └── templates/
     └── article-template.md        # 标准文章骨架模板
 ```
@@ -107,7 +128,7 @@ wanfeng-writing-partner/
 
 - ❌ GitHub 用户名、图床仓库地址、PicGo 配置路径
 - ❌ 任何本地绝对路径（`/Users/xxx/...`）、账号 ID、Token、密钥
-- ✅ 图床部分统一用"你的图床""`/完整路径/`"占位，只给通用引导
+- ✅ 图床相关统一写「不碰图床 / 素材放本地目录」，不绑定任何人的账号 / 仓库 / 密钥
 
 改脚本或文档后，提交前务必跑一次隐私 grep。把下面尖括号替换成你自己的标识符再查（**不要把真实值写进这条命令、更不要提交进仓库**）：
 
@@ -126,13 +147,23 @@ grep -rn "/Users/\|\.picgo\|<你的GitHub用户名>\|<你的图床仓库名>" .
 # 首次提问前：替换为已存在的用户项目目录；在 Skill 目录中执行此命令
 python3 scripts/init_examples.py --project "<用户项目目录>"
 
-# 生成暖白示例插图（需 Pillow）
+# 开新文章：建「一篇文章一个子目录」（article.md + 素材/，不覆盖已有文件）
+python3 scripts/init_article_dir.py --root "<文章根目录>" --title "文章短标题"
+
+# 给文章某段配图（默认代码生图，不调生图模型；spec 里的文字来自原文）
+python3 scripts/illustrate.py --spec spec.json --out "<文章目录>/素材/261201-flow.jpg" --style warm
+
+# 剪视频（晚枫）深色插图：与 --theme mograph 排版成套
+python3 scripts/illustrate.py --spec spec.json --out "<文章目录>/素材/261201-flow.jpg" --style mograph
+
+# 生成暖白示例插图（需 Pillow，参考版式用）
 python3 scripts/warm_illustration.py --out /tmp/illus
 
 # 文章发布前自检（--type 可指定 science/tutorial/release/benefit/announce，默认 auto 推断）
 python3 scripts/check_article.py /path/to/article.md
 python3 scripts/check_article.py --type tutorial /path/to/article.md
 
-# 第 8 步：生成排版预览页（用 present_files 打开，点「复制到公众号」）
+# 第 8 步：生成排版预览页（用 present_files 打开，点「复制到公众号」；
+# 带 Pillow 的解释器运行时本地图自动压缩内嵌；--theme mograph 为剪视频（晚枫）深色主题）
 python3 scripts/typeset_preview.py /path/to/article.md --theme simple --color orange
 ```

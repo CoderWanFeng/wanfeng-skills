@@ -24,10 +24,13 @@ last_modified: "2026-12-01"
 
 | 类别 | 规则 |
 |---|---|
-| ✅ 允许 | 每个标签自带 `style`；`<p> <h1>–<h6> <ul> <ol> <li> <blockquote> <table> <pre> <code> <img> <a> <strong> <em> <hr> <section>` |
+| ✅ 允许 | 每个标签自带 `style`；块级元素一律用 `<section>`（见下），`<ul> <ol> <li> <table> <thead> <tbody> <tr> <th> <td> <pre> <code> <img> <a> <strong> <em> <br>` |
 | ❌ 禁止 | `<style>` 标签、`class=`、`id=`、`<script>`、CSS 变量 `var()`、伪元素 `::before/::after`、`color-mix()`、外部字体、`<link>` |
+| ⛔ 块级标签不用 p/h/blockquote/hr | **实测（2026-12-01）**：粘贴后微信编辑器会剥掉 `<p>`/`<h1>–<h6>` 的 `margin`（段落挤成一团），并对这些标签套用**它自己的默认主题**——截图里凭空出现的米色背景块就是它干的。`<blockquote>` 还会叠加微信默认灰色引用样式。所以正文所有块级元素（段落、标题、引用块、分隔线）一律输出为 `<section style="…">`，微信不碰 section 的内联样式和边距。这是 MDnice / doocs-md 能干净粘贴的核心原因 |
+| ⛔ 文字背景必须够浅 | 主色浅色 tint（用于引用块/标题底色/表头背景）按「主色 10% 深度」计算（`lighten(P, .90)` 左右）。早期版本误用 8% 提亮，背景≈纯主色、深色文字压在上面完全看不清。边框线可以用中等深度（`lighten(P, .35)`） |
+| ⛔ token 命名 = 比例 | 浅色 token 名里的数字就是提亮比例：`__P90__`/`__P85__`/`__P35__`。预览页 JS 按 token 名反推比例（`__P(\d+)__ → lighten(d/100)`），Python 端 `apply_tokens` 必须用同名同比例——两端不一致时，磁盘片段是对的、复制按钮物化出来的是错的（2026-12-01 实际踩过：只改比例没改 token 名，用户复制的仍是深橙背景） |
 | ⚠️ 会丢但无害 | `box-shadow`、`text-shadow`、渐变、flex/grid 布局——微信可能忽略，不依赖它们传递信息 |
-| 图片 | `<img src="https://…">` 必须是**公开图床 URL**；本地路径粘过去会丢（第 5 步已保证） |
+| 图片 | 本地图（`素材/…` 相对路径）在预览里原样显示；复制按钮按微信实测硬阈值压缩内嵌——**单张 ≤100KB、宽 ≤1000px**，超阈值时微信编辑器会把 data URI 当纯字符串吐出来导致整页乱码，所以压不到阈值的图不内嵌、保留相对路径并在页面底部列出手动插入清单。外链 `<img src="https://…">` 保持原 URL，微信编辑器粘贴时会自动转存 |
 | 链接 | 公众号正文普通外链不可跳转。写作搭子的链接格式 `[标题：完整URL](完整URL)` 已把 URL 写进文字里，粘过去仍可读 |
 | 代码块 | 用等宽字体 + 浅灰底 + `white-space:pre-wrap`，不引入 highlight.js 等第三方高亮 CSS |
 
@@ -35,17 +38,34 @@ last_modified: "2026-12-01"
 
 ---
 
-## 3. 三套主题
+## 3. 四套主题
 
 主色默认 **晚枫橙红 `#F07628`**（与写作搭子暖白插图的色板一致），底色 `#FAF7F1` 只用于预览页纸张，正文片段保持透明，粘到公众号不会带一块背景。
+
+**晚枫的两套风格都标「（晚枫）」**：`橙红（晚枫）` 是写作搭子自家的暖白系，`剪视频（晚枫）` 是与 mograph-pro 自动剪视频同源的冷深墨系——两套都是晚枫工作室的原创视觉，只是不同产品线。
 
 | 主题 | 气质 | 关键特征 |
 |---|---|---|
 | `simple`（默认） | 极简克制 | H2 左侧 4px 主色竖线、H3 加粗、引用左侧竖线、表格细线，无圆角无阴影 |
 | `grace` | 优雅 | H2 圆角浅色底、引用圆角卡片、细边框 |
 | `modern` | 现代 | H2 胶囊形主色底白字、大圆角、宽松行高 |
+| `mograph` 剪视频（晚枫） | 冷深墨 + 品牌绿 | 整篇正文一块深色卡片（背景 `#0A0E13 → #101720` 渐变），白字 `#F3F6F8`；H2/引用左侧绿色刻度条、H3 与加粗走品牌绿 `#00D693`、斜体走琥珀 `#FFC24B`、行内代码与表头走亮青 `#9BF0D4`；预览页整页同步切到深色，主色下拉锁定（设计令牌勿改，对应 mograph-pro W7） |
 
-字号默认 16px，行高 1.75，段间距 1em。可切换主色：`orange`（默认）/ `blue` #0F4C81 / `green` #009874 / `red` #A93226 / `graphite` #333333 / 任意 `#RRGGBB`。
+**`mograph` 的设计令牌**（写死在 `typeset_preview.py` 的 `MG` 字典里，与 `mograph-pro/references/wanfeng-path.md` §4.1 同源，冲突以那边的规范为准）：
+
+| 令牌 | 值 | 用在哪 |
+|---|---|---|
+| 背景渐变 | `#0A0E13 → #101720` | 外层 section 的 `background-color` + `background-image` 双写；微信若剥渐变仍有纯色底兜底 |
+| 正文白 | `#F3F6F8` | 正文 / 标题 / 列表 / 表格 |
+| 次要灰 | `#A8B2BC` | 图注 / 删除线 |
+| 品牌绿 | `#00D693` | H3、加粗（关键词染色，同视频字幕 `split_parts()` 走 ACCENT）、刻度条 |
+| 琥珀 | `#FFC24B` | 斜体（利益点），沿用 §5.7「AMBER 只用于利益点」铁律 |
+| 亮青 | `#9BF0D4` | 行内代码 / 代码块 / 表头 / 链接（描边强调色） |
+| 卡片 | `#121B26` / `#182633` | H2 卡片底 / 引用块底（引用比卡片再亮一档，避免深底糊成一团） |
+
+**深色主题的两条注意**：① 整篇深底靠外层 `section` 的 inline `background-color` 保留，若编辑器吞掉背景，正文的显式白字仍在（不会出现白底白字）；② 配图请用 `illustrate.py --style mograph` 生成同款深底插图，排版与插图才整体成套——浅底截图也能用，只是观感不如成套图统一。
+
+字号默认 16px，行高 1.75，段间距 1em。可切换主色：`orange`（默认，晚枫橙红）/ `brand` `#00D693`（品牌绿，晚枫·剪视频）/ `blue` #0F4C81 / `green` #009874 / `red` #A93226 / `graphite` #333333 / 任意 `#RRGGBB`；主色对 `mograph` 主题无效（设计令牌固定）。
 
 预览页顶部可**实时切换主题与主色**，切换不需要重跑脚本；复制时复制的是当前选中的版本。
 
@@ -86,8 +106,8 @@ last_modified: "2026-12-01"
 
 ```bash
 python3 "<Skill>/scripts/typeset_preview.py" <文章.md> \
-  [--theme simple|grace|modern] \
-  [--color orange|blue|green|red|graphite|#RRGGBB] \
+  [--theme simple|grace|modern|mograph] \
+  [--color orange|brand|blue|green|red|graphite|#RRGGBB] \
   [--out <预览.html>] \
   [--no-cjk-fix]
 ```
@@ -100,7 +120,7 @@ python3 "<Skill>/scripts/typeset_preview.py" <文章.md> \
 | `<文章名>-公众号正文.html` | 纯内联样式片段，备用 / 排查 |
 
 stdout 输出一行 JSON：`previewPath` / `fragmentPath` / `theme` / `color` / `images` / `cjkFix` / `checks`。
-`checks` 全绿才交付：无 `<style>`、无 `class=`、无 `id=`、无 `var(`、无 `<script>`、图片全为 http(s) URL。
+`checks` 全绿才交付：无 `<style>`、无 `class=`、无 `id=`、无 `var(`、无 `<script>`、无裸块级标签；本地图片已内嵌（`embedded` 数）或已在页面底部列出未内嵌清单。
 
 ---
 
