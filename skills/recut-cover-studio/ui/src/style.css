@@ -1,0 +1,15 @@
+/**
+ * [INPUT]: 依赖 Tailwind CSS v4 编译器
+ * [OUTPUT]: 对外提供与 Vox B-roll 一致的工作台设计 token 与基础样式
+ * [POS]: Cover Studio UI 的视觉基础层；组件只使用语义 token，不硬编码平台页面样式
+ * [PROTOCOL]: 变更时更新此头部，然后检查 README.md
+ */
+@import "tailwindcss" source(none);
+@source "./";
+
+@theme inline {
+  --color-background: var(--background); --color-foreground: var(--foreground); --color-card: var(--card); --color-card-foreground: var(--foreground); --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground); --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground); --color-border: var(--border); --color-ring: var(--ring); --font-sans: Inter, "PingFang SC", "Noto Sans SC", Arial, sans-serif; --font-mono: "SFMono-Regular", Consolas, monospace;
+}
+
+:root { color-scheme: dark; --background: oklch(0.145 0.012 150); --foreground: oklch(0.95 0.008 150); --card: oklch(0.185 0.012 150); --primary: oklch(0.68 0.18 151); --primary-foreground: oklch(0.12 0.012 150); --muted: oklch(0.225 0.012 150); --muted-foreground: oklch(0.68 0.012 150); --border: oklch(0.32 0.014 150); --ring: oklch(0.68 0.18 151); }
+@layer base { * { @apply border-border; } body { @apply min-h-screen bg-background font-sans text-foreground antialiased; } button, input, textarea { font: inherit; } }
