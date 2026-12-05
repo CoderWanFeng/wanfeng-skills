@@ -5,7 +5,7 @@ display_name_en: WanFeng Writing Partner
 description: 晚枫写作搭子：把热点事件、官方文档或产品体验变成一篇可以直接发布的中文长文。覆盖全流程——事实核验、按文章类型搭结构、利益前置标题、主动亮短板的反公关写法、配图（默认代码生图，多风格插图 + 网页截图）、素材归档（一篇文章一个子目录，不需要图床）、链接位置格式、分类型发布前检查，最后生成本地排版预览页（参考 MDnice），点「复制到公众号」即可带排版粘贴，不上传后台草稿、不调用公众号接口。写法来自 4 篇高互动实证文章归纳。触发词：「写篇文章」「帮我写教程」「这个产品写个评测」「把这篇改写成文章」「起个标题」「配图怎么做」「新建文章目录」「排版预览」「复制到公众号」。
 description_zh: "把任何 AI 热点、产品体验或官方资料，变成一篇可以直接发到公众号的中文长文。8 步走完全流程：事实核验、按类型搭结构、利益前置标题、主动亮短板、配图（默认代码生图多风格插图和网页截图）、素材归档（一篇文章一个子目录，不需要图床）、链接位置格式、分类型格式检查，最后出一份本地排版预览页，一键复制带排版的全文到公众号编辑器，不上传草稿、不联网、不调接口。写法来自 4 篇高互动实证文章归纳。"
 description_en: "Turn any AI news, product experience, or official document into a publish-ready Chinese long-form article. Full 8-step pipeline: fact verification, type-aware structure, benefit-first headlines, honest limitation disclosure, illustrations (code-drawn multi-style by default + web screenshots), a per-article asset folder (no image host needed), position-aware link formatting, type-aware pre-publish checks, and a local typeset preview page with a one-click 'copy to WeChat' button (inline-styled HTML to the clipboard, no draft upload or API calls). Patterns distilled from 4 high-engagement published articles."
-version: 1.6.0
+version: 1.6.2
 author: 晚枫工作室
 examples_zh:
 - "帮我用 WorkBuddy 新功能写篇公众号文章"
@@ -278,6 +278,7 @@ cover: 已验证的封面图URL
 - [ ] 所有数字可溯源（官方文档 / 自己的截图），无编造
 - [ ] 图片为相对路径 `素材/…`（文件真实存在）或可访问的外链，没有占位链接
 - [ ] 截图已脱敏（无真实姓名、头像、账号 ID）
+- [ ] **隐私区零泄漏**：没有搬用工作区个人隐私区（`个人情况/`）的任何内容 —— 正文与配图无隐私区目录名、无本地绝对路径、无 `file://` 链接，也没有隐私区的具体事实（账户 / 金额 / 持仓 / 标的 / 机构 / 时间 / 文件名）；抽象表述可用（写「我做过量化交易」可以，写具体持仓与收益不行）
 - [ ] 链接格式正确（非微信链接用 `[标题：URL](URL)`）
 - [ ] 链接按位置包装：单独成段用 `> 引用块`，嵌入正文用英文引号 `"` 包住
 - [ ] ⭐ 参考链接：科普 / 评测 / 福利类 ≥ 3 条；纯教程 / 公告类不强求
@@ -334,6 +335,7 @@ python3 "<Skill>/scripts/typeset_preview.py" "<文章.md>" \
 | 在文章中编造数据 | ❌ |
 | 写成只夸不提代价 / 边界的公关稿 | ❌ |
 | 暴露任何人的图床地址、账号、密钥 | ❌ |
+| 引用工作区个人隐私区（`个人情况/`）的内容 | ❌ |
 
 ---
 
@@ -354,7 +356,7 @@ python3 "<Skill>/scripts/typeset_preview.py" "<文章.md>" \
 - **⭐ 高互动写法实证（冲突时以此为准）**：[references/viral-patterns.md](references/viral-patterns.md)
 - **写作规范详解**：[references/writing-guide.md](references/writing-guide.md)
 - **配图与素材归档流程**：[references/image-workflow.md](references/image-workflow.md)
-- **脱敏检查清单**：[references/privacy-checklist.md](references/privacy-checklist.md)
+- **发布前脱敏检查清单（含工作区隐私区硬禁项）**：[references/privacy-checklist.md](references/privacy-checklist.md)
 - **多风格代码生图脚本（默认配图方式）**：[scripts/illustrate.py](scripts/illustrate.py)
 - **新建文章子目录脚本**：[scripts/init_article_dir.py](scripts/init_article_dir.py)
 - **暖白示例插图脚本**：[scripts/warm_illustration.py](scripts/warm_illustration.py)

@@ -24,6 +24,8 @@
     - 图片为外链 http(s) 或本文 素材/ 目录下的本地相对路径（文件须真实存在）、无占位符
     - 参考链接数量与格式（按类型）
     - 固定 Slogan（合作 / 身份公告类可省略）
+    - 工作区隐私区检查：本地绝对路径 / file:// 链接 / 隐私区目录引用判 FAIL，
+      隐私区典型事实特征词判 WARN（提示人工确认内容来源）
     - 实证写法 WARN：固定开场白 / 主动亮短板 / 共情自嘲 / 表格化 /
       官方口径 / 图片来源 / 科普类 AI 原理段 / 链接位置格式
 
@@ -71,6 +73,20 @@ CODE_FENCE_RE = re.compile(r"^\s*(`{3,})\s*(\S*)\s*$")
 
 # 写清楚「是文本」但发布工具高亮词表不认的语言，容易被渲染器拦截
 PSEUDO_LANGS = ("text", "txt", "plaintext", "none")
+
+# ---- 工作区隐私区检查 ----
+# 对外产出不得包含工作区个人隐私区的内容。这里做两层拦截：
+#   硬拦（FAIL）：本地绝对路径、file:// 本地链接、隐私区目录引用 —— 这三类一定是误带
+#   提醒（WARN）：隐私区典型事实特征词 —— 命中不代表违规，但必须人工确认内容来源
+PRIVACY_DIR_PATTERN = re.compile(r"个人情况[\\/]|个人档案[\\/]")
+PRIVACY_LOCAL_PATH = re.compile(r"(?<![A-Za-z0-9])/(?:Users|home)/[^\s\"'`)\]]+")
+PRIVACY_FILE_URL = re.compile(r"file://")
+PRIVACY_FEATURE_WORDS = (
+    "持仓明细", "账户余额", "交易流水", "券商账户",
+    "签证编号", "护照号", "身份证号", "银行卡号", "社保号",
+    "拒签", "递签", "欧盟蓝卡", "居留卡", "Anmeldung",
+    "期望薪资", "offer 薪资", "面试评价", "内部推荐码",
+)
 
 
 def add(level, msg):
@@ -282,6 +298,41 @@ def check(title, fm, body, atype, article_dir=None):
 
     # ---- 链接位置格式（用户指定，只 WARN） ----
     check_link_position(body)
+
+    # ---- 工作区隐私区（硬禁项） ----
+    check_privacy(title, body)
+
+
+def check_privacy(title, body):
+    """工作区隐私区检查：个人隐私区的内容不得进入对外产出。
+
+    硬拦（FAIL）：本地绝对路径、file:// 本地链接、隐私区目录引用 —— 这三类一定是误带。
+    提醒（WARN）：隐私区典型事实特征词 —— 命中不代表违规，但必须人工确认内容来源。
+    """
+    whole = body + "\n" + title
+
+    paths = PRIVACY_LOCAL_PATH.findall(whole)
+    if paths:
+        add(FAIL, "正文出现本地绝对路径，疑似带出工作区内部信息：%s" % paths[0])
+    else:
+        add(OK, "正文与标题未出现本地绝对路径")
+
+    if PRIVACY_FILE_URL.search(whole):
+        add(FAIL, "正文出现 file:// 本地文件链接，不得对外发布")
+    else:
+        add(OK, "正文与标题未出现 file:// 本地链接")
+
+    if PRIVACY_DIR_PATTERN.search(whole):
+        add(FAIL, "正文引用了工作区个人隐私区目录，不得对外发布")
+    else:
+        add(OK, "正文与标题未引用隐私区目录")
+
+    feat = [w for w in PRIVACY_FEATURE_WORDS if w in whole]
+    if feat:
+        add(WARN, "正文出现隐私区典型特征词 %s；若内容来自个人隐私区，"
+            "必须删除后再发布" % feat[:3])
+    else:
+        add(OK, "正文未检出隐私区典型特征词")
 
 
 def check_code_langs(body):

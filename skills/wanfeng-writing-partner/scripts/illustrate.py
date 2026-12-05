@@ -4,24 +4,31 @@
 
 这是**默认配图方式**：不调用任何生图模型、不联网、不花钱。图里的每一个字
 都由调用方（Agent 读文章后）写进 spec，脚本只负责排版绘制，不编造、不改写
-内容。四种风格可选，不选就是 warm 默认风格。
+内容。五种风格可选，不选就是 warm 默认风格。
 
 用法：
   python3 illustrate.py --spec spec.json --out <文章目录>/素材/261201-xxx.jpg
   python3 illustrate.py --spec spec.json --out ... --style ink
   python3 illustrate.py --spec spec.json --out ... --style mograph
+  python3 illustrate.py --spec spec.json --out ... --style editorial
 
 spec.json（文字必须来自文章原文，脚本不生成内容）：
 {
-  "type": "flow" | "compare" | "checklist" | "quote",
+  "type": "flow" | "compare" | "checklist" | "quote" | "stats" | "heatmap",
   "title": "晚枫数字人的三步用法",
   "subtitle": "给素材 → 给台词 → 等出片",
   "eyebrow": "三步用法",                     // 可选
+  "size": [1200, 640],                       // 可选，heatmap / 拼贴建议 [1200, 810]
   "cards": [
     {"no": "1", "title": "丢素材", "body": "一段视频或一张照片"},
     {"no": "2", "title": "给台词", "body": "想让他说的话"},
     {"no": "3", "title": "等出片", "body": "4 到 10 秒的短片"}
   ],
+  // stats 版式用 big（大数字）+ title（这档是什么）+ body（一句人话）
+  // heatmap 版式改用：
+  //   "row_labels": ["做视频", "写代码"], "col_labels": ["免费工具", "免费 Token"],
+  //   "values": [[9, 2], [16, 0]],        // 与正文表格逐格对得上，不许估
+  //   "col_hl": 1,                        // 整列同值时圈出来（可选）
   "footer": "· 晚枫自制插图"                  // 可选
 }
 
@@ -33,9 +40,14 @@ spec.json（文字必须来自文章原文，脚本不生成内容）：
             （冷深墨渐变 #0A0E13→#101720 + 6% 网格 + 左上品牌绿晕光、
               白字 #F3F6F8、品牌绿 #00D693 卡片刻度条、琥珀 #FFC24B 利益点、
               亮青 #9BF0D4 描边强调）。与排版主题 --theme mograph 成套使用。
+  editorial 「深色杂志感（晚枫）」：墨底 #100F0B + 56px 点阵 + 右上柠檬绿/左下
+            红双晕光 + 颗粒暗角，米白正文 #F7F1E3，柠檬绿 #C6F24E 只给最大数字，
+            红 #FF543A 只给"空/坑/已下线"，琥珀 #EEAA48 给会过期的东西。
+            适合晒数据、晒池子、晒对比的证据型文章；与封面同套色。
 
-产出 1200×640（2 倍超采样后 LANCZOS 缩回）。依赖 Pillow；缺依赖会明确报错，
-请用带 Pillow 的解释器运行（例如项目 venv）。
+产出默认 1200×640（2 倍超采样后 LANCZOS 缩回），可用 spec 里的 "size" 覆盖。
+依赖 Pillow；numpy 可选（有则加颗粒暗角）。缺依赖会明确报错，请用带 Pillow 的
+解释器运行（例如项目 venv）。
 """
 import argparse
 import json
@@ -82,6 +94,19 @@ STYLES = {
         "body": (205, 215, 224), "arrow": (0, 214, 147),
         "grad": True, "grid": True, "glow": True, "tick": True,
     },
+    # editorial =「深色杂志感（晚枫）」，公众号封面与正文配图共用的一套色：
+    # 墨底 + 点阵 + 双晕光 + 颗粒暗角。柠檬绿只给最大数字，红只给坑/空/下线，
+    # 琥珀给"会过期"。字体优先腾讯光标楷（无则回落系统黑体），见 _FAM。
+    "editorial": {
+        "bg": (16, 15, 11), "bg2": (22, 21, 16),
+        "card": (30, 29, 24), "panel": (38, 36, 29),
+        "accent": (198, 242, 78), "ink": (247, 241, 227),
+        "line": (56, 53, 43), "dim": (176, 168, 152), "dim2": (120, 113, 100),
+        "red": (255, 84, 58), "amber": (238, 170, 72), "zero": (66, 28, 24),
+        "dot": (48, 45, 36), "badge_fg": (16, 15, 11),
+        "body": (223, 217, 203), "arrow": (198, 242, 78),
+        "grad": True, "dots": True, "glow2": True, "grain": True,
+    },
 }
 
 _FONT_CANDIDATES = [
@@ -91,26 +116,35 @@ _FONT_CANDIDATES = [
     "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
     "C:/Windows/Fonts/msyh.ttc",
 ]
-_fc, _font_path = {}, None
+# editorial 风格优先用腾讯楷黑（封面同款）。用户字体目录用 expanduser 取，
+# 不把用户名写进代码。找不到就回落上面的系统黑体，不影响出图。
+_FONT_BOLD_EXTRA = [os.path.expanduser("~/Library/Fonts/TencentSans-W7.ttf")]
+_FONT_REG_EXTRA = [os.path.expanduser("~/Library/Fonts/TencentSans-W3.ttf")]
+_FAM = "system"                 # main() 按 --style 设为 "editorial"
+_fc, _font_path = {}, {}
 
 
-def _find_font():
-    global _font_path
-    if _font_path:
-        return _font_path
-    for p in _FONT_CANDIDATES:
-        if p and os.path.exists(p):
-            _font_path = p
-            return p
-    raise FileNotFoundError("找不到中文字体，请设置 WARM_ILLUS_FONT=/path/to/font.ttc")
+def _find_font(bold=True):
+    if _FAM == "editorial":
+        cands = (_FONT_BOLD_EXTRA if bold else _FONT_REG_EXTRA) + _FONT_CANDIDATES
+    else:
+        cands = _FONT_CANDIDATES
+    key = ("path", _FAM, bold)
+    if key not in _font_path:
+        _font_path[key] = next((p for p in cands if p and os.path.exists(p)), "")
+        if not _font_path[key]:
+            raise FileNotFoundError(
+                "找不到中文字体，请设置 WARM_ILLUS_FONT=/path/to/font.ttc")
+    return _font_path[key]
 
 
 def font(size, bold=True):
-    key = (size, bold)
+    key = (size, bold, _FAM)
     if key not in _fc:
-        fp = _find_font()
+        fp = _find_font(bold)
+        idx = 2 if (bold and fp.endswith(".ttc")) else 0
         try:
-            _fc[key] = ImageFont.truetype(fp, int(size * S), index=2 if bold else 0)
+            _fc[key] = ImageFont.truetype(fp, int(size * S), index=idx)
         except Exception:
             _fc[key] = ImageFont.truetype(fp, int(size * S))
     return _fc[key]
@@ -151,8 +185,26 @@ def wrap(s, size, maxw, bold=True):
     return lines
 
 
+def add_grain_vignette(img, sigma=2.6, vignette=0.30):
+    """颗粒 + 暗角（editorial 专用，让深底不像纯色 PPT）。没装 numpy 就直接返回，
+    不影响出图，只是画面略平。噪声按行加同一个值（竖条状），比逐像素更接近胶片。"""
+    try:
+        import numpy as np
+    except ImportError:
+        return img
+    w, h = img.size
+    arr = np.asarray(img.convert("RGB")).astype(np.int16)
+    arr += np.random.normal(0, sigma, (h, 1, 1)).astype(np.int16)
+    yy, xx = np.mgrid[0:h, 0:w]
+    d = np.sqrt((xx - w / 2) ** 2 + (yy - h / 2) ** 2) / (np.hypot(w, h) / 2)
+    f = (1 - vignette * np.clip(d, 0, 1) ** 1.6)[..., None]
+    arr = np.clip(arr * f, 0, 255).astype(np.uint8)
+    return Image.fromarray(arr).convert("RGBA")
+
+
 def make_background(C):
     """mograph：竖向渐变 + 6% 网格 + 左上品牌绿晕光（§4.1 bg_layer）。
+    editorial：竖向渐变 + 56px 点阵 + 右上柠檬绿/左下红晕光 + 颗粒暗角。
     旧三风格仍是纯色。半透明元素走独立 RGBA 图层再 alpha_composite——
     Pillow 直接把半透明画在 RGBA 图上会丢弃 alpha、变成实色边。"""
     img = Image.new("RGBA", (W * S, H * S), C["bg"] + (255,))
@@ -173,11 +225,30 @@ def make_background(C):
         for yy in range(0, H * S, step):
             gd.line([(0, yy), (W * S, yy)], fill=(255, 255, 255, 15))
         img = Image.alpha_composite(img, layer)
+    if C.get("dots"):                       # 点阵比网格更柔，深底不刺眼
+        layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        gd = ImageDraw.Draw(layer)
+        step, r = 56 * S, max(1, S)
+        dc = C.get("dot", (48, 45, 36)) + (255,)
+        for yy in range(step // 2, H * S, step):
+            for xx in range(step // 2, W * S, step):
+                gd.ellipse([xx - r, yy - r, xx + r, yy + r], fill=dc)
+        img = Image.alpha_composite(img, layer)
     if C.get("glow"):
         layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
         ImageDraw.Draw(layer).ellipse(
             [(-170 * S, -220 * S), (400 * S, 300 * S)], fill=C["accent"] + (40,))
         img = Image.alpha_composite(img, layer.filter(ImageFilter.GaussianBlur(110 * S)))
+    if C.get("glow2"):                      # 两处晕光：右上主色给"多"，左下红给"坑"
+        layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+        ld = ImageDraw.Draw(layer)
+        ld.ellipse([(W - 560) * S, -280 * S, (W + 200) * S, 420 * S],
+                   fill=C["accent"] + (34,))
+        ld.ellipse([-240 * S, (H - 360) * S, 420 * S, (H + 180) * S],
+                   fill=C.get("red", (255, 84, 58)) + (26,))
+        img = Image.alpha_composite(img, layer.filter(ImageFilter.GaussianBlur(120 * S)))
+    if C.get("grain"):
+        img = add_grain_vignette(img)
     return img
 
 
@@ -330,8 +401,90 @@ def draw_quote(img, C, spec, top):
                  bold=False, maxw=W - 2 * PAD - 160, minsize=16)
 
 
+def draw_stats(img, C, spec, top):
+    """大数字版式：一栏一个数，配一句"这是什么"和一句"代价"。
+    数字必须能在正文里找到同一口径，不许为了好看凑数。"""
+    cards = spec.get("cards", [])[:4]
+    n = max(1, len(cards))
+    gap = 28
+    cw = (W - 2 * PAD - gap * (n - 1)) / n
+    ch = H - top - 88
+    for i, c in enumerate(cards):
+        x = PAD + i * (cw + gap)
+        col = tuple(c.get("color") or C["accent"])   # JSON 传进来是 list，转成 tuple
+        card(img, (x, top, cw, ch), C)
+        d = ImageDraw.Draw(img)
+        d.rounded_rectangle([x * S, top * S, (x + cw) * S, (top + 8) * S],
+                            radius=4 * S, fill=col + (255,))
+        fit_text(img, (x + cw / 2, top + 86), c.get("big", ""), 54,
+                 col, anchor="mm", maxw=cw - 40, minsize=30)
+        fit_text(img, (x + 22, top + 138), c.get("title", ""), 23, C["ink"],
+                 maxw=cw - 44, minsize=17)
+        lines = wrap(c.get("body", ""), 19, cw - 44, bold=False)
+        body_lines(img, lines, x + 22, top + 182, 19, C, lh=30, max_lines=5)
+
+
+def draw_heatmap(img, C, spec, top):
+    """N×M 格子热力图。三条从返工里换来的规矩：
+    ① 0 格必须跟有值的格子长得不一样（红底 + "空"），否则读者以为"没数据"；
+    ② 中间档的格子底色会逼近卡片色，所以正文一律用米白，只有满格用反色；
+    ③ 整列同值时用绿框圈出来并说明原因，不圈的话读者会以为是 bug。"""
+    rows, cols = spec.get("row_labels", []), spec.get("col_labels", [])
+    vals = spec.get("values", [])
+    if not rows or not cols or not vals:
+        return
+    d = ImageDraw.Draw(img)
+    gx = PAD + 132
+    gap = 12
+    hh = 46
+    gh = H - top - 96
+    rh = max(40, (gh - hh - gap) / len(rows))
+    cw = (W - gx - PAD - gap * (len(cols) - 1)) / len(cols)
+    mx = max([v for r in vals for v in r] + [1])
+    for j, lab in enumerate(cols):
+        x = gx + j * (cw + gap)
+        fit_text(img, (x + 10, top + hh / 2), lab, 20, C["dim"], bold=False,
+                 maxw=cw - 16, minsize=13, anchor="lm")
+    for i, rl in enumerate(rows):
+        y = top + hh + gap + i * (rh + gap)
+        fit_text(img, (PAD, y + rh / 2), rl, 22, C["ink"],
+                 maxw=gx - PAD - 18, minsize=15, anchor="lm")
+        for j in range(len(cols)):
+            v = vals[i][j] if j < len(vals[i]) else 0
+            x = gx + j * (cw + gap)
+            if v == 0:
+                fill = C.get("zero", (66, 28, 24))
+            elif v >= mx:
+                fill = C["accent"]
+            else:                       # 按值深浅做有限渐变，最亮只到米白的 37%
+                t = v / mx
+                fill = tuple(int(C["bg"][k] + (C["ink"][k] - C["bg"][k])
+                                 * (0.05 + 0.32 * t)) for k in range(3))
+            d.rounded_rectangle([x * S, y * S, (x + cw) * S, (y + rh) * S],
+                                radius=12 * S, fill=fill + (255,),
+                                outline=C["line"] + (255,), width=S)
+            if v == 0:
+                text(img, (x + cw / 2, y + rh / 2 - 12), "空", 22,
+                     C.get("red", (255, 84, 58)), anchor="mm")
+                text(img, (x + cw / 2, y + rh / 2 + 14), "0 条候选", 15,
+                     C["dim2"], bold=False, anchor="mm")
+            else:
+                fit_text(img, (x + cw / 2, y + rh / 2), str(v), 34,
+                         C.get("badge_fg", C["bg"]) if v >= mx else C["ink"],
+                         anchor="mm", maxw=cw - 18, minsize=20)
+    hl = spec.get("col_hl")
+    if isinstance(hl, int) and 0 <= hl < len(cols):
+        x0 = gx + hl * (cw + gap)
+        y0 = top + hh + gap
+        y1 = top + hh + gap + len(rows) * (rh + gap) - gap
+        d.rounded_rectangle([x0 * S, y0 * S, (x0 + cw) * S, y1 * S],
+                            radius=14 * S, outline=C["accent"] + (255,),
+                            width=3 * S)
+
+
 DRAWERS = {"flow": draw_flow, "compare": draw_compare,
-           "checklist": draw_checklist, "quote": draw_quote}
+           "checklist": draw_checklist, "quote": draw_quote,
+           "stats": draw_stats, "heatmap": draw_heatmap}
 
 
 def save(img, out):
@@ -351,8 +504,11 @@ def main():
     ap.add_argument("--out", help="输出图片路径，建议放本文 素材/ 目录")
     ap.add_argument("--style", choices=list(STYLES), default="warm",
                     help="风格：warm 默认 / ink 极简 / note 便签 / "
-                         "mograph 剪视频（晚枫）冷深墨品牌绿")
+                         "mograph 剪视频（晚枫）冷深墨品牌绿 / "
+                         "editorial 深色杂志感（墨底柠檬绿，晒数据晒池子用）")
     a = ap.parse_args()
+    global _FAM, W, H
+    _FAM = "editorial" if a.style == "editorial" else "system"
 
     spec_path = Path(a.spec).expanduser().resolve()
     if not spec_path.is_file():
@@ -373,6 +529,16 @@ def main():
         print(json.dumps({"error": "spec 缺 title（图里的字必须来自原文，不能编造）"},
                          ensure_ascii=False))
         return 1
+    if t == "heatmap" and not (spec.get("row_labels") and spec.get("col_labels")
+                               and spec.get("values")):
+        print(json.dumps({"error": "heatmap 需要 row_labels / col_labels / values "
+                                   "三项，values 的行列数要与标签对得上"},
+                         ensure_ascii=False))
+        return 1
+    size = spec.get("size")
+    if isinstance(size, (list, tuple)) and len(size) == 2 and \
+            all(isinstance(v, int) and 400 <= v <= 2400 for v in size):
+        W, H = size[0], size[1]
 
     out = Path(a.out).expanduser().resolve() if a.out else (
         Path.cwd() / "素材" /
