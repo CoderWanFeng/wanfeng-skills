@@ -11,6 +11,10 @@
 
 零依赖（只用标准库）。设计上让 AI 不必脑内记映射表，直接跑脚本拿候选。
 
+资料包（独立于 skill 版本号）：
+  main() 出结果后由 resources.attach() 按工具名补「返佣 → 文章 → 视频 → 官方」四级资料，
+  pick() 的筛选 / 排序 / 空白组合分支零改动；资料库缺失时优雅降级为空资料包、不崩。
+
 用法：
   python3 pick.py --use 做视频 --way 1
   python3 pick.py --use 写代码 --way 2 --limit 3
@@ -24,6 +28,15 @@ import json
 import re
 import sys
 from pathlib import Path
+
+# 资料包：同目录 import（安装副本中间态若缺 resources.py，降级为空资料包、不崩）
+_SCRIPT_DIR = Path(__file__).resolve().parent
+if str(_SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(_SCRIPT_DIR))
+try:
+    import resources as _res
+except Exception:            # noqa: BLE001 - 资料包缺失 / 损坏时照常出卡
+    _res = None
 
 # ---------- 第 1 问：做什么（用途）----------
 USES = {
@@ -261,6 +274,10 @@ def main():
         return 2
     result = pick(load_all(ref), use, way, args.limit)
 
+    # 资料包在推荐结果出来后附加，不改变 pick() 的入选顺序与空白组合分支
+    if _res is not None:
+        result = _res.attach(result, _res.load_resources(ref))
+
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
         return 0
@@ -279,6 +296,20 @@ def main():
         print(f"    📖 {c['evidence']}")
         if c["promo"]:
             print("    💡 含推广参数（需披露）")
+        # 📦 资料包：四级分组、返佣置顶、空的级整段不显示、四级全空跳过整段
+        res = c.get("resources") or {}
+        if any(res.get(lv) for lv in ("返佣", "文章", "视频", "官方")):
+            print("    📦 资料包（返佣 → 文章 → 视频 → 官方）：")
+            for lv in ("返佣", "文章", "视频", "官方"):
+                items = res.get(lv) or []
+                if not items:
+                    continue
+                print(f"      · {lv}：")
+                for e in items:
+                    line = f"        - [{e['title']}]({e['url']})"
+                    if lv == "返佣":
+                        line += f" —— {e['disclosure']}"
+                    print(line)
     if result["disclosure"]["text"]:
         print("\n" + result["disclosure"]["text"])
     if result["expiry_warning"]["hit"]:
