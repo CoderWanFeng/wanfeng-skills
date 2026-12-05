@@ -125,7 +125,7 @@ function parseArgs() {
     platform: null, type: 'cover', style: 'default', output: null,
     width: null, height: null, ratio: null, baseWidth: null, baseHeight: null,
     label: null, article: null, interactive: false, allPlatforms: false,
-    kicker: null, hammer: null, sub: null, cards: null,
+    kicker: null, hammer: null, sub: null, footer: null, ep: null, avatar: null, cards: null,
   };
 
   for (let i = 0; i < args.length; i++) {
@@ -143,6 +143,9 @@ function parseArgs() {
     else if (arg === '--kicker' && args[i + 1]) { opts.kicker = args[++i]; }
     else if (arg === '--hammer' && args[i + 1]) { opts.hammer = args[++i]; }
     else if (arg === '--sub' && args[i + 1]) { opts.sub = args[++i]; }
+    else if (arg === '--footer' && args[i + 1]) { opts.footer = args[++i]; }
+    else if (arg === '--ep' && args[i + 1]) { opts.ep = args[++i]; }
+    else if (arg === '--avatar' && args[i + 1]) { opts.avatar = args[++i]; }
     else if (arg === '--article' && args[i + 1]) { opts.article = args[++i]; }
     else if (arg === '--interactive' || arg === '-i') { opts.interactive = true; }
     else if (arg === '--all-platforms') { opts.allPlatforms = true; }
@@ -178,13 +181,16 @@ function printHelp() {
   console.log('  --output <dir>/        → 目录，按平台分 <dir>/<platform>/cover-v1.html');
   console.log('  --output <dir>/foo.html → 文件路径，原样输出（不分子目录）');
   console.log('');
-  console.log('  # 8. 注入内容（v5.4 新增 · 免手改 HTML）');
+  console.log('  # 8. 注入内容（v5.4 新增 · 免手改 HTML，扩展支持 footer/ep/avatar）');
   console.log('  node pick-template.js --platform xhs \\');
   console.log('    --kicker "6 个 <em>AI Skill</em>" --hammer "6 合一" \\');
-  console.log('    --sub \'AI 从<span class="hl">噪声</span>中<br/>长出合影\' --output imgs/');
-  console.log('  # 或 frontmatter：kicker / hammer / sub / cards（缩进列表）');
-  console.log('  # 或交互模式 -i 会逐步问 kicker / hammer / sub / 卡片');
+  console.log('    --sub \'AI 从<span class="hl">噪声</span>中<br/>长出合影\' \\');
+  console.log('    --footer "程序员晚枫 · 免费AI合集" --ep "EP.01" --avatar "/assets/avatar.png" --output imgs/');
+  console.log('  # 或 frontmatter：kicker / hammer / sub / footer / ep / avatar / cards（缩进列表）');
+  console.log('  # 或交互模式 -i 会逐步问所有内容（头像、底部文案、期号、卡片）');
   console.log('');
+  console.log('新增内容参数：--kicker（顶标）、--hammer（视觉锤大字）、--sub（主副标）、');
+  console.log('               --footer（底部 slogan）、--ep（期号）、--avatar（头像路径）');
   console.log('平台 (--platform):');
   for (const [k, v] of Object.entries(PLATFORMS)) {
     console.log(`  ${k.padEnd(15)} ${v.label.padEnd(15)} ${v.ratio ? v.ratio.padEnd(8) : '(custom)'.padEnd(8)} ${v.width || '-'}×${v.height || '-'}`);
@@ -413,12 +419,13 @@ function setDimensions(html, width, height, platformKey, type, label) {
 // ===== 内容注入（v5.4 新增 · 打通 内容→HTML）=====
 
 /**
- * 把 opts 里的文案 / 卡片注入到模板 HTML。
- * 支持字段：kicker（顶标）/ hammer（视觉锤大字）/ sub（主副标）/ cards（卡片数组）。
+ * 把 opts 里的文案 / 卡片 / 头像注入到模板 HTML。
+ * 支持字段：kicker（顶标）/ hammer（视觉锤大字）/ sub（主副标）/ cards（卡片数组）/ footer（底部 slogan）/ ep（期号）/ avatar（头像路径）
  * 未提供的字段保留模板占位，不动。
  *
  * 注意：kicker / sub / hammer 的值允许含原始 HTML（如 <br/>、<span class="hl">、<em>），
  * 由调用方 / frontmatter 作者负责，injectContent 不转义（视觉锤 hammer 会转义避免属性破坏）。
+ * 头像字段：.avatar 元素默认路径是 /assets/avatar.png，注入相对路径。
  */
 function injectContent(html, opts) {
   let updated = html;
@@ -453,7 +460,31 @@ function injectContent(html, opts) {
     );
   }
 
-  // 4. cards（卡片数组）→ 重写 .cards 区块（保留 <section> 外壳）
+  // 4. footer（底部 slogan）→ 替换 .footer-account 内容
+  if (opts.footer) {
+    updated = updated.replace(
+      /(<div class="footer-account">)[\s\S]*?(<\/div>)/,
+      `$1${opts.footer}$2`,
+    );
+  }
+
+  // 5. ep（期号）→ 替换 .footer-ep 内容
+  if (opts.ep) {
+    updated = updated.replace(
+      /(<div class="footer-ep">)[\s\S]*?(<\/div>)/,
+      `$1${opts.ep}$2`,
+    );
+  }
+
+  // 6. avatar（真人头像）→ 替换 .avatar img 路径
+  if (opts.avatar) {
+    updated = updated.replace(
+      /(<div class="avatar">)[\s\S]*?(<img\s+src\s*=\s*["'])[^"']*(["'][^>]*>)/,
+      `$1$2${opts.avatar}$3`,
+    );
+  }
+
+  // 7. cards（卡片数组）→ 重写 .cards 区块（保留 <section> 外壳）
   if (Array.isArray(opts.cards) && opts.cards.length) {
     const cardsHtml = opts.cards.map((c, i) => {
       const pick = c.pick ? ' pick' : '';
@@ -515,13 +546,16 @@ async function interactiveMode() {
   const styleInput = await ask(`风格档位 (default/compact/bold，默认 default): `);
   const outputInput = await ask(`输出路径 (HTML 文件或目录): `);
 
-  // 内容填写（v5.4）：kicker / hammer / sub / 卡片
-  let kicker = null, hammer = null, sub = null, cards = null;
+  // 内容填写（v5.4 扩展）：kicker / hammer / sub / footer / ep / avatar / 卡片
+  let kicker = null, hammer = null, sub = null, footer = null, ep = null, avatar = null, cards = null;
   const wantsContent = await ask(`现在填封面内容 (y/N，默认 N → 用模板占位): `);
   if (/^y(es)?$/i.test(wantsContent)) {
     kicker = await ask(`  kicker（顶标小字，如 6 个 AI Skill，可空）: `) || null;
     hammer = await ask(`  hammer（视觉锤大字，如 6 或 穿越，可空）: `) || null;
     sub = await ask(`  sub（主副标，可含 <br/> 换行 / <span class="hl">高亮</span>，可空）: `) || null;
+    footer = await ask(`  底部 slogan（如 <账号名> · <slogan>，可空）: `) || null;
+    ep = await ask(`  期号（如 EP.01，可空）: `) || null;
+    avatar = await ask(`  头像路径（如 /assets/avatar.png，当前模板有占位图，可空）: `) || null;
     const cardsCount = await ask(`  卡片数 (1-5，默认 3，0 = 不改卡片): `);
     const n = cardsCount === '' ? 3 : parseInt(cardsCount, 10);
     if (n > 0) {
@@ -563,7 +597,7 @@ async function interactiveMode() {
     type: typeInput || 'cover',
     style: styleInput || 'default',
     output: outputInput,
-    kicker, hammer, sub, cards,
+    kicker, hammer, sub, footer, ep, avatar, cards,
     width, height, ratio, label,
     interactive: false,  // 防止递归
   };

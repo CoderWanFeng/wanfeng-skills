@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>极简口播封面 · 9:16 1080×1920</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  /* 极简竖版口播封面 · 9:16 1080×1920 · 2026现代风格 */
+  :root {
+    --w: 1080px;
+    --h: 1920px;
+    --bg: #121212;
+    --ink: #ffffff;
+    --accent: #00d4ff; /* 亮蓝，极简对比 */
+    --secondary: #ff6b6b;
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); }
+  body {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  }
+  .cover {
+    width: var(--w); height: var(--h);
+    position: relative; overflow: hidden;
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+    color: var(--ink);
+    display: flex; flex-direction: column; padding: 80px 60px;
+  }
+
+  /* 极简顶部信息 */
+  .top {
+    flex: 0 0 auto;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 100px;
+  }
+  .platform-tag {
+    font-size: 16px; font-weight: 600; letter-spacing: 2px;
+    color: var(--accent);
+  }
+  .date-tag { font-size: 14px; color: #888; }
+
+  /* 大标题区 · 超大字 · 极简排版 */
+  .title {
+    flex: 1;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .kicker {
+    font-size: 24px; font-weight: 500; color: #aaa; margin-bottom: 30px;
+    letter-spacing: 1px;
+  }
+  .main-text {
+    font-size: 72px; font-weight: 900; line-height: 1.1;
+    letter-spacing: -2px;
+  }
+  .main-text .highlight { color: var(--secondary); }
+  .sub-text {
+    font-size: 36px; font-weight: 400; margin-top: 30px; color: #ddd;
+    line-height: 1.2;
+  }
+
+  /* 极简底部标签 */
+  .bottom {
+    flex: 0 0 auto;
+    display: flex; flex-direction: column; gap: 12px;
+    border-top: 1px solid #333; padding-top: 40px;
+  }
+  .channel { font-size: 18px; font-weight: 600; }
+  .tagline { font-size: 14px; color: #888; }
+</style>
+</head>
+<body>
+  <article class="cover"
+           data-composition-id="minimal-oral-v1"
+           data-width="1080"
+           data-height="1920">
+
+    <!-- 顶部 -->
+    <div class="top">
+      <span class="platform-tag">YOUTUBE · 9:16</span>
+      <span class="date-tag">2026年12月</span>
+    </div>
+
+    <!-- 中间主标题 -->
+    <section class="title">
+      <div class="kicker">极简风格 · 自媒体口播</div>
+      <h1 class="main-text">10 个<span class="highlight">不为人知</span>的口播技巧</h1>
+      <div class="sub-text">让你的视频完播率提升 50% · 无需剪辑软件</div>
+    </section>
+
+    <!-- 底部 -->
+    <div class="bottom">
+      <div class="channel">程序员晚枫 · 自媒体</div>
+      <div class="tagline">每天分享一个自媒体干货 · 竖版视频必看</div>
+    </div>
+  </article>
+</body>
+</html>

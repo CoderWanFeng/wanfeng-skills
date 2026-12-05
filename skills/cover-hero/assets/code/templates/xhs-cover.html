@@ -46,6 +46,11 @@
     font-size: 14px; font-weight: 700; letter-spacing: 4px;
     z-index: 5;
   }
+  .topbar .avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    overflow: hidden; margin-right: 10px;
+  }
+  .topbar .avatar img { width: 100%; height: 100%; object-fit: cover; }
   .topbar .left { display: flex; align-items: center; gap: 10px; }
   .topbar .left .dot {
     width: 9px; height: 9px;
@@ -177,6 +182,7 @@
            data-height="1440">
 
     <div class="topbar">
+      <div class="avatar"><img src="/assets/avatar.png" alt="头像"/></div>
       <div class="left"><span class="dot"></span>AI · 图像生成 · 父亲节</div>
       <div class="right">小红书 · 2026-06</div>
     </div>

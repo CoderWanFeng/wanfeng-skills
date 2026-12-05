@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>竖版口播封面 · 3:4 1080×1440</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  /* 新竖版口播封面模板 · 3:4 1080×1440 · 现代简洁风格 */
+  :root {
+    --w: 1080px;
+    --h: 1440px;
+    --bg: #ffffff;
+    --ink: #1f1f1f;
+    --accent: #ff4b6b; /* 小红书主题色，对比鲜明 */
+    --secondary: #40bfff;
+    --light: #f5f5f5;
+  }
+  html, body { margin: 0; padding: 0; background: #f0f0f0; }
+  body {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  }
+  .cover {
+    width: var(--w); height: var(--h);
+    position: relative; overflow: hidden;
+    background: var(--bg); color: var(--ink);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+    display: flex; flex-direction: column;
+  }
+
+  /* 主播信息栏 · 简洁现代 */
+  .header {
+    flex: 0 0 auto; height: 80px;
+    display: flex; align-items: center; gap: 16px;
+    padding: 0 40px;
+    border-bottom: 1px solid #eee;
+  }
+  .avatar {
+    width: 50px; height: 50px; border-radius: 50%;
+    overflow: hidden; border: 2px solid var(--accent);
+  }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .channel-info { flex: 1; }
+  .channel-name { font-size: 18px; font-weight: 700; }
+  .video-title { font-size: 14px; color: #666; margin-top: 4px; }
+
+  /* 主标题区 · 超大字体 · 视觉焦点 */
+  .title-area {
+    flex: 1;
+    padding: 60px 50px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .kicker { font-size: 20px; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+  .main-title {
+    font-size: 64px; font-weight: 900; line-height: 1.1;
+    letter-spacing: -2px; margin: 0;
+  }
+  .main-title .highlight { color: var(--accent); }
+  .sub-title {
+    font-size: 28px; font-weight: 500; margin-top: 20px; color: #555;
+  }
+
+  /* 关键信息区 · 简洁卡片 */
+  .key-points {
+    flex: 0 0 auto; height: 220px;
+    padding: 0 50px 40px;
+    display: flex; gap: 20px; align-items: stretch;
+  }
+  .point-card {
+    flex: 1; background: var(--light);
+    border-radius: 16px; padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    border-left: 4px solid var(--secondary);
+  }
+  .point-number { font-size: 24px; font-weight: 900; color: var(--secondary); }
+  .point-text { font-size: 18px; font-weight: 600; line-height: 1.3; }
+
+  /* 脚注区 · 简洁底部信息 */
+  .footer {
+    flex: 0 0 auto; height: 50px;
+    padding: 0 40px; display: flex;
+    justify-content: space-between; align-items: center;
+    border-top: 1px solid #eee;
+    font-size: 12px; color: #999;
+  }
+</style>
+</head>
+<body>
+  <article class="cover"
+           data-composition-id="new-xhs-oral-v1"
+           data-width="1080"
+           data-height="1440">
+
+    <!-- 主播信息 -->
+    <div class="header">
+      <div class="avatar"><img src="/assets/avatar.png" alt="主播头像"/></div>
+      <div class="channel-info">
+        <div class="channel-name">程序员晚枫</div>
+        <div class="video-title">口播视频 · 自媒体新玩法</div>
+      </div>
+    </div>
+
+    <!-- 主标题 -->
+    <section class="title-area">
+      <div class="kicker">今日口播 · 重点</div>
+      <h1 class="main-title">3 个技巧让你的<span class="highlight">自媒体口播</span>播放量翻倍</h1>
+      <div class="sub-title">轻松抓住用户眼球 · 提升完播率</div>
+    </section>
+
+    <!-- 关键信息卡片 -->
+    <section class="key-points">
+      <div class="point-card">
+        <div class="point-number">01</div>
+        <div class="point-text">开头3秒抓住注意力</div>
+      </div>
+      <div class="point-card">
+        <div class="point-number">02</div>
+        <div class="point-text">语速放缓搭配字幕放大</div>
+      </div>
+      <div class="point-card">
+        <div class="point-number">03</div>
+        <div class="point-text">用手势配合观点</div>
+      </div>
+    </section>
+
+    <!-- 底部脚注 -->
+    <div class="footer">
+      <span>2026年 · 新风格口播封面 · 竖版3:4</span>
+      <span>来自 cover-hero v2.0</span>
+    </div>
+  </article>
+</body>
+</html>

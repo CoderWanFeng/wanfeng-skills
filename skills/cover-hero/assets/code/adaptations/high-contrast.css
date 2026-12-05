@@ -4,13 +4,13 @@
  * 调整：
  * - 顶栏加高（44px）让信息在小屏更清晰
  * - 圆点纹理加密（24px 间距）
- * - 主标字号加大（56px）
+ * - 主标字号加大（匹配 .num 200px 至视觉等效）
  * - 卡片描边 3px（默认 2.5px，加强存在感）
  * - 强调色改小红书品牌红 `#ff2d55`
  */
 
-.top-bar { height: 44px !important; }
+.topbar { height: 44px !important; }
 body { background-size: 24px 24px !important; }
-.info .title { font-size: 56px !important; }
-.card { border-width: 3px !important; }
+.hero .num { font-size: 200px !important; } /* 匹配模板已有 .num 而非 .info .title */
+.item { border-width: 3px !important; } /* 匹配模板 .item 而非 .card */
 :root { --accent: #ff2d55 !important; }

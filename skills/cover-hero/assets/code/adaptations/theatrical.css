@@ -10,8 +10,8 @@
  * - 卡片硬阴影加大（8px）制造立体
  */
 
-.top-bar { height: 56px !important; }
-.hammer .big { font-size: 240px !important; }
-.info .title { font-size: 64px !important; max-width: 80%; }
+.topbar { height: 56px !important; }
+.hero .num { font-size: 240px !important; }
+.hero .sub { font-size: 64px !important; max-width: 80%; }
 .badge { transform: rotate(-3deg) !important; }
-.card { box-shadow: 8px 8px 0 #0b0d12 !important; }
+.item { box-shadow: 8px 8px 0 #0b0d12 !important; }
