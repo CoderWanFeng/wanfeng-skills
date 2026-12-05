@@ -5,7 +5,7 @@ display_name_en: WanFeng Mograph Pro
 description: "晚枫自动剪视频-Pro：把真人口播或文稿生成的数字人混剪做成有设计感的成片 + 封面（逐帧自己画、整屏排版、圆形人头、步骤条、一段话配一个画面、按语速配画面、说什么就出现什么效果、任意文稿通用、效果参数从口播句子里抽不写死、竖横版与各平台比例可选、音量自动对齐、封面换字换 logo）。**这是晚枫工作室自有账号的完整成片打法**，从选择素材来源 → 确认是否生成宽屏 → 确认文稿与语义分镜 → 准备素材 → 排画面 → 先看单张画面 → 出整条片子 → 最后检查 → 统一音量 → 写交付说明 → 做封面，一条龙，不联网找现成卡片代码、不装 Node、不起浏览器。先选择真人视频或文稿生成数字人，两条线都做语义 A/B 预分镜；真人始终可见，数字人 B-roll 无人像。数字人引擎内置，按阶段授权生成。日常随手拍碎片 vlog 不在这条线里，用姊妹技能「晚枫自动剪vlog」（mograph-vlog）。触发词：数字人混剪、文稿生成视频、自动剪辑、口播加动画、口播动效、给视频贴片、加花字、加数据卡、上下左右弹卡、晚枫专用、晚枫风格、我们自己的风格剪、Pro 版、mograph-pro、做封面、换个封面、封面换皮、换 logo、产品 logo、下 logo、下载 logo、logo 素材、加配图、找配图、加截图、素材采集、出样片、先出样片、品牌 logo 自动下载、提到品牌自动挂 logo、视频里放产品 logo。"
 description_zh: "9 块钱，你拿到一条能直接发的视频和一张配好的封面。给你一段口播视频，或者只给一段话就行。以前你要自己剪、自己配图、自己调声音、自己做封面，现在它全干：先剪掉废话（实测 3 分钟原话剪成 1 分 21 秒），再一句话配一个画面、你说的数字自己会动、提到的品牌 logo 它自己去官网找官方图挂上。26 项检查全程盯着，不用懂剪辑，也不用装软件。"
 description_en: "For 9 RMB you get one ready-to-post video plus a matching cover. Give it a talking-head clip, or just a script. Cutting, illustrations, audio levels and the cover used to be your job - now it does all of it: it drops the dead air (measured: 3 minutes of raw talking cut to 1 minute 21 seconds), matches one visual to every sentence, animates the numbers you mention, and pulls official brand logos straight from the source site when you name a brand. 26 checks run along the way, so no editing skills and no extra software are needed."
-version: 1.7.0
+version: 1.7.1
 agent_created: true
 author: 晚枫工作室
 license: MIT-0
@@ -143,6 +143,8 @@ metadata:
 
 **交付时必带四句话**：时间戳是实测还是估算 / 画幅档位与成片分辨率 / 封面用哪套 CONFIG / 配图是用户给的·网上找的·动画兜底的；原始口播还要说明是否删减。工程目录深处的 MP4 一律留档不发布。
 完整目录、发布包整理话术、8 条已知限制见 `execution-flow.md` §12–§13。
+
+**交付前隐私闸**：口播稿、配图、封面文字里不得出现工作区个人隐私区（个人档案 / 金融记录 / 移民材料 / 求职简历）的内容，也不得出现本地绝对路径；素材只取工作区的对外目录（内容更新 / 商单投放），不碰个人隐私目录。违反这条的成片一旦发布就不可撤回。
 
 ---
 
