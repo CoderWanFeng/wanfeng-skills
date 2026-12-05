@@ -5,7 +5,8 @@ set -euo pipefail
 
 NAME="${1:?用法: bash 新建横版长视频工程.sh <选题名> [目标父目录]}"
 ROOT="${2:-$PWD}"
-TPL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+TPL_DIR="$SKILL_DIR/横版长视频"
 DIR="$ROOT/$NAME"
 
 if [ -e "$DIR" ]; then
