@@ -4,12 +4,12 @@
 
 这是**默认配图方式**：不调用任何生图模型、不联网、不花钱。图里的每一个字
 都由调用方（Agent 读文章后）写进 spec，脚本只负责排版绘制，不编造、不改写
-内容。五种风格可选，不选就是 warm 默认风格。
+内容。五种风格可选，不选就是 mograph 默认风格。
 
 用法：
-  python3 illustrate.py --spec spec.json --out <文章目录>/素材/261201-xxx.jpg
+  python3 illustrate.py --spec spec.json --out <文章目录>/素材/261201-xxx.jpg   # 默认 mograph
+  python3 illustrate.py --spec spec.json --out ... --style warm
   python3 illustrate.py --spec spec.json --out ... --style ink
-  python3 illustrate.py --spec spec.json --out ... --style mograph
   python3 illustrate.py --spec spec.json --out ... --style editorial
 
 spec.json（文字必须来自文章原文，脚本不生成内容）：
@@ -33,10 +33,10 @@ spec.json（文字必须来自文章原文，脚本不生成内容）：
 }
 
 风格：
-  warm      默认，暖白底 + 橙红强调，与既有 warm_illustration.py 一致
+  warm      暖白底 + 橙红强调，与既有 warm_illustration.py 一致（纯观点、生活向文章）
   ink       纯白底 + 墨黑 + 细线，极简克制
   note      浅黄便签底 + 深棕字，轻松随性
-  mograph   「剪视频（晚枫）」：与 mograph-pro 自动剪视频同一套设计令牌
+  mograph   「剪视频（晚枫）」：默认风格，与 mograph-pro 自动剪视频同一套设计令牌
             （冷深墨渐变 #0A0E13→#101720 + 6% 网格 + 左上品牌绿晕光、
               白字 #F3F6F8、品牌绿 #00D693 卡片刻度条、琥珀 #FFC24B 利益点、
               亮青 #9BF0D4 描边强调）。与排版主题 --theme mograph 成套使用。
@@ -502,9 +502,13 @@ def main():
     ap = argparse.ArgumentParser(description="晚枫写作搭子 · 代码生图（多风格）")
     ap.add_argument("--spec", required=True, help="内容 spec.json（文字来自文章原文）")
     ap.add_argument("--out", help="输出图片路径，建议放本文 素材/ 目录")
-    ap.add_argument("--style", choices=list(STYLES), default="warm",
-                    help="风格：warm 默认 / ink 极简 / note 便签 / "
-                         "mograph 剪视频（晚枫）冷深墨品牌绿 / "
+    # 默认风格口径（2026-12-13 用户确认）：
+    #   AI 工具 / 产品测评类文章不指定风格 → mograph（冷深墨 + 品牌绿，与视频/封面同源）；
+    #   纯观点、生活向文章才切 warm；晒数据晒对比的段落用 editorial。
+    #   脚本拿不到文章类型，这条只能在调用侧按类型传 --style；这里锁定默认值兜底。
+    ap.add_argument("--style", choices=list(STYLES), default="mograph",
+                    help="风格：mograph 剪视频（晚枫，默认）冷深墨品牌绿 / "
+                         "warm 暖白橙 / ink 极简 / note 便签 / "
                          "editorial 深色杂志感（墨底柠檬绿，晒数据晒池子用）")
     a = ap.parse_args()
     global _FAM, W, H

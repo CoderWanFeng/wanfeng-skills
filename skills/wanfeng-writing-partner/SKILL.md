@@ -201,10 +201,11 @@ cover: 已验证的封面图URL
 
 - Agent 读文章后，把要画的段落内容写进 spec.json —— **图里的字严格来自原文，不编造**
 - 运行 `python3 "<Skill>/scripts/illustrate.py" --spec spec.json --out "<文章目录>/素材/<YYMMDD>-xxx.jpg"`
-- **风格让用户选，不选就用 warm**：`warm` 暖白橙（默认）/ `ink` 纯白极简 /
-  `note` 浅黄便签 / `mograph` 剪视频（晚枫）——与 mograph-pro 自动剪视频同一套
-  设计令牌（冷深墨 + 品牌绿），**与排版主题 `--theme mograph` 成套使用**：
-  选了剪视频排版，配图就默认用 mograph，排版与插图整体一致
+- **风格让用户选，不选就用 mograph**：`mograph` 剪视频（晚枫，**默认**）冷深墨 +
+  品牌绿，与 mograph-pro 自动剪视频同一套设计令牌，**与排版主题 `--theme mograph`
+  成套使用**；`warm` 暖白橙 / `ink` 纯白极简 / `note` 浅黄便签 /
+  `editorial` 深色杂志感（墨底 + 柠檬绿，晒数据晒对比用，与封面同套色）。
+  AI 工具 / 产品测评类文章默认就是 mograph；纯观点、生活向的文章再切 warm
 - **版式按内容选**：`flow` 步骤流程 / `compare` 多列对比 / `checklist` 边界清单 / `quote` 观点卡
 - 生成的图、下载的图、截图、GIF、参考资料**全部放本文 素材/ 子目录**，命名
   `<YYMMDD>-<主题>-<用途>.jpg`

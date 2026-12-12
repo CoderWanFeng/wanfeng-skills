@@ -15,7 +15,7 @@
 - **最后一步出本地预览页，不上传草稿**：全标签 inline style 的 HTML + 复制按钮（富文本 `text/html` + 纯文本 `text/plain`，带降级），粘到公众号排版不丢；**本地图片自动压缩内嵌（单张 ≤100KB、宽 ≤1000px）随正文一起粘过去**；不联网、不调公众号 API
 - **写法来自 4 篇高互动实证文章**：利益前置标题、第一句给结果、主动亮短板、共情自嘲、决策信息表格化、结尾按类型（见 `references/viral-patterns.md`）
 - **按文章类型分叉**：科普 / 教程 / 产品发布 / 免费福利 / 合作公告，不再一刀切「必含 AI 原理段、≤3 小节、Slogan 必写」
-- 配图默认**代码生图**（不调生图模型）：`scripts/illustrate.py`，4 种风格（warm / ink / note / mograph）× 4 种版式（flow / compare / checklist / quote），图里的字全部来自文章原文；另有暖白示例图脚本与截图脱敏流程
+- 配图默认**代码生图**（不调生图模型）：`scripts/illustrate.py`，5 种风格（默认 `mograph` 剪视频（晚枫）；另有 warm / ink / note / editorial）× 4 种版式（flow / compare / checklist / quote），图里的字全部来自文章原文；另有暖白示例图脚本与截图脱敏流程
 - 附带按类型判定的文章格式自检脚本，发布前一键过一遍硬性规则
 
 ---
