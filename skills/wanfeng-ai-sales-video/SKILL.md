@@ -155,13 +155,16 @@ python3 "<Skill>/scripts/check_sales.py" --card "<工程>/商品信息卡.md" --
 **先定位后端**，找不到就明确报缺失、给安装指引，不要假装跑通：
 
 ```bash
-for p in "$HOME/.workbuddy/skills/ai-style-video" \
+for p in "${AI_STYLE_VIDEO_HOME:-}" \
+         "$HOME/.workbuddy/skills/ai-style-video" \
          "$HOME/.workbuddy/skills/wanfeng-ai-style-video__skillhub" \
-         "/Users/wanfeng/晚枫工作室/code/wanfeng-skills/skills/ai-style-video"; do
-  [ -f "$p/模板/新建选题.sh" ] && 后端="$p" && break
+         "./ai-style-video" "../ai-style-video"; do
+  [ -n "$p" ] && [ -f "$p/模板/新建选题.sh" ] && 后端="$p" && break
 done
 [ -n "${后端:-}" ] || { echo "缺少渲染后端 ai-style-video，请先安装"; exit 1; }
 ```
+
+> 装了 WorkBuddy 走前两条默认路径；源码并排调试时用环境变量 `AI_STYLE_VIDEO_HOME=<后端目录>` 或把后端放在当前目录/上一级目录。
 
 **建工程**（默认 B 亮色动效 + 9:16；商品图在亮底上最清楚，别默认深色科技）：
 

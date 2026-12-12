@@ -14,13 +14,16 @@ last_modified: "2026-12-01"
 ## 1. 定位后端
 
 ```bash
-for p in "$HOME/.workbuddy/skills/ai-style-video" \
+for p in "${AI_STYLE_VIDEO_HOME:-}" \
+         "$HOME/.workbuddy/skills/ai-style-video" \
          "$HOME/.workbuddy/skills/wanfeng-ai-style-video__skillhub" \
-         "/Users/wanfeng/晚枫工作室/code/wanfeng-skills/skills/ai-style-video"; do
-  [ -f "$p/模板/新建选题.sh" ] && 后端="$p" && break
+         "./ai-style-video" "../ai-style-video"; do
+  [ -n "$p" ] && [ -f "$p/模板/新建选题.sh" ] && 后端="$p" && break
 done
 [ -n "${后端:-}" ] || { echo "缺少渲染后端 ai-style-video，请先安装"; exit 1; }
 ```
+
+装了 WorkBuddy 就命中前两条默认路径；源码并排调试时用 `AI_STYLE_VIDEO_HOME=<后端目录>`，或把后端目录放在当前/上一级目录。
 
 找不到就**明确报错并给安装指引**，不要自建一套渲染器、也不要假装跑通。
 

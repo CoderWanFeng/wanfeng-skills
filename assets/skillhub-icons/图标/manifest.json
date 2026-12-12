@@ -219,5 +219,22 @@
     ],
     "compressed_format": "PNG",
     "under_limit": true
+  },
+  {
+    "name": "wanfeng-ai-sales-video",
+    "original": "assets/skillhub-icons/图标/wanfeng-ai-sales-video.png",
+    "original_bytes": 818484,
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "compressed": "assets/skillhub-icons/图标/512x512-500KB/wanfeng-ai-sales-video.png",
+    "compressed_bytes": 247737,
+    "compressed_dimensions": [
+      512,
+      512
+    ],
+    "compressed_format": "PNG",
+    "under_limit": true
   }
 ]
