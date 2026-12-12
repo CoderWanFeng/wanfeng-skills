@@ -44,14 +44,16 @@ git clone https://atomgit.com/CoderWanFeng1/wanfeng-skills.git
 | 「这条口播视频帮我自动剪辑，加点动效卡」 | mograph |
 | 「这里只有我随手拍的视频和照片，帮我剪成一条 vlog」 | mograph-vlog |
 | 「分析一下账号后台数据，看看什么选题最涨粉」 | wanfeng-hit-ops |
+| 「把这个商品做成一条带货视频，我不出镜」 | wanfeng-ai-sales-video |
 | 「这个选题做一条不出镜的 MG 短视频，横屏」 | ai-style-video |
 | 「不登录把这篇公众号文章存下来」 | mp-saver |
+| 「给我推荐一个免费的 AI，我想做视频」 | wanfeng-free-ai-selector |
 
 ---
 
 ## 📚 Skill 一览
 
-20 个开源 Skill（含旗舰完整版 mograph-pro 与独立的 mograph-vlog），按场景分组（详细触发词与选用决策表见 [skills/README.md](skills/README.md)）：
+22 个开源 Skill（含旗舰完整版 mograph-pro 与独立的 mograph-vlog），按场景分组（详细触发词与选用决策表见 [skills/README.md](skills/README.md)）：
 
 ### 🔍 选题与资讯
 
@@ -60,6 +62,7 @@ git clone https://atomgit.com/CoderWanFeng1/wanfeng-skills.git
 | [aihot-topic-selector](skills/aihot-topic-selector/) | 每天从 AIHOT 热点数据里自动选题，建 task 目录 [👉 介绍文章](https://www.python4office.cn/ads/ai/tools/AI热点选题/20261116-aihot选题skill-每天自动选一条/) |
 | [hot-topic-radar](skills/hot-topic-radar/) | 7×24h 监控全网热搜，按关键词过滤 + 热度打分 [👉 介绍文章](https://www.python4office.cn/ads/ai/tools/选题雷达/20261116-选题雷达skill-全网热搜自动收集打分/) |
 | [free-ai-models](skills/free-ai-models/) | 搜罗全网可白嫖的大模型（免费站点 / 软件内置 / API 额度）[👉 介绍文章](https://www.python4office.cn/ads/ai/tools/免费大模型查找器/20261116-免费大模型查找器skill-3轮对话问出能白嫖的大模型/) |
+| [wanfeng-free-ai-selector](skills/wanfeng-free-ai-selector/) | 晚枫免费 AI 选择器：两问（想做什么 × 打算怎么用）→ 2–3 个能上手的推荐，附实测教程、保质期判断与踩坑提醒 [👉 介绍文章](https://www.python4office.cn/ads/ai/tools/晚枫免费AI选择器/261203-101条里挑3个-我的免费AI选择器只问两句话/) [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-free-ai-selector) |
 
 ### ✍️ 图文创作
 
@@ -82,6 +85,7 @@ git clone https://atomgit.com/CoderWanFeng1/wanfeng-skills.git
 | [mograph-vlog（晚枫自动剪vlog）](skills/mograph-vlog/) | 日常碎片 vlog：只给随手拍的视频 / 照片目录，AI 看素材、选形式、写第一人称旁白、排转场与动效，先出几秒样片再成片；不需要口播、稿子或数字人 |
 | [wanfeng-digital-human](skills/wanfeng-digital-human/) | 数字人两条路：4–10 秒短片零成本（只扣软件积分）；或用 MiniMax H3 生成长视频，文稿 / 自有录音驱动口型、四档画质按秒计费 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-digital-human) |
 | [wanfeng-digital-human-pro](skills/wanfeng-digital-human-pro/) | 开源 Pro：一次对接八家平台（可灵 / Vidu / HeyGen / D-ID / 百炼万相 / 火山 / MiniMax / ComfyUI）直接调官方 API 出数字人，本地先体检素材与报价，不单独售卖（第三方平台费用另计） |
+| [wanfeng-ai-sales-video](skills/wanfeng-ai-sales-video/) | 晚枫 AI 带货视频：商品链接 / 商品图 / 卖点文字 → 9:16 竖屏 24–25 秒、9 场景的**不出镜带货片**（商品图 + MG 动画卡 + TTS 配音），全程本地零付费；商品信息卡为唯一事实源，带货五段式口播稿 ≤125 字，广告法合规闸不过就停；复用 ai-style-video 渲染后端，不接药品 / 医疗器械 / 保健食品 / 医美 / 金融 / 法律类目 |
 
 ### 🌐 建站与开源
 
@@ -98,7 +102,7 @@ git clone https://atomgit.com/CoderWanFeng1/wanfeng-skills.git
 |---|---|
 | [wanfeng-hit-ops](skills/wanfeng-hit-ops/) | 晚枫爆款数据分析：多平台账号后台数据 → 归类 → 解析 → 爆款归因 → 月度运营报告。**不看播放量看每千播放涨粉与收藏**，识别真爆款与伪爆款，产出带数据范围声明与反例的复盘稿 |
 
-> **全部 Skill 均已开源**：旗舰完整版 **mograph-pro** 的源码、文档与配套资产同样公开（MIT-0），与 **wanfeng-digital-human-pro** 一样不再单独售卖。
+> **公开的 22 个 Skill 全部开源**：旗舰完整版 **mograph-pro** 的源码、文档与配套资产同样公开（MIT-0），与 **wanfeng-digital-human-pro** 一样不再单独售卖。仓库里另有 `mograph-pro-pay`，是私有 mograph-pro 的支付宝按任务授权适配器，只做验付与授权、不属于公开交付物，因此不计入上表。
 
 ---
 
@@ -114,6 +118,8 @@ vlog 线   随手拍视频 / 照片目录 → [mograph-vlog] 选形式 + 写旁�
 存档线    [mp-saver] 公众号文章 → MHTML → [doc-speedreader] 转 Markdown → 喂 LLM
 建站线    [personal-website-builder] 建站 → [opensource-housekeeper] 推 GitHub
 数据线    [wanfeng-hit-ops] 后台数据 → 爆款归因 → 月度报告 → 下期选题实验 → 回到选题
+选工具线  [wanfeng-free-ai-selector] 想做什么 × 怎么用两问 → 2–3 个免费 AI + 保质期与坑 → 再进对应的生产线
+带货线    [wanfeng-ai-sales-video] 商品链接 / 商品图 / 卖点 → 商品信息卡 → 合规预检 → 9 句口播稿 → 复用 ai-style-video 渲染 → 封面 + 发布包
 ```
 
 ---
