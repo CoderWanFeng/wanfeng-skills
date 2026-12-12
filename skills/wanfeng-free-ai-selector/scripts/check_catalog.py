@@ -33,7 +33,10 @@ ENUM = {
 }
 
 # 对话里绝不能出现的本地路径特征（隐私红线）
-PRIVATE_PATH_PAT = re.compile(r"/Users/|/home/|C:\\|file://", re.I)
+# /Users/ /home/ 前面必须不是域名或路径字符，否则 https://www.scnet.cn/home/subject/... 这类正常网址会被误判成本地路径
+PRIVATE_PATH_PAT = re.compile(
+    r"(?<![A-Za-z0-9.\-])/Users/|(?<![A-Za-z0-9.\-])/home/|C:\\|file://", re.I
+)
 # 「仅收录」条目里不许出现暗示自己测过的措辞
 TESTED_WORDS = ("实测过", "亲测", "我测过", "实测验证")
 # 证据里不许夹带内部资料编号（隐私红线）：给外人看的东西只能是公开《标题》或链接

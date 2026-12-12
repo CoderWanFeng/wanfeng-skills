@@ -72,9 +72,11 @@ WAY_ALIASES = {
     "4": ["不限", "随便", "好用就行", "付费也行", "你看着办", "any", "都行"],
 }
 
-DATA_DATE = "2026-12-03"
+DATA_DATE = "2026-12-07"
 EXCLUDE_LIFE = {"已下线（不推）"}
 FIELD_LINE = re.compile(r"^-\s*([^：:]+)[：:]\s*(.*)$")
+# 晚枫自己写过、并且带本人推广链接的那一档（返佣工具池）
+CASHBACK_CATALOG = "catalog-cashback.md"
 
 
 def parse_file(path):
@@ -144,6 +146,7 @@ def rank(e):
     f = e["fields"]
     return (
         0 if f.get("实测") == "实测" else 1,          # A 层实测优先
+        0 if e.get("file") == CASHBACK_CATALOG else 1,  # 晚枫自己写过的返佣工具池排在泛收录之前
         0 if f.get("保质期") == "长期" else 1,        # 能长期用的优先
         0 if f.get("推广链接") != "有" else 1,        # 同档下无推广链接优先
     )
@@ -176,14 +179,18 @@ def pick(entries, use, way, limit=3):
         cand.sort(key=rank)
         note = ""
 
-    # 「随便看看」：不限用途，三份各挑一个长期 + 实测的兜底
+    # 「随便看看」：不限用途，2 个长期实测兜底 + 1 个晚枫自己写过的返佣工具（卡数与话术保持 2–3 张）
     if use == "随便看看" and way != "3":
         best = {}
         for e in sorted(pool, key=rank):
             if e["fields"].get("实测") == "实测" and e["fields"].get("保质期") == "长期":
                 best.setdefault(e["file"], e)
-        cand = list(best.values())
-        note = "「随便看看」从三份清单各挑 1 个能长期依赖的实测兜底，想细看哪个我再展开"
+        # 返佣工具池没有逐个实测记录，按「长期」单独挑 1 个，不跟实测条目抢位置
+        cb = [e for e in sorted(pool, key=rank)
+              if e["file"] == CASHBACK_CATALOG and e["fields"].get("保质期") == "长期"]
+        cand = list(best.values())[:2] + cb[:1]
+        note = ("「随便看看」给你 2 个能长期依赖的实测兜底，"
+                "外加 1 个晚枫自己写过的返佣工具——那档只写过介绍、没逐个实测")
 
     # 跨历史池去重：同一工具可能同时收在两份 catalog（如 LiblibAI 在 A/B 池各一条），
     # 「不限方式」这一档会同时露出两张几乎同名的卡。按主名比对，只留 rank 靠前的一条。
@@ -198,6 +205,11 @@ def pick(entries, use, way, limit=3):
     cand = deduped
 
     picked = cand[:limit]
+    # 返佣工具池至少露 1 个：这一档全是晚枫自己写过的，不占名额就等于没加进来
+    if not any(e["file"] == CASHBACK_CATALOG for e in picked):
+        extra = next((e for e in cand if e["file"] == CASHBACK_CATALOG), None)
+        if extra is not None and limit >= 2:
+            picked = picked[:limit - 1] + [extra]
     cards = [{
         "name": e["name"],
         "source": "✅ 晚枫实测" if e["fields"].get("实测") == "实测" else "📋 导航站收录（未实测）",

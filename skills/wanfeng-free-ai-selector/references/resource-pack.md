@@ -1,6 +1,6 @@
 # 免费 AI 资料包
 
-> 数据基准日：2026-12-03
+> 数据基准日：2026-12-07
 > 四级优先级：返佣（软件下载 / 入口，优先本人主推链接）→ 文章（本人公开文章）→ 视频（本人公开视频）→ 官方（网上官方链接兜底）
 > 输出纪律：四级找到的全给、按上述顺序分组；一工具只留 1 条主推返佣链接；返佣链接置顶并逐条披露；四级全空不显示资料包、不硬凑
 > 复核口径：链接可用性不联网核实，一律「以官方页面当日显示为准」
@@ -16,6 +16,7 @@ src 代号（仅维护者定位用，禁止出现在对话中）：
 CAT1=成品工具池 CAT2=按用途池 CAT3=额度池 FREE4=四种方法长文 GZH=公众号文章 BV=B站视频
 TJ=导航站主数据 TD=导航站接口数据 SCHEMA=工具清单 P22=22款测评长文 AFF/AFFF=推广清单
 PROMO=当前广告位 ATLAS=官方链接池 DIANXIN=电信长文 NOV33=月度盘点
+CASHBACK=返佣工具池 QUOTA=免费额度栏目
 
 ## 工具资料
 
@@ -144,10 +145,12 @@ PROMO=当前广告位 ATLAS=官方链接池 DIANXIN=电信长文 NOV33=月度盘
 
 ### AiPPT 插件 / iSlide
 - 主键：aippt
-- 别名：Gamma / AiPPT / iSlide / Tome / 咔片 Cappt|AiPPT|iSlide
-- 复核：2026-12-03
-- src：CAT1,CAT2,P22,AFF,TJ,SCHEMA
+- 别名：Gamma / AiPPT / iSlide / Tome / 咔片 Cappt|AiPPT|iSlide|iSlide-PPT|咔片 Cappt
+- 复核：2026-12-07
+- src：CAT1,CAT2,P22,AFF,TJ,SCHEMA,CASHBACK
 - 返佣-1：AiPPT 插件入口（晚枫） | https://aippt-plugin.cgref.cn/s/20epp9dew1 | 主推 | 披露
+- 返佣-2：iSlide 入口（晚枫） | https://islide.cgref.cn/s/rpexy6vk90 | 披露
+- 返佣-3：咔片Cappt 入口（晚枫） | https://cappt.cgref.cn/s/59ngwy5er2 | 披露
 - 官方-1：AiPPT 官网 | https://www.aippt.cn
 - 官方-2：iSlide 官网 | https://www.islide.cc
 
@@ -230,8 +233,8 @@ PROMO=当前广告位 ATLAS=官方链接池 DIANXIN=电信长文 NOV33=月度盘
 
 ### 腾讯 Token Plan（34 款 × 100 万 tokens）
 - 主键：tencent-tokenplan
-- 别名：腾讯云 Token Plan|腾讯云token plan
-- 复核：2026-12-03
+- 别名：腾讯云 Token Plan|腾讯云token plan|腾讯云 TokenHub · 新人免费体验包（34 款 × 100 万 tokens）
+- 复核：2026-12-07
 - src：CAT3,FREE4,TJ,BV,GZH
 - 返佣-1：腾讯云 Token Plan 入口（晚枫） | https://curl.qcloud.com/Idif5bbp | 主推 | 披露
 - 文章-1：播放破300万，免费用AI的4种方法全在这了 | https://mp.weixin.qq.com/s/UZNsWaCq3HQ5f2UNxxP0DA
@@ -321,10 +324,12 @@ PROMO=当前广告位 ATLAS=官方链接池 DIANXIN=电信长文 NOV33=月度盘
 ### 电信天翼 AI（10 亿 Tokens · Xing4.1-Preview）
 - 主键：dianxin
 - 别名：电信天翼 AI|天翼 AI
-- 复核：2026-12-03
+- 复核：2026-12-07
 - src：CAT3,DIANXIN,BV
 - 文章-1：分享一个免费用AI的方法 | https://mp.weixin.qq.com/s/VReCVOko0mEhc0H5xdV2Ng
 - 视频-1：电信送 10 亿 Token，页面写 999 元，我实付 0 元 | https://www.bilibili.com/video/BV1J9kezpEix
+- 官方-1：电信天翼 AI 官网 | https://www.teleai.com.cn/
+- 官方-2：电信天翼 AI 领券页 | https://console.teleai.com.cn/model-service-web/coupon
 
 ### TokenRouter（GLM-5.3 限时免费）
 - 主键：tokenrouter
@@ -388,6 +393,305 @@ PROMO=当前广告位 ATLAS=官方链接池 DIANXIN=电信长文 NOV33=月度盘
 - src：CAT2,TD
 - 官方-1：Zapier 官网 | https://zapier.com
 
+### AniShort
+- 主键：anishort
+- 别名：AniShort
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：AniShort 入口（晚枫） | https://anishort.cgref.cn/s/dqndyvrn2z | 主推 | 披露
+
+### PavoAI
+- 主键：pavo
+- 别名：PavoAI
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：PavoAI 入口（晚枫） | https://pavo.cgref.cn/s/dqndoqxk2z | 主推 | 披露
+
+### PixTV
+- 主键：pixtv
+- 别名：PixTV
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：PixTV 入口（晚枫） | https://pixtv.cgref.cn/s/9we2gpwngo | 主推 | 披露
+
+### Seko
+- 主键：seko
+- 别名：Seko
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：Seko 入口（晚枫） | https://seko.cgref.cn/s/rpe3l6xe05 | 主推 | 披露
+
+### SoundView
+- 主键：soundview
+- 别名：SoundView
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：SoundView 入口（晚枫） | https://soundviewai.cgref.cn/s/4ony1qwnjx | 主推 | 披露
+
+### updream
+- 主键：updream
+- 别名：updream
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：updream 入口（晚枫） | https://updream.cgref.cn/s/qyk4zr8n87 | 主推 | 披露
+
+### 立刻MV
+- 主键：lickmv
+- 别名：立刻MV
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：立刻MV 入口（晚枫） | https://lickmv.cgref.cn/s/dqndmwrn2z | 主推 | 披露
+
+### 花生AI
+- 主键：huasheng
+- 别名：花生AI
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：花生AI 入口（晚枫） | https://huasheng.cgref.cn/s/rpe3d99k05 | 主推 | 披露
+
+### 讯飞智作
+- 主键：xfzhizuo
+- 别名：讯飞智作
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：讯飞智作 入口（晚枫） | https://xfzhizuo.cgref.cn/s/l41ev8dkv8 | 主推 | 披露
+
+### 音述AI
+- 主键：yinshu
+- 别名：音述AI
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：音述AI 入口（晚枫） | https://yinshu.cgref.cn/s/qmno24zk29 | 主推 | 披露
+
+### 开拍APP
+- 主键：kaipai
+- 别名：开拍APP
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：开拍APP 邀请返现页（晚枫） | https://titan-h5.meipai.com/kaipai-h5/inviting-cashback/index.html?code=kp%3A%2F%2FyA9z31GKbQbm#/share | 主推 | 披露
+- 官方-1：开拍官网 | https://www.kaipai.com
+
+### SkildArt
+- 主键：skildart
+- 别名：SkildArt
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：SkildArt 入口（晚枫） | https://skildart.cgref.cn/s/59ng81ger2 | 主推 | 披露
+
+### Laper AI剧本
+- 主键：laper
+- 别名：Laper AI剧本
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：Laper AI剧本 入口（晚枫） | https://laper.cgref.cn/s/50k9jq7ng6 | 主推 | 披露
+
+### 二狗PPT
+- 主键：2dogppt
+- 别名：二狗PPT
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：二狗PPT 入口（晚枫） | https://2dogppt.cgref.cn/s/1zn5g7rkqm | 主推 | 披露
+
+### 剧云
+- 主键：jucloud
+- 别名：剧云
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：剧云 入口（晚枫） | https://jucloud.cgref.cn/s/3mnzj57ko1 | 主推 | 披露
+
+### MarkGo
+- 主键：markgo
+- 别名：MarkGo
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：MarkGo 入口（晚枫） | https://markgo.cgref.cn/s/59ng4gjnr2 | 主推 | 披露
+
+### vibeknow
+- 主键：vibeknow
+- 别名：vibeknow
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：vibeknow 入口（晚枫） | https://vibeknow.cgref.cn/s/3mnz070eo1 | 主推 | 披露
+
+### 蛙蛙写作
+- 主键：wawawriter
+- 别名：蛙蛙写作
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：蛙蛙写作 入口（晚枫） | https://wawawriter.cgref.cn/s/xpn8xloezw | 主推 | 披露
+
+### 讯飞绘文
+- 主键：turbodesk
+- 别名：讯飞绘文
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：讯飞绘文 入口（晚枫） | https://turbodesk.cgref.cn/s/ogewmgrnp2 | 主推 | 披露
+
+### SpeedAI
+- 主键：speedai
+- 别名：SpeedAI
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：SpeedAI 入口（晚枫） | https://speedai.cgref.cn/s/3mnz8wjno1 | 主推 | 披露
+
+### 切问学术
+- 主键：qiewenpaper
+- 别名：切问学术
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：切问学术 入口（晚枫） | https://qiewenpaper.cgref.cn/s/ogewmd4np2 | 主推 | 披露
+
+### 沁言学术
+- 主键：qinyanai
+- 别名：沁言学术
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：沁言学术 入口（晚枫） | https://qinyanai.cgref.cn/s/3mnz8w7no1 | 主推 | 披露
+
+### 笔灵降AI
+- 主键：ibiling
+- 别名：笔灵降AI
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：笔灵降AI 入口（晚枫） | https://ibiling.cgref.cn/s/rpex17vk90 | 主推 | 披露
+
+### UP简历
+- 主键：upcv
+- 别名：UP简历
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：UP简历 入口（晚枫） | https://upcv.cgref.cn/s/9we2rzwkgo | 主推 | 披露
+
+### 超级简历WonderCV
+- 主键：wondercv
+- 别名：超级简历WonderCV
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：超级简历WonderCV 入口（晚枫） | https://wondercv.cgref.cn/s/zdkjoy9e1r | 主推 | 披露
+
+### Agent Space
+- 主键：agentspace
+- 别名：Agent Space
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：Agent Space 入口（晚枫） | https://agentspace.cgref.cn/s/rpex2dvn90 | 主推 | 披露
+
+### Atoms
+- 主键：atoms
+- 别名：Atoms
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：Atoms 入口（晚枫） | https://atoms.cgref.cn/s/qmnog4ze29 | 主推 | 披露
+
+### 函子Zion
+- 主键：functorz
+- 别名：函子Zion
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：函子Zion 入口（晚枫） | https://functorz.cgref.cn/s/j7n6xpyn1g | 主推 | 披露
+
+### 码上飞
+- 主键：codeflying
+- 别名：码上飞
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：码上飞 入口（晚枫） | https://codeflying.cgref.cn/s/20epp94ew1 | 主推 | 披露
+
+### 超级麦吉
+- 主键：letsmagic
+- 别名：超级麦吉
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：超级麦吉 入口（晚枫） | https://letsmagic.cgref.cn/s/ogewp75np2 | 主推 | 披露
+
+### Flowith
+- 主键：flowith
+- 别名：Flowith
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：Flowith 入口（晚枫） | https://flowith.cgref.cn/s/qyk4o4oe87 | 主推 | 披露
+
+### LiblibAI
+- 主键：liblib
+- 别名：LiblibAI|LiblibAI / 哩布哩布
+- 复核：2026-12-07
+- src：TJ,CASHBACK,P22
+- 返佣-1：LiblibAI 入口（晚枫） | https://liblib.cgref.cn/s/2znrw0okr7 | 主推 | 披露
+
+### 星流
+- 主键：xingliu
+- 别名：星流
+- 复核：2026-12-07
+- src：TJ,CASHBACK
+- 返佣-1：星流 入口（晚枫） | https://xingliu.cgref.cn/s/1zn5oxmeqm | 主推 | 披露
+
+### 300 亿 token 四模型合集
+- 主键：four-models
+- 别名：300 亿 token 四模型合集
+- 复核：2026-12-07
+- src：CAT3,TJ,GZH
+- 官方-1：四模型合集 接入地址（API Base URL） | https://xiyouyun.pages.dev/v1
+
+### 七牛云 Conatus Free
+- 主键：qiniu-conatus
+- 别名：七牛云 Conatus Free
+- 复核：2026-12-07
+- src：CAT3,TJ
+- 官方-1：七牛云 Conatus Free 活动页 | https://www.qiniu.com/ai/free-models/conatus-2026
+- 官方-2：七牛云注册页 | https://portal.qiniu.com/signup
+
+### 书生端砚 墨点计划
+- 主键：intern-ai
+- 别名：书生端砚 墨点计划
+- 复核：2026-12-07
+- src：CAT3,TJ
+- 官方-1：墨点计划首页 | https://discovery.intern-ai.org.cn/token-plan/home
+- 官方-2：我的墨点 | https://discovery.intern-ai.org.cn/token-plan/points
+
+### 麦块云 minekuai
+- 主键：minekuai
+- 别名：麦块云 minekuai
+- 复核：2026-12-07
+- src：CAT3,TJ
+
+### 免费 API 额度清单（16 条）
+- 主键：free-api-list
+- 别名：免费 API 额度清单（16 条）
+- 复核：2026-12-07
+- src：CAT3,TJ
+- 官方-1：Groq Cloud 控制台（免费额度） | https://console.groq.com/
+- 官方-2：Cloudflare Workers AI 开发者文档 | https://developers.cloudflare.com/workers-ai/
+- 官方-3：Cohere 控制台（免费 Trial API） | https://dashboard.cohere.com/
+
+### TodayAI
+- 主键：todayai
+- 别名：TodayAI
+- 复核：2026-12-07
+- src：CAT3,TJ
+- 官方-1：TodayAI 官网 | https://todayai.cn
+
+### InfinallAI
+- 主键：infinall
+- 别名：InfinallAI
+- 复核：2026-12-07
+- src：CAT3,TJ
+- 官方-1：InfinallAI 官网 | https://infinall.ai
+
+### 国家超算互联网 SCNet
+- 主键：scnet
+- 别名：国家超算互联网 SCNet|国家超算
+- 复核：2026-12-07
+- src：CAT3,GZH
+- 官方-1：SCNet MaaS 活动页 | https://www.scnet.cn/home/subject/maas/index.html
+
+### 微信小程序 AI 成长计划（10 亿 Token + 10 万张图）
+- 主键：wechat-mini-ai
+- 别名：微信小程序 AI 成长计划（10 亿 Token + 10 万张图）|微信小程序 AI 成长计划
+- 复核：2026-12-07
+- src：CAT3,GZH
+- 官方-1：微信小程序成长计划规则页 | https://developers.weixin.qq.com/minigame/dev/wxcloud/billing/ai-inspire-plan.html
+- 官方-2：云开发 AI 成长计划操作指引 | https://docs.cloudbase.net/ai/ai-inspire-plan-guide
+
 ## 备查（不输出）
 
 > 以下仅留档，永不进入任何对话输出。同工具第 2 条起的邀请码、历史广告位、旧渠道码、明显错配链接都放这里。
@@ -439,20 +743,14 @@ PROMO=当前广告位 ATLAS=官方链接池 DIANXIN=电信长文 NOV33=月度盘
 
 ### 其它邀请码与渠道码
 - 主键：misc-alt
-- 复核：2026-12-03
+- 复核：2026-12-07
 - src：TJ,AFF,AFFF,P22
 - 返佣-1：百度 Comate | https://comate.baidu.com/?inviteCode=y6irwumw | 备查
 - 返佣-2：QClaw | https://qclaw.qq.com?channel=6070&share_type=invite-share&invite_code=DlAQAXpt2QsIeltL | 备查
 - 返佣-3：MiniMax Token Plan | https://platform.minimaxi.com/subscribe/token-plan?code=8T7rWtR7CZ&source=link | 备查
 - 返佣-4：白日梦长链 | https://aibrm.com/?utm=cg&cgv=59ng4gjnr2 | 备查
-- 返佣-5：讯飞智作 | https://xfzhizuo.cgref.cn/s/l41ev8dkv8 | 备查
-- 返佣-6：音述 AI | https://yinshu.cgref.cn/s/qmno24zk29 | 备查
-- 返佣-7：iSlide | https://islide.cgref.cn/s/rpexy6vk90 | 备查
-- 返佣-8：码上飞 | https://codeflying.cgref.cn/s/20epp94ew1 | 备查
-- 返佣-9：沁言学术 | https://qinyanai.cgref.cn/s/3mnz8w7no1 | 备查
-- 返佣-10：SpeedAI | https://speedai.cgref.cn/s/3mnz8wjno1 | 备查
-- 返佣-11：商汤小浣熊 | https://xiaohuanxiong.com/work/home?utm_source=blmay90 | 备查
-- 返佣-12：讯飞星火桌面端 | https://xinghuo.xfyun.cn/desk/?ch=xfxh-aigjtf53 | 备查
+- 返佣-5：商汤小浣熊 | https://xiaohuanxiong.com/work/home?utm_source=blmay90 | 备查
+- 返佣-6：讯飞星火桌面端 | https://xinghuo.xfyun.cn/desk/?ch=xfxh-aigjtf53 | 备查
 
 ### 明显错配，不收录
 - 主键：mismatch

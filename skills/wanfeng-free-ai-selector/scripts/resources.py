@@ -30,14 +30,17 @@ from pathlib import Path
 
 LEVELS = ("返佣", "文章", "视频", "官方")
 PACK_NAME = "resource-pack.md"
-PACK_VERSION = "1.2.0"
-RESOURCE_DATE = "2026-12-03"
+PACK_VERSION = "1.3.0"
+RESOURCE_DATE = "2026-12-07"
 DISCLOSE_LINE = "这条是晚枫的推广链接，你点不点价格都一样"
 BACKUP_HEADING = "备查（不输出）"
 META_FIELDS = ("主键", "别名", "复核", "src")
 
 # 与 check_catalog.py 保持一致的隐私红线
-PRIVATE_PATH_PAT = re.compile(r"/Users/|/home/|C:\\|file://", re.I)
+# /Users/ /home/ 前面必须不是域名或路径字符，否则 https://www.scnet.cn/home/subject/... 这类正常网址会被误判成本地路径
+PRIVATE_PATH_PAT = re.compile(
+    r"(?<![A-Za-z0-9.\-])/Users/|(?<![A-Za-z0-9.\-])/home/|C:\\|file://", re.I
+)
 INTERNAL_REF_PAT = re.compile(r"台账|总索引|口播稿|选题台账|\d-免费AI|\d-AI工具|视频台账")
 URL_PAT = re.compile(r"^https?://\S+$")
 # 官方级 URL 不许夹带任何推广 / 邀请 / 渠道参数
@@ -352,6 +355,7 @@ def check_pack(path, names=()):
     cat = sorted(set(cat_all))
     hit = miss = 0
     hit_filled = 0
+    hit_empty = []
     miss_sample = []
     for n in cat:
         b = match_tool(n, blocks, index)
@@ -363,6 +367,9 @@ def check_pack(path, names=()):
             hit += 1
             if any(b["resources"][lv] for lv in LEVELS):
                 hit_filled += 1
+            else:
+                # 命中了块但块里一条资料都没有：卡片上资料包整段不显示，等于挂了空块
+                hit_empty.append(n)
 
     stats = {
         "file": path.name,
@@ -374,6 +381,7 @@ def check_pack(path, names=()):
         "catalog_unique": len(cat),
         "catalog_hit": hit,
         "catalog_hit_filled": hit_filled,
+        "catalog_hit_empty": hit_empty,
         "catalog_miss": miss,
         "catalog_miss_sample": miss_sample,
         "errors": errors,
@@ -424,6 +432,10 @@ def main():
                   f"未命中 {stats['catalog_miss']} 条（四级全空，不显示资料包）")
             if stats["catalog_miss_sample"]:
                 print("  未命中示例：" + "、".join(stats["catalog_miss_sample"]))
+            if stats["catalog_hit_empty"]:
+                print(f"  ⚠️ 命中了资料块但块里四级全空（卡片不显示资料包）："
+                      f"{len(stats['catalog_hit_empty'])} 条 —— "
+                      + "、".join(stats["catalog_hit_empty"]))
             if warns:
                 print(f"\n⚠️ 警告 {len(warns)} 条：")
                 for w in warns:
