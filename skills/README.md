@@ -12,7 +12,7 @@
 | [**aihot-topic-selector**](aihot-topic-selector/) | 从 AIHOT 热点数据里每天自动选题 | 自媒体日常选题、内容运营 | 「今天 AI 有什么热点」「按热点选个题」 | — |
 | [**hot-topic-radar**](hot-topic-radar/) | 7×24h 监控全网热搜，按关键词过滤 + 热度打分 | 自媒体选题雷达、跨平台聚合 | 「监控 XX 话题」「全网热搜」「今天值得跟什么」 | — |
 | [**cover-hero**](cover-hero/) | 给公众号文章做封面 + 正文配图（HyperFrames 风格） | 公众号配图、长文视觉 | 「做公众号封面」「配张图」「头图」 | [👉 封面侠](https://qclaw.qq.com/as/BQ2Cw50sNfcy) |
-| [**wanfeng-writing-partner**](wanfeng-writing-partner/) | 晚枫写作搭子：把 AI 热点 / 产品体验 / 官方资料变成一篇可直接发布的中文长文，7 步走完全流程（选题→起标题→搭结构→配图→传图床→插引用→发布前检查），含暖白插图脚本、截图脱敏方法与文章自检脚本 | 公众号 / 知乎长文写作、教程评测、配图与图床 | 「写篇文章」「帮我写教程」「这个产品写个评测」「起个标题」「配图怎么做」「上传图床」 | — |
+| [**wanfeng-writing-partner**](wanfeng-writing-partner/) | 晚枫写作搭子：把 AI 热点 / 产品体验 / 官方资料变成一篇可直接发布的中文长文，8 步走完全流程（选题→起标题→搭结构→配图→素材归档→插引用→发布前检查→本地排版预览一键复制），一篇文章一个子目录、不需要图床，含 5 风格 × 6 版式代码生图脚本（默认 mograph）、截图脱敏方法与文章自检脚本 | 公众号 / 知乎长文写作、教程评测、配图与本地排版预览 | 「写篇文章」「帮我写教程」「这个产品写个评测」「起个标题」「配图怎么做」「新建文章目录」「排版预览」「复制到公众号」 | — |
 | [**mp-saver**](mp-saver/) | 不登录保存公众号文章为单文件 MHTML（HTML + base64 内嵌图片，离线可看）。v2.0 起零依赖（只用 Python 标准库 urllib） | 公众号文章收藏、批量存档、喂 LLM | 「保存公众号文章」「下载公众号文章」「不登录存公众号」 | — |
 | [**doc-speedreader**](doc-speedreader/) | 把 PDF、Word、PPT、Excel、图片、音频等文档转成 Markdown，并生成摘要或完整副本 | 文档速读、资料整理、喂 LLM | 「速读这份 PDF」「转成 Markdown」「给我摘要」 | [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-doc-speedreader) |
 | [**knowledge-short-video**](knowledge-short-video/) | 知识类短视频全流程（口播稿 → 视觉 → 动画 → TTS → 渲染） | 短视频制作、知识科普 | 「做条知识视频」「短视频口播稿」 | — |
@@ -28,7 +28,7 @@
 | [**ai-style-video**](ai-style-video/) | **一句话生成 AI 视频，分两类片子**：**分类 1（默认）竖版 MG 短视频**——任意素材（描述/文档/截图/数据）→ 24–25s / 9 场景，**开场四问**：选风格（A–H + I 自定义）→ 选画幅（9:16 / 2:3 / 4:5 / 1:1 / 16:9 / 4:3，与风格互相独立）→ 选配音（S 静音 / V1 系统电子音 / V2 本地模型克隆音色）→ 交素材。**分类 2 横版长视频**——已有的口播/录屏 + 字幕 → 3–15 分钟 16:9 无人出镜长片（画面全自绘、只借原声），**开场三问**：平台与时长 → 声音与字幕 → 封面。自带文字重叠检测、缺素材占位、跨平台字体解析、画幅适配层、节拍闸、ffmpeg 混流 | 不出镜的 MG 短视频、产品/功能/事件/教程解读、要横版（B站/YouTube）也要竖版（抖音/小红书）、想克隆自己音色配音、已有录屏想做成几分钟的长片 | 「做条不出镜的 MG 视频」「选个风格重做这条」「这条改横屏」「用我的声音念这段」「素材要哪些」「证据图发虚」「我这条口播剪成几分钟的长片」「我不出镜，只借声音」 | [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-ai-style-video) |
 | [**wanfeng-ai-model**](wanfeng-ai-model/) | 晚枫模特换装：模特图 + 服装图 → 分步确认参数，自动换装、生成卡点音乐、合成 9:16 短片并逐帧质检 | AI 试衣、模特走秀、一套模特 × N 套服装批量生产 | 「晚枫模特换装」「AI 模特」「试衣视频」「换装视频」「服装上身」「模特走秀」 | — |
 | [**wanfeng-hit-ops**](wanfeng-hit-ops/) | 晚枫爆款数据分析：多平台账号后台数据的采集→归类→解析→爆款归因→月度报告闭环。**不看播放量看每千播放涨粉与收藏**，自动分派新下载的文件、算出内容转化效率、识别真爆款与伪爆款、产出带数据范围声明与反例的月度运营报告 | 账号后台数据分析、爆款选题规律、运营复盘、涨粉效率排查、选题实验设计 | 「分析账号数据」「什么选题最涨粉」「播放涨了涨粉跌了」「做个月度运营报告」「下期做什么选题」 | — |
-| [**wanfeng-ai-sales-video**](wanfeng-ai-sales-video/) | 晚枫 AI 带货视频：给商品链接 / 商品图 / 一段卖点文字 → 9:16 竖屏 24–25 秒、9 场景的**不出镜带货片**（商品图 + MG 动画卡 + TTS 配音），全程本地零付费。自带商品信息卡（唯一事实源）、带货五段式口播稿公式、9 场景映射、广告法合规闸与封面发布包；渲染复用 ai-style-video，不重造轮子。不接药品 / 医疗器械 / 保健食品 / 医美 / 金融 / 法律类目，不虚构价格、优惠、销量与评价 | 商品带货短视频、电商种草、新品宣发、不出镜做卖货片 | 「带货视频」「商品视频」「种草视频」「做个卖货的片」「把商品做成视频」 | — |
+| [**wanfeng-ai-sales-video**](wanfeng-ai-sales-video/) | 晚枫 AI 带货视频：给商品链接 / 商品图 / 一段卖点文字 → 9:16 竖屏 24.6 秒、9 场景的**不出镜带货片**（商品图 + MG 动画卡 + 逐句配音），全程本地零付费。自带带货专用渲染器（数据驱动 9 场景）与逐句对齐配音脚本；含商品信息卡（唯一事实源）、带货五段式口播稿公式、广告法合规闸与封面发布包；渲染底层复用 ai-style-video，不重造轮子。不接药品 / 医疗器械 / 保健食品 / 医美 / 金融 / 法律类目，不虚构价格、优惠、销量与评价 | 商品带货短视频、电商种草、新品宣发、不出镜做卖货片 | 「带货视频」「商品视频」「种草视频」「做个卖货的片」「把商品做成视频」 | — |
 | [**wanfeng-free-ai-selector**](wanfeng-free-ai-selector/) | 晚枫免费 AI 选择器：**两问正交**——第一问想免费用 AI 做什么（做视频 / 写代码 / 写文档 PPT / 做图片 / 做办公 / 随便看看），第二问打算怎么用（免费 AI 工具 / 免费 Token·API / 本地开源模型 / 不限方式）；答完直接给 2–3 个能上手的推荐，附实测教程、保质期判断与踩坑提醒。只推实测过或自有导航站收过的，未实测必标注；不打分、不排名、不卖课、不写死会过期的额度 | 找免费 AI 工具、按用途选工具、免费 Token 选型、本地开源模型选型 | 「推荐免费 AI」「有没有免费的 XX」「做视频用哪个 AI」「帮我挑个 AI」 | [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-free-ai-selector) |
 
 ---
@@ -61,7 +61,7 @@ mp-saver
 - **[aihot-topic-selector](aihot-topic-selector/)** — AI 领域专属：每天从 AIHOT 拉热点，按 2 问选 1 条，建 task 目录
 - **[hot-topic-radar](hot-topic-radar/)** — 全网通用：自定义关键词 + 多平台 + 记忆去重，适合任何垂直领域
 - **[cover-hero](cover-hero/)** — 配图：6 套模板 + 严格视觉 DNA + Puppeteer 渲染
-- **[wanfeng-writing-partner](wanfeng-writing-partner/)** — 长文写作搭子：从选题到成稿 7 步全流程，含暖白插图、截图脱敏、图床上传与格式自检（不携带任何人的图床信息）
+- **[wanfeng-writing-partner](wanfeng-writing-partner/)** — 长文写作搭子：从选题到成稿 8 步全流程，一篇文章一个子目录、不需要图床；含 5 风格 × 6 版式代码生图（默认 mograph）、截图脱敏、格式自检、本地排版预览一键复制到公众号（不携带任何人的图床信息）
 - **[mp-saver](mp-saver/)** — 公众号文章保存器：v2.0 纯 HTTP 版 → MHTML 单文件，不登录、双击可看；v2.0 起只需 Python 标准库
 - **[knowledge-short-video](knowledge-short-video/)** — 短视频：覆盖 20+ 步骤，从口播稿到渲染产物
 - **[wanfeng-digital-human](wanfeng-digital-human/)** — 数字人，两条路线：零成本短片（4–10 秒，只扣软件积分）或 MiniMax H3 长视频（文稿 / 自带录音驱动口型，四个画质档位任选，素材先体检）
@@ -71,7 +71,7 @@ mp-saver
 - **[ai-style-video](ai-style-video/)** — 晚枫AI动画，不出镜的两类片子：**分类 1** 竖版 MG 短片（任何选题 → 选风格 8 种 + 自定义 → 选画幅 6 种，竖屏到横屏都行 → 选配音 → 按清单交素材 → 样片）；**分类 2** 横版长视频（已有口播/录屏 + 字幕 → 定平台与时长 → 定声音与字幕 → 选封面套数 → 3–15 分钟 16:9 全自绘长片，过节拍闸验收）
 - **[wanfeng-ai-model](wanfeng-ai-model/)** — 晚枫模特换装：分步确认素材与出片参数，自动完成换装、卡点音乐、短片合成和逐帧质检；生成前确认积分
 - **[wanfeng-hit-ops](wanfeng-hit-ops/)** — 晚枫爆款数据分析：账号后台数据 → 爆款归因 → 月度报告 → 下期选题实验。**不看播放量看每千播放涨粉**；自动归类新下载的文件、识别真爆款与伪爆款、每节强制写反例
-- **[wanfeng-ai-sales-video](wanfeng-ai-sales-video/)** — 晚枫 AI 带货视频：商品链接 / 商品图 / 卖点文字 → 9:16 竖屏 24–25 秒不出镜带货片。商品信息卡是唯一事实源（价格、优惠、销量没有来源就不念），带货五段式口播稿 ≤125 字、一句对一场，广告法合规闸不过就停；渲染复用 ai-style-video
+- **[wanfeng-ai-sales-video](wanfeng-ai-sales-video/)** — 晚枫 AI 带货视频：商品链接 / 商品图 / 卖点文字 → 9:16 竖屏 24.6 秒不出镜带货片。自带带货专用渲染器（读商品卡 + 口播稿 + 3 张固定名素材出 9 场景）与逐句对齐配音脚本；商品信息卡是唯一事实源（价格、优惠、销量没有来源就不念），带货五段式口播稿推荐 ≤80 字（硬上限 125）、一句对一场，广告法合规闸不过就停；渲染底层复用 ai-style-video
 - **[wanfeng-free-ai-selector](wanfeng-free-ai-selector/)** — 晚枫免费 AI 选择器：先选「想做什么」（做视频 / 写代码 / 写文档 / 做图 / 办公），再选「怎么用」（免费工具 / 免费 Token / 本地开源 / 不限方式），直接给 2–3 个能上手的推荐；不打分、不排名，未实测的会明说。分工上它负责「按用途挑」，查具体额度与时效交给 [free-ai-models](free-ai-models/)
 
 ### 🌐 个人项目 / 建站
@@ -92,7 +92,7 @@ mp-saver
 | AI 领域怎么选今天的话题？ | [aihot-topic-selector](aihot-topic-selector/) |
 | 文章写完了，给它配个封面 | [cover-hero](cover-hero/) |
 | 我有个 AI 热点 / 产品，想写成一篇公众号长文 | [wanfeng-writing-partner](wanfeng-writing-partner/) |
-| 长文要配图 / 截图脱敏 / 传图床 / 发布前查格式 | [wanfeng-writing-partner](wanfeng-writing-partner/) |
+| 长文要配图 / 截图脱敏 / 素材归档 / 本地排版预览 / 发布前查格式 | [wanfeng-writing-partner](wanfeng-writing-partner/) |
 | 我想做短视频，怎么起步？ | [knowledge-short-video](knowledge-short-video/) |
 | 我想零成本试一条会说话的数字人短片 | [wanfeng-digital-human](wanfeng-digital-human/) |
 | 我要一条长一点的数字人视频，或者用我自己的录音驱动口型 | [wanfeng-digital-human](wanfeng-digital-human/) |
@@ -268,11 +268,11 @@ skills/<skill-name>/
 | mograph-pro（晚枫自动剪视频-Pro） | ✅ **开源版（MIT-0）**：**v1.6.0 新增「视频内品牌 logo 自动采集」（Step A2-2）** —— 口播里提到品牌名（GLM / MiniMax / WorkBuddy…）就自动取该品牌的**官方 logo** 用进成片：`brand_scan.py` 离线扫候选 → `brand_logo.py` 扒官网取件（SVG 转 PNG / 去白底 / 裁留白 / 登记台账）→ 品牌角标 / 品牌卡 / 片尾聚合三档上屏；新增 **W26**（提到才上、三关准确、每片 ≤3 次、官方源取不到就退纯文字，不拿近似 logo 硬凑），规范见 `brand-logo.md`。此前：v1.5.0 日常碎片 vlog 分支移出、独立为 `mograph-vlog`；v1.3.0 起有 **W24「说什么出什么」**、**W25「宽屏可选」**、动画优先两阶段支线、**Step I 小绿书贴图**、W22 圆头多帧包络实测。**W1–W26 共 26 条硬规则**、22 条踩坑。数字人真实人脸/口型/云端效果、品牌 logo 上屏的成片效果待实跑验收 | 2026-11-27 |
 | mograph-vlog（晚枫自动剪vlog） | ✅ v1.0.0 可用（从 mograph-pro 的 daily-vlog 分支独立：`references/vlog-workflow.md` + `vlog_scan.py` / `vlog_render.py`，**39 条测试全绿**——含修掉的 xfade 恒定帧率缺陷，此前该渲染器端到端跑不通）；已写入本会话实测口径：旁白不逐条念花字、贴纸与旁白语义相关、同一句话不重复烧底部字幕、克隆配音只加速一次并按实测时长回填、画幅按平台单独排（视频号 9:16 1080×1920）。真机手机碎片的批量出片仍需抽帧试听；未打包上架 | 2026-11-27 |
 | ai-style-video（晚枫AI动画） | ✅ v2.4 稳定（**分两类片子**）：**分类 1 竖版 MG 短视频**（默认）——8 种内置风格 + I 自定义；6 种画幅 9:16/2:3/4:5/1:1/16:9/4:3，与风格互相独立；三档配音方案 S/V1/V2；全程本地零付费；逐字级字幕对齐、横版自动重排不在范围内。**分类 2 横版长视频**（v2.4 新增）——已有的口播/录屏 + SRT → 3–15 分钟 16:9 无人出镜长片，画面全自绘只借原声；新增 `参考/横版长视频.md` 手册（素材判画面 / SRT 当时钟 / 逐句卡点 / 说什么出什么 / 原声搬运 / 封面 / 发布包）与 `横版长视频/` 可运行骨架（`新建横版长视频工程.sh` + `render_longform.py` 的 plan/stills/preview/full/audit + `scenes.example.json`）；硬性规则加三条：节拍闸（最长静止 ≤1.5s、超 3s 静止段 0）、原声不重编码（发布版 `-c:a copy`）、素材判画面（不可用就整段自绘）。frontmatter 已按 WorkBuddy 开放平台标准补齐：display_name / display_name_en / description_zh / description_en / author / examples | 2026-12-03 |
-| wanfeng-writing-partner（晚枫写作搭子） | ✅ v1.3.0 可用（**新增代码块语言硬规则** —— `references/writing-guide.md` §6.10 要求每处代码块必须标语言类型（`bash` / `python` / `json` / `yaml` / `markdown`），不写裸 ``` ，也不用 `text` / `txt` / `plaintext`（发布工具高亮词表不认，会被拦截）；`scripts/check_article.py` 新增代码块语言校验：缺语言判 FAIL 并指出第几处第几行，`text` 类判 WARN 建议改 `markdown`；发布前检查清单同步加项。此前：v1.1.0 首次提问前离线生成 12 类、24 条中英文使用示例，只补缺不覆盖；平台入口示例各 3 条；保留公众号长文 7 步、暖白插图、截图脱敏、图床上传与文章自检；不携带私人配置） | 2026-11-29 |
+| wanfeng-writing-partner（晚枫写作搭子） | ✅ v1.7.0 可用（**脚本与文档口径对齐**：v1.6.0 起升级为 8 步全流程——一篇文章一个子目录、免图床、本地排版预览一键复制到公众号；v1.6.2 新增隐私区硬禁项与 editorial 配图风格，并把默认配图风格由 warm 改为 mograph；v1.7.0 `illustrate.py` 严格校验 spec（字段写错 / cards 为空或越界 / heatmap 行列不匹配直接 exit 1 报 `errors`，不再静默出空图），`init_article_dir.py` 复制 `templates/article-template.md` 完整骨架，`check_article.py` 加强 cover 校验，`init_examples.py` 场景口径更新，SKILL.md / README / references / 模板统一为 5 风格 × 6 版式（mograph / warm / ink / note / editorial；flow / compare / checklist / quote / stats / heatmap）、默认 mograph、预览产物 `-预览.html` / `-预览-公众号正文.html`；已重打 `dist/wanfeng-writing-partner.zip`） | 2026-12-16 |
 | wanfeng-ai-model（晚枫模特换装） | ✅ v1.1.0 可用（全自动 A1–A5：素材归位 / 代生成 → 自动换装 → 卡点音乐 → 合成短片 → 质检发布；开源） | 2026-11-23 |
 | wanfeng-hit-ops（晚枫爆款数据分析） | ✅ v1.3.0 可用（四步流水线：归类 → 解析 → 爆款归因 → 月度报告；**核心口径是每千播放涨粉/收藏而非播放量**；v1.3.0 起计算层落地，自动产出结论摘要/分析判断/结构拆解/反例/效率榜，带小基数陷阱与过度表现检验两道防误判机制；references 三份：数据流水线 / 爆款方法论 / 报告规范） | 2026-11-28 |
-| wanfeng-ai-sales-video（晚枫 AI 带货视频） | ✅ v1.0.0 可用（商品链接 / 商品图 / 卖点文字 → 9:16 竖屏 24–25 秒 9 场景不出镜带货片；商品信息卡为唯一事实源，带货五段式口播稿 ≤125 字、一句对一场；`scripts/check_sales.py` 做类目红线 + 禁用词 + 价格依据 + 字数四类校验，FAIL 阻断渲染与交付；不接药品 / 医疗器械 / 保健食品 / 医美 / 金融 / 法律类目；渲染复用 ai-style-video，本 Skill 不自带渲染器；已打成可上架 zip：`dist/wanfeng-ai-sales-video.zip`，10 个条目 / 27.8 KB，源码内本机绝对路径已清除；SkillHub 发布待执行） | 2026-12-05 |
-| wanfeng-free-ai-selector（晚枫免费 AI 选择器） | ✅ v1.1.0 可用（v1.1.0 把原来混在一问里的「免费工具 / 免费 Token」拆成两个正交维度：第一问只问用途、第二问只问获取方式；推荐池只来自已实测/写过的内容 + 自有 AI 导航站收录，实测优先、未实测必标注；不打分、不排名、不卖课、不写死会过期的额度；与 `free-ai-models` 分工明确——查额度时效交给查找器，按用途挑交给本 Skill；已上架 SkillHub） | 2026-12-03 |
+| wanfeng-ai-sales-video（晚枫 AI 带货视频） | ✅ v1.1.0 可用（**修复 v1.0.0 买家卡死问题**：新增带货专用数据驱动渲染器 `templates/build_sales_bright.py`——替换 ai-style-video 写死的知识类示例渲染器，自动读商品信息卡 + 口播稿 + 3 张固定名素材（主图/细节图/场景图）排 9 场景，场景时长按字数占比分配到 24.6s；新增 `scripts/tts_voice.py` 逐句对齐配音（按场景起点拼接 24.60s 音轨，超窗自动提速并警告）；修正混流命令（`../../口播全轨.m4a` → 工程根、`MG-样片*.mp4` 通配冲突 → 精确文件名、产物名 `MG-样片-无声.mp4`/`检查图-带货.png`）；字数口径按实测改为推荐 ≤80 字 / 单句 ≤12 字（硬上限 125 / 16）；`scripts/check_sales.py` 对齐 24.6s 并新增自然语速 WARN；不接药品 / 医疗器械 / 保健食品 / 医美 / 金融 / 法律类目；已打成可上架 zip：`dist/wanfeng-ai-sales-video.zip`） | 2026-12-16 |
+| wanfeng-free-ai-selector（晚枫免费 AI 选择器） | ✅ v1.2.0 可用（v1.2.0 新增返佣工具池 D——晚枫自己写过的返佣 AI 工具，每条带推广链接，出结果时至少露 1 个并逐条披露；池 C 补 8 条免费用 AI 平台，推荐池由 101 条扩到 139 条（实测 75 / 仅收录 64 / 已下线避坑 4），基准日 2026-12-07，资料包升到 v1.3.0；v1.1.0 把原来混在一问里的「免费工具 / 免费 Token」拆成两个正交维度：第一问只问用途、第二问只问获取方式；推荐池只来自已实测/写过的内容 + 自有 AI 导航站收录，实测优先、未实测必标注；不打分、不排名、不卖课、不写死会过期的额度；与 `free-ai-models` 分工明确——查额度时效交给查找器，按用途挑交给本 Skill；已上架 SkillHub） | 2026-12-07 |
 
 ---
 
