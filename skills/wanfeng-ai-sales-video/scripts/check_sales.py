@@ -4,10 +4,16 @@
 
 用法：
   python3 check_sales.py --card 商品信息卡.md [--script 口播稿.md]
-  python3 check_sales.py --card 商品信息卡.md --script 口播稿.md --seconds 25 --rate 5
+  python3 check_sales.py --card 商品信息卡.md --script 口播稿.md --seconds 24.6 --rate 5
 
 退出码：0 = 无 FAIL（可渲染 / 可交付）；1 = 有 FAIL（阻断）。
 只用标准库，系统 python3 即可运行。
+
+字数口径：
+  成片 24.6s；--rate 5 是硬上限（FAIL 阈值，125 字），
+  自然语速（macOS say -v Tingting 约 3.3 字/秒）在 24.6s 内只能念约 81 字，
+  超过就由配音脚本自动提速，故按自然语速出 WARN，建议砍到该字数以内。
+  单句推荐 ≤12 字；超过 16 字必拆。
 
 注意：单字「最」不自动判 FAIL——「最亮那档」「最近」是客观描述，
 不是广告法意义上的绝对化用语。词表只收明确的违规词组。
@@ -43,6 +49,7 @@ CATEGORY_RED = [
 ]
 
 LEVELS = {"OK": 0, "WARN": 1, "FAIL": 2}
+NATURAL_RATE = 3.3      # macOS say -v Tingting 默认语速约 3.3 汉字/秒（实测）
 results = []
 
 
@@ -207,24 +214,32 @@ def check_script(path, seconds, rate):
     lines = [l.strip() for l in body.splitlines() if l.strip()]
 
     limit = int(seconds * rate)
+    natural = int(seconds * NATURAL_RATE)
     n = cn_count(body)
     if n == 0:
         add("FAIL", "口播稿没有汉字，检查是否被注释或格式问题吞掉")
     elif n > limit:
-        add("FAIL", f"口播稿 {n} 汉字，超过 {seconds}s×{rate:g}字/秒 = {limit} 字上限；回 S3 砍稿，不许加速配音")
+        add("FAIL", f"口播稿 {n} 汉字，超过 {seconds:g}s×{rate:g}字/秒 = {limit} 字硬上限；回 S3 砍稿，别指望加速硬塞")
     else:
-        add("OK", f"口播稿 {n} 汉字 ≤ {limit} 字上限")
+        add("OK", f"口播稿 {n} 汉字 ≤ {limit} 字硬上限")
+        if n > natural:
+            add("WARN", f"口播稿 {n} 汉字 > 自然语速 {seconds:g}s×{NATURAL_RATE:g}字/秒 = {natural} 字；"
+                        f"配音会自动提速并可能串场，建议砍到 ≤{natural} 字")
 
     if len(lines) != 9:
         add("WARN", f"口播稿 {len(lines)} 句，标准是 9 句对应 9 场景")
     else:
         add("OK", "9 句对应 9 场景")
 
-    long_lines = [(i + 1, cn_count(l)) for i, l in enumerate(lines) if cn_count(l) > 16]
-    if long_lines:
-        add("WARN", f"{len(long_lines)} 句超过 16 字（如第 {long_lines[0][0]} 句 {long_lines[0][1]} 字），建议拆短")
+    long16 = [(i + 1, cn_count(l)) for i, l in enumerate(lines) if cn_count(l) > 16]
+    long12 = [(i + 1, cn_count(l)) for i, l in enumerate(lines) if 12 < cn_count(l) <= 16]
+    if long16:
+        add("WARN", f"{len(long16)} 句超过 16 字（如第 {long16[0][0]} 句 {long16[0][1]} 字），"
+                    f"场景窗口放不下，必须拆短（推荐单句 ≤12 字）")
+    elif long12:
+        add("WARN", f"{len(long12)} 句超过 12 字（如第 {long12[0][0]} 句 {long12[0][1]} 字），建议拆短")
     else:
-        add("OK", "单句均 ≤16 字")
+        add("OK", "单句均 ≤12 字")
 
     scan_words(body, "口播稿")
 
@@ -233,8 +248,8 @@ def main():
     ap = argparse.ArgumentParser(description="晚枫 AI 带货视频 · 商品卡/口播稿校验")
     ap.add_argument("--card", required=True, help="商品信息卡 .md 路径")
     ap.add_argument("--script", help="口播稿 .md 路径（可选）")
-    ap.add_argument("--seconds", type=float, default=25, help="成片秒数，默认 25")
-    ap.add_argument("--rate", type=float, default=5.0, help="语速 汉字/秒，默认 5")
+    ap.add_argument("--seconds", type=float, default=24.6, help="成片秒数，默认 24.6")
+    ap.add_argument("--rate", type=float, default=5.0, help="硬上限语速 汉字/秒，默认 5")
     a = ap.parse_args()
 
     card, script = Path(a.card).expanduser(), Path(a.script).expanduser() if a.script else None
