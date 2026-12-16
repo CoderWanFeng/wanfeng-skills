@@ -22,6 +22,7 @@
     - 代码围栏 ``` 成对
     - 代码块语言标注（每处 ``` 后必须有类型；text/txt/plaintext 不推荐）
     - 图片为外链 http(s) 或本文 素材/ 目录下的本地相对路径（文件须真实存在）、无占位符
+    - cover 必须是 http(s) URL 或图片文件路径（不能是目录）；本地封面文件须真实存在
     - 参考链接数量与格式（按类型）
     - 固定 Slogan（合作 / 身份公告类可省略）
     - 工作区隐私区检查：本地绝对路径 / file:// 链接 / 隐私区目录引用判 FAIL，
@@ -216,6 +217,17 @@ def check(title, fm, body, atype, article_dir=None):
     cover = fields.get("cover", "")
     if cover and placeholder_pat.search(cover):
         add(FAIL, f"cover 为占位符：{cover}")
+    elif cover:
+        if re.match(r"^https?://", cover):
+            add(OK, "cover 为外链图片 URL")
+        elif cover.endswith("/") or not re.search(
+                r"\.(jpe?g|png|webp|gif)$", cover, re.IGNORECASE):
+            add(FAIL, f"cover 必须指向图片文件（素材/ 下的相对路径或 https URL），"
+                      f"不能是目录或非图片路径：{cover}")
+        elif article_dir and not os.path.isfile(os.path.join(article_dir, cover)):
+            add(FAIL, f"cover 本地图片文件不存在：{cover}")
+        else:
+            add(OK, f"cover 为本地图片路径：{cover}")
 
     # ---- 参考链接（按类型） ----
     ref_m = re.search(r"###\s*参考链接\s*\n(.*?)(?=\n##\s|\Z)", body,

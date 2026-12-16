@@ -1,7 +1,7 @@
 ---
 part_of: wanfeng-writing-partner
 purpose: 第 8 步「排版预览 + 一键复制」的规范、原理与许可来源
-last_modified: "2026-12-01"
+last_modified: "2026-12-16"
 ---
 
 # 公众号排版规范（微信内联样式）
@@ -117,7 +117,7 @@ python3 "<Skill>/scripts/typeset_preview.py" <文章.md> \
 | 文件 | 用途 |
 |---|---|
 | `<文章名>-预览.html` | 带工具栏、主题切换、复制按钮的预览页（用 present_files 打开） |
-| `<文章名>-公众号正文.html` | 纯内联样式片段，备用 / 排查 |
+| `<文章名>-预览-公众号正文.html` | 纯内联样式片段（已内嵌图片），备用 / 排查 / 文本编辑器全选复制 |
 
 stdout 输出一行 JSON：`previewPath` / `fragmentPath` / `theme` / `color` / `images` / `cjkFix` / `checks`。
 `checks` 全绿才交付：无 `<style>`、无 `class=`、无 `id=`、无 `var(`、无 `<script>`、无裸块级标签；本地图片已内嵌（`embedded` 数）或已在页面底部列出未内嵌清单。

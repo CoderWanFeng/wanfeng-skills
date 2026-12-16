@@ -9,7 +9,7 @@
 按顺序问三个问题，命中即停：
 
 1. **这段在讲某个工具/网站/后台怎么用，有界面吗？** → 用真实截图
-2. **这段讲的是功能、流程、原理、数据、对比、踩坑吗？** → 用暖白插图
+2. **这段讲的是功能、流程、原理、数据、对比、踩坑吗？** → 用代码生图信息插图（默认 `mograph` 冷深墨；观点/生活向用 `warm`）
 3. **有公司/产品/人物主体吗？** → 官网素材；没有 → 图库图
 
 **硬规则**：
@@ -114,6 +114,40 @@ img.save('screenshot_clean.jpg', quality=94)
 > 和视频、封面的科技风一致；纯观点、生活向文章再切 `warm`。`editorial` 适合晒数据、
 > 晒对比的证据型段落，`ink` / `note` 只做调剂。
 
+### 六种版式与 spec.json 字段契约
+
+`scripts/illustrate.py` 读取 spec.json 生成插画。**字段写错、留空或数量越界时脚本直接报错 exit 1（输出 JSON `error` + `errors`），不会偷偷出空图**。
+
+| 版式 `type` | 适用 | cards 数量 | 关键字段 |
+|---|---|---|---|
+| `flow`（默认示例） | 步骤 / 流程 | 2–4 | 每张卡至少 `title` 或 `body` |
+| `compare` | 路线 / 方案对比 | 2–3 | 每张卡至少 `title` 或 `body` |
+| `checklist` | 清单 / 踩坑 | 1–5 | 每张卡至少 `title` 或 `body` |
+| `quote` | 金句 / 观点引用 | 无 cards | 顶层 `title` 必填 |
+| `stats` | 数据卡 | 1–4 | 每张卡必须 `big`，且至少 `title` 或 `body` |
+| `heatmap` | 热力矩阵 | 无 cards | `row_labels` / `col_labels` 非空字符串数组；`values` 为非空二维数字数组，行数 = `row_labels` 长度、每行列数 = `col_labels` 长度；`col_hl`（可选）为 0 起始列索引 |
+
+允许的字段（写其他键会报错）：
+
+- 顶层：`type` `title`（多数版式必填）`subtitle` `eyebrow` `size` `cards` `footer` `row_labels` `col_labels` `values` `col_hl`
+- 卡片：`no` `title` `body` `big` `color`（`color` 为 `[R, G, B]`）
+- `size`：`[宽, 高]`，整数，400–2400
+
+最小合法示例（`flow`）：
+
+```json
+{
+  "type": "flow",
+  "eyebrow": "写作搭子",
+  "title": "配图工作流",
+  "cards": [
+    {"no": "01", "title": "写 spec", "body": "文案来自文章原文"},
+    {"no": "02", "title": "跑脚本", "body": "本地生成、不联网"}
+  ],
+  "footer": "晚枫自制插图"
+}
+```
+
 ### 色板 A · 暖白系（warm / ink / note 共用基调，固定，不得自创近似色）
 
 | 用途 | 十六进制 |
@@ -194,13 +228,13 @@ img.save('screenshot_clean.jpg', quality=94)
 # 检查 Pillow 是否可用
 python3 -c "import PIL" 2>/dev/null || pip3 install pillow
 
-# 给文章某段配图（默认方式）：spec 里的文字来自文章原文
+# 给文章某段配图（默认方式，默认 mograph 冷深墨风格）：spec 里的文字来自文章原文
+python3 scripts/illustrate.py --spec spec.json \
+  --out <文章目录>/素材/261201-flow.jpg
+
+# 纯观点 / 生活向文章改用暖白风格
 python3 scripts/illustrate.py --spec spec.json \
   --out <文章目录>/素材/261201-flow.jpg --style warm
-
-# 剪视频（晚枫）深色插图：与 --theme mograph 排版成套
-python3 scripts/illustrate.py --spec spec.json \
-  --out <文章目录>/素材/261201-flow.jpg --style mograph
 
 # 生成全部示例图（参考版式用）
 python3 scripts/warm_illustration.py --out /tmp/illus
@@ -291,5 +325,5 @@ python3 scripts/warm_illustration.py --out /tmp/illus --only cover flow
 Frontmatter 的 `cover` 字段指向封面图：推荐放本文 素材/ 目录里的本地文件（相对路径），也可以是已验证可访问的外链 URL。
 
 - 宽度 1200px，与文章核心主题相关
-- 可以用暖白风格自绘，信息量比通用图库封面大
-- 工具/工作流类文章推荐用暖白自绘封面，风格与正文插图统一
+- 用 `scripts/illustrate.py` 或同套色板自绘，信息量比通用图库封面大
+- 工具 / 工作流类文章用默认 `mograph` 冷深墨封面，纯观点 / 生活向用 `warm` 暖白封面，与正文插图统一

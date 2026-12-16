@@ -32,6 +32,18 @@ spec.json（文字必须来自文章原文，脚本不生成内容）：
   "footer": "· 晚枫自制插图"                  // 可选
 }
 
+字段校验（缺字段、拼错字段名、卡片为空都会直接退出码 1 报错，不再静默出空图）：
+  flow       需要 2–4 张 cards，每张至少 title 或 body
+  compare    需要 2–3 张 cards，每张至少 title 或 body
+  checklist  需要 1–5 张 cards，每张至少 title 或 body
+  quote      需要 title（引文正文）；subtitle 可选
+  stats      需要 1–4 张 cards，每张必须有 big，另有 title / body / color 可选
+  heatmap    需要 row_labels / col_labels / values；values 行数 = 行标签数，
+             每行列数 = 列标签数，单元格必须是数字；col_hl 可选（列索引）
+  顶层允许字段：type / title / subtitle / eyebrow / size / cards / footer /
+               row_labels / col_labels / values / col_hl
+  卡片允许字段：no / title / body / big / color；未知字段会报错并列出允许字段
+
 风格：
   warm      暖白底 + 橙红强调，与既有 warm_illustration.py 一致（纯观点、生活向文章）
   ink       纯白底 + 墨黑 + 细线，极简克制
@@ -486,6 +498,112 @@ DRAWERS = {"flow": draw_flow, "compare": draw_compare,
            "checklist": draw_checklist, "quote": draw_quote,
            "stats": draw_stats, "heatmap": draw_heatmap}
 
+TOP_KEYS = {"type", "title", "subtitle", "eyebrow", "size", "cards", "footer",
+            "row_labels", "col_labels", "values", "col_hl"}
+CARD_KEYS = {"no", "title", "body", "big", "color"}
+CARD_LIMITS = {"flow": (2, 4), "compare": (2, 3), "checklist": (1, 5),
+               "stats": (1, 4)}
+
+
+def _filled(v):
+    return isinstance(v, str) and bool(v.strip())
+
+
+def validate_spec(spec, t):
+    """检查 spec 字段契约；返回错误列表（空列表 = 通过）。
+
+    退出码 0 但出空图是生图脚本最危险的失败模式——Agent 只看退出码会以为成功。
+    所以字段名拼错、必填为空、卡片数量越界、heatmap 形状对不上都在出图前拦下。"""
+    if not isinstance(spec, dict):
+        return ["spec 顶层必须是 JSON 对象"]
+    errs = []
+    unknown = sorted(set(spec) - TOP_KEYS)
+    if unknown:
+        errs.append("spec 有未知字段 %s（允许：%s）"
+                    % (unknown, sorted(TOP_KEYS)))
+    if not _filled(spec.get("title")):
+        errs.append("spec 缺 title（图里的字必须来自原文，不能编造；quote 的引文也放 title）")
+    for key in ("subtitle", "eyebrow", "footer"):
+        if key in spec and not isinstance(spec[key], str):
+            errs.append("%s 必须是字符串" % key)
+    if "size" in spec:
+        size = spec["size"]
+        if not (isinstance(size, (list, tuple)) and len(size) == 2
+                and all(isinstance(v, int) and not isinstance(v, bool)
+                        and 400 <= v <= 2400 for v in size)):
+            errs.append("size 必须是 [宽, 高] 两个 400–2400 的整数")
+    if "cards" in spec and not isinstance(spec["cards"], list):
+        errs.append("cards 必须是数组")
+        return errs
+
+    if t == "heatmap":
+        rows, cols, vals = (spec.get("row_labels"), spec.get("col_labels"),
+                            spec.get("values"))
+        if not (isinstance(rows, list) and rows
+                and all(_filled(x) for x in rows)):
+            errs.append("heatmap 的 row_labels 必须是非空字符串数组")
+        if not (isinstance(cols, list) and cols
+                and all(_filled(x) for x in cols)):
+            errs.append("heatmap 的 col_labels 必须是非空字符串数组")
+        if not isinstance(vals, list) or not vals:
+            errs.append("heatmap 的 values 必须是非空二维数组")
+        else:
+            if isinstance(rows, list) and rows and len(vals) != len(rows):
+                errs.append("values 有 %d 行，与 row_labels 的 %d 个不一致"
+                            % (len(vals), len(rows)))
+            for i, row in enumerate(vals, 1):
+                if not isinstance(row, list):
+                    errs.append("values 第 %d 行必须是数组" % i)
+                    continue
+                if isinstance(cols, list) and cols and len(row) != len(cols):
+                    errs.append("values 第 %d 行有 %d 列，与 col_labels 的 %d 个不一致"
+                                % (i, len(row), len(cols)))
+                bad = [v for v in row
+                       if not isinstance(v, (int, float)) or isinstance(v, bool)]
+                if bad:
+                    errs.append("values 第 %d 行含非数字：%r" % (i, bad[:3]))
+        hl = spec.get("col_hl")
+        if hl is not None and not (isinstance(hl, int) and not isinstance(hl, bool)
+                                   and isinstance(cols, list)
+                                   and 0 <= hl < len(cols)):
+            errs.append("col_hl 必须是 0 到列数-1 的整数")
+        return errs
+
+    if t in CARD_LIMITS:
+        cards = spec.get("cards")
+        lo, hi = CARD_LIMITS[t]
+        if not isinstance(cards, list) or not cards:
+            errs.append("%s 版式需要 %d–%d 张 cards，当前没有 cards" % (t, lo, hi))
+            return errs
+        if not (lo <= len(cards) <= hi):
+            errs.append("%s 版式需要 %d–%d 张 cards，当前 %d 张（超出会被截掉）"
+                        % (t, lo, hi, len(cards)))
+        for i, c in enumerate(cards, 1):
+            if not isinstance(c, dict):
+                errs.append("cards 第 %d 项必须是对象" % i)
+                continue
+            extra = sorted(set(c) - CARD_KEYS)
+            if extra:
+                errs.append("cards 第 %d 项有未知字段 %s（允许：%s）"
+                            % (i, extra, sorted(CARD_KEYS)))
+            for k in ("no", "title", "body", "big"):
+                if k in c and not isinstance(c[k], str):
+                    errs.append("cards 第 %d 项的 %s 必须是字符串" % (i, k))
+            if t == "stats":
+                if not _filled(c.get("big")):
+                    errs.append("stats 第 %d 项缺 big（大数字）" % i)
+                if not (_filled(c.get("title")) or _filled(c.get("body"))):
+                    errs.append("stats 第 %d 项至少要有 title 或 body" % i)
+                if "color" in c:
+                    col = c["color"]
+                    if not (isinstance(col, (list, tuple)) and len(col) == 3
+                            and all(isinstance(x, int) and not isinstance(x, bool)
+                                    and 0 <= x <= 255 for x in col)):
+                        errs.append("stats 第 %d 项 color 必须是 [R, G, B] 三个 0–255 整数" % i)
+            elif not (_filled(c.get("title")) or _filled(c.get("body"))):
+                errs.append("cards 第 %d 项没有可显示的文字（至少要有 title 或 body）" % i)
+    return errs
+
 
 def save(img, out):
     out = Path(out).expanduser().resolve()
@@ -524,20 +642,19 @@ def main():
     except Exception as e:
         print(json.dumps({"error": "spec 不是合法 JSON: %s" % e}, ensure_ascii=False))
         return 1
+    if not isinstance(spec, dict):
+        print(json.dumps({"error": "spec 顶层必须是 JSON 对象"},
+                         ensure_ascii=False))
+        return 1
     t = spec.get("type", "flow")
     if t not in DRAWERS:
         print(json.dumps({"error": "type 必须是 %s" % list(DRAWERS)},
                          ensure_ascii=False))
         return 1
-    if not spec.get("title") and t != "quote":
-        print(json.dumps({"error": "spec 缺 title（图里的字必须来自原文，不能编造）"},
-                         ensure_ascii=False))
-        return 1
-    if t == "heatmap" and not (spec.get("row_labels") and spec.get("col_labels")
-                               and spec.get("values")):
-        print(json.dumps({"error": "heatmap 需要 row_labels / col_labels / values "
-                                   "三项，values 的行列数要与标签对得上"},
-                         ensure_ascii=False))
+    errs = validate_spec(spec, t)
+    if errs:
+        print(json.dumps({"error": "spec 校验失败：" + "；".join(errs),
+                          "errors": errs}, ensure_ascii=False))
         return 1
     size = spec.get("size")
     if isinstance(size, (list, tuple)) and len(size) == 2 and \

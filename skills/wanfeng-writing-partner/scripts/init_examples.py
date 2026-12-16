@@ -13,8 +13,8 @@ OUTPUT_PARTS = ("workflow", "写作搭子", "示例")
 SCENARIOS = (
     (
         "热点长文", "产品名、目标读者、官方公告 URL",
-        "请根据【产品名】的【官方公告 URL】，为【目标读者】写一篇 1500–3000 字的中文公众号长文。先核实信息，未知内容标为待核实。",
-        "Write a 1500–3000-character Chinese article about [product] for [audience], using [official announcement URL]. Verify claims first and mark unknowns as unverified.",
+        "请根据【产品名】的【官方公告 URL】，为【目标读者】写一篇正文不少于 1500 汉字的中文公众号长文（不设字数上限，不为凑数删内容）。先核实信息，未知内容标为待核实。",
+        "Write a Chinese WeChat article of at least 1500 Chinese characters (no upper limit; never cut content to hit a count) about [product] for [audience], using [official announcement URL]. Verify claims first and mark unknowns as unverified.",
         "标题候选、结构提纲、Markdown 长文和参考链接。", "不得把公告之外的推测写成已发布功能。",
     ),
     (
@@ -31,14 +31,14 @@ SCENARIOS = (
     ),
     (
         "标题优化", "产品名、正文或选题、目标读者",
-        "为【产品名】的【正文或选题】起 6–8 个中文标题，面向【目标读者】，逐个标注字数，控制在 30 字以内，推荐一个并说明理由。",
-        "Suggest 6–8 Chinese titles for [article or topic] about [product] for [audience]. Count characters, keep each within 30 characters and recommend one with reasons.",
+        "为【产品名】的【正文或选题】起 6–8 个中文标题，面向【目标读者】，逐个标注字数，控制在 18–32 字（硬上限 36），推荐一个并说明理由。",
+        "Suggest 6–8 Chinese titles for [article or topic] about [product] for [audience]. Count characters, keep each within 18–32 characters (hard limit 36) and recommend one with reasons.",
         "6–8 个标题、字数和推荐理由。", "标题里的数字和承诺必须有正文依据。",
     ),
     (
         "正文结构", "选题、现有素材、读者最关心的问题",
-        "根据【选题】和【素材】，围绕【读者问题】搭中文长文结构。主体最多 3 个二级小节，包含一段通俗原理解释，暂不扩写全文。",
-        "Outline a Chinese long-form article about [topic] from [materials], addressing [reader question]. Use at most three main H2 sections and include a plain-language explanation; do not draft the full article yet.",
+        "根据【选题】和【素材】，围绕【读者问题】先判断文章类型，再按类型搭中文长文结构：科普 / 观点最多 3 个二级小节并含一段通俗原理解释，教程 4–6 节，发布 / 评测 6–8 节，免费福利 3–5 节，合作 / 公告 3 节；暂不扩写全文。",
+        "Outline a Chinese long-form article about [topic] from [materials], addressing [reader question]. First classify the article type, then structure accordingly: science/opinion at most 3 main H2 sections with a plain-language explanation; tutorial 4–6; release/review 6–8; benefit 3–5; announcement 3 sections. Do not draft the full article yet.",
         "开头钩子、主体提纲、证据缺口和结尾方向。", "缺少素材时标明缺口，不用想象补齐证据。",
     ),
     (
@@ -48,10 +48,10 @@ SCENARIOS = (
         "改写稿、变更说明、仍需核实的信息清单。", "不默认拥有他人文章的转载或改写授权。",
     ),
     (
-        "暖白流程插图", "要解释的流程、每个节点的短文案",
-        "为【文章段落】设计一张暖白流程插图，节点为【节点文案】。一张图只讲一件事，沿用 Skill 色板，生成后检查文字溢出。",
-        "Create a warm-style flow illustration for [article paragraph] using [node labels]. Explain one idea, use the Skill palette and inspect text overflow after rendering.",
-        "本地插图文件、图注和目检结果。", "这里只准备请求示例；实际绘图时再检查 Pillow，不调用付费生图接口。",
+        "代码生图流程插图", "要解释的流程、每个节点的短文案",
+        "为【文章段落】设计一张流程插图，节点为【节点文案】。把文案写进 spec.json，运行 scripts/illustrate.py 生图（AI 工具 / 评测类默认 mograph 冷深墨风格，纯观点 / 生活向用 warm）。一张图只讲一件事，生成后检查文字溢出。",
+        "Create a flow illustration for [article paragraph] using [node labels]. Put the copy into spec.json and render with scripts/illustrate.py (default mograph dark style for AI tool reviews; use warm for opinion or lifestyle pieces). Explain one idea and inspect text overflow after rendering.",
+        "spec.json、本地插图文件、图注和目检结果。", "实际绘图用 scripts/illustrate.py（本地代码绘图，不联网、不调用付费生图接口）；先确认 Pillow 与中文字体可用。",
     ),
     (
         "网页截图规划", "公开页面 URL、要讲解的操作或区域",
@@ -73,8 +73,8 @@ SCENARIOS = (
     ),
     (
         "图片与引用链接", "正文、素材目录中的本地图片、官方来源 URL",
-        "把【素材目录中的本地图片】和【官方来源 URL】插入【正文】，补齐图注。检查本地图片文件存在，非微信来源使用 [标题：完整URL](完整URL) 格式。",
-        "Insert local images from the asset folder and [official source URLs] into [article] with captions. Verify local image files exist and format non-WeChat references as [title: full URL](full URL).",
+        "把【素材目录中的本地图片】和【官方来源 URL】插入【正文】，补齐图注。检查本地图片文件存在，非微信来源使用 [标题：完整URL](完整URL) 格式，并按出现位置包装（单独成段用 > 引用块，嵌入正文用英文引号包住）。",
+        "Insert local images from the asset folder and [official source URLs] into [article] with captions. Verify local image files exist and format non-WeChat references as [title: full URL](full URL), wrapping by position (blockquote when standalone, double quotes when inline).",
         "图片与引用格式修订稿、缺失文件清单。", "不可把占位路径当成已归档素材，不把缺失的本地图片当成可用图。",
     ),
     (

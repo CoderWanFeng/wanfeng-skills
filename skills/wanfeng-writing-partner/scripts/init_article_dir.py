@@ -12,10 +12,13 @@
 
 产出：
   <A>/<YYMMDD>-<slug>/
-    ├── article.md                  （仅当不存在时写入最小 frontmatter）
-    ├── 素材/
-    │   └── README.md               （图片 / GIF / 下载图 / 参考资料都放这里）
-    └── article-排版预览.html        （第 8 步生成，也落在这里）
+    ├── article.md                  （仅当不存在时写入；优先从
+    │                                templates/article-template.md 复制完整骨架，
+    │                                填好 title/date；模板缺失时退回内置最小骨架）
+    └── 素材/
+        └── README.md               （图片 / GIF / 下载图 / 参考资料都放这里）
+  第 8 步会在 article.md 同级生成 article-预览.html 与
+  article-预览-公众号正文.html（脚本不预建，按实际文件名输出）。
 
 安全：不覆盖任何已有文件，不删除、不扫描、不联网、不上传。
 只用标准库，系统 python3 即可运行。
@@ -28,12 +31,15 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+SKILL_ROOT = Path(__file__).resolve().parents[1]
+ARTICLE_TEMPLATE = SKILL_ROOT / "templates" / "article-template.md"
+
 ARTICLE_SKELETON = """---
 title: {title}
 date: {now}
 tags: [公众号文章]
 categories: [公众号文章]
-cover: 素材/
+cover: 素材/封面图.jpg
 ---
 
 （在这里写正文。图片用相对路径引用本文 素材/ 目录里的文件，例如：）
@@ -42,6 +48,20 @@ cover: 素材/
 
 *图：说明文字 · 晚枫自制插图*
 """
+
+
+def build_article(title, now):
+    """优先用完整模板（含小节结构、两种链接格式、Slogan 与参考链接位置）。
+
+    返回 (正文, 模板路径或 None)。模板里 title/date 行替换为实际值，其余原样保留。"""
+    if ARTICLE_TEMPLATE.is_file():
+        tpl = ARTICLE_TEMPLATE.read_text(encoding="utf-8")
+        tpl = re.sub(r"^title:.*$", "title: %s" % title, tpl, count=1,
+                     flags=re.MULTILINE)
+        tpl = re.sub(r"^date:.*$", "date: %s" % now, tpl, count=1,
+                     flags=re.MULTILINE)
+        return tpl, ARTICLE_TEMPLATE
+    return ARTICLE_SKELETON.format(title=title, now=now), None
 
 ASSET_README = """# 本文素材目录
 
@@ -115,14 +135,16 @@ def main():
         path.write_text(text, encoding="utf-8")
         created.append(str(path))
 
-    put(d / "article.md", ARTICLE_SKELETON.format(
-        title=a.title, now=datetime.now().strftime("%Y-%m-%d %H:%M:%S")))
+    now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    article_text, tpl_used = build_article(a.title, now)
+    put(d / "article.md", article_text)
     put(d / "素材" / "README.md", ASSET_README)
 
     print(json.dumps({
         "root": str(root),
         "articleDir": str(d),
         "article": str(d / "article.md"),
+        "articleTemplate": str(tpl_used) if tpl_used else "builtin-minimal",
         "assetDir": str(d / "素材"),
         "created": created,
         "skipped": skipped,

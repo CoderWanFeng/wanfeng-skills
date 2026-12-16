@@ -66,7 +66,7 @@ cover: 素材/封面图.jpg
 
 公式：热点现象 →「但你知道为什么吗？」→ 大白话讲原理 →「所以你会看到……」→ 回到现实。
 
-这里插入一张暖白风格插图（运行 `scripts/warm_illustration.py` 生成）：
+这里插入一张代码生图信息插图（写 spec.json 后运行 `scripts/illustrate.py` 生成，默认 mograph 冷深墨风格，观点类可用 `--style warm`）：
 
 ![流程/原理示意图](素材/YYMMDD-flow.jpg)
 

@@ -5,13 +5,12 @@ display_name_en: WanFeng Writing Partner
 description: 晚枫写作搭子：把热点事件、官方文档或产品体验变成一篇可以直接发布的中文长文。覆盖全流程——事实核验、按文章类型搭结构、利益前置标题、主动亮短板的反公关写法、配图（默认代码生图，多风格插图 + 网页截图）、素材归档（一篇文章一个子目录，不需要图床）、链接位置格式、分类型发布前检查，最后生成本地排版预览页（参考 MDnice），点「复制到公众号」即可带排版粘贴，不上传后台草稿、不调用公众号接口。写法来自 4 篇高互动实证文章归纳。触发词：「写篇文章」「帮我写教程」「这个产品写个评测」「把这篇改写成文章」「起个标题」「配图怎么做」「新建文章目录」「排版预览」「复制到公众号」。
 description_zh: "把任何 AI 热点、产品体验或官方资料，变成一篇可以直接发到公众号的中文长文。8 步走完全流程：事实核验、按类型搭结构、利益前置标题、主动亮短板、配图（默认代码生图多风格插图和网页截图）、素材归档（一篇文章一个子目录，不需要图床）、链接位置格式、分类型格式检查，最后出一份本地排版预览页，一键复制带排版的全文到公众号编辑器，不上传草稿、不联网、不调接口。写法来自 4 篇高互动实证文章归纳。"
 description_en: "Turn any AI news, product experience, or official document into a publish-ready Chinese long-form article. Full 8-step pipeline: fact verification, type-aware structure, benefit-first headlines, honest limitation disclosure, illustrations (code-drawn multi-style by default + web screenshots), a per-article asset folder (no image host needed), position-aware link formatting, type-aware pre-publish checks, and a local typeset preview page with a one-click 'copy to WeChat' button (inline-styled HTML to the clipboard, no draft upload or API calls). Patterns distilled from 4 high-engagement published articles."
-version: 1.6.2
+version: 1.7.0
 author: 晚枫工作室
 examples_zh:
 - "帮我用 WorkBuddy 新功能写篇公众号文章"
 - "这个 AI 产品怎么起一个吸引人的标题"
 - "文章写完了，帮我生成一张流程插图"
-- "新建一篇文章，图片素材都放一起"
 examples_en:
 - "Write an article about this new AI feature"
 - "Help me come up with a title for this product review"
@@ -57,7 +56,7 @@ examples_en:
 
 - `examples_zh` / `examples_en` 是平台入口示例，**各最多 3 条**；更多示例只在运行时生成到用户项目，禁止回写 frontmatter。
 - 从用户指定的项目或当前已打开的工作区确定项目根目录，不把 Skill 安装目录当项目，不猜测用户主目录、不扫描私人资料。输出固定为 `<用户项目>/workflow/写作搭子/示例/`。
-- 默认生成 **12 类场景，每类中文请求和英文请求各 1 条，共 24 条**：热点长文、官方文档教程、产品体验评测、标题优化、正文结构、旧文改写、暖白流程插图、网页截图规划、截图脱敏、素材归档、图片与引用链接、发布前检查。
+- 默认生成 **12 类场景，每类中文请求和英文请求各 1 条，共 24 条**：热点长文、官方文档教程、产品体验评测、标题优化、正文结构、旧文改写、代码生图流程插图、网页截图规划、截图脱敏、素材归档、图片与引用链接、发布前检查。
 - 每类单独一个 Markdown 文件，包含「需要准备、中文请求、英文请求、预期产物、注意边界」，另生成 `00-使用说明.md` 作为索引。内容由 [scripts/init_examples.py](scripts/init_examples.py) 的场景规则生成。
 - 示例只教用户怎么提需求，产品、素材、URL 用明确占位符；不生成冒充实测的完整文章，不包含真实账号、配置或密钥。
 - 初始化仅离线写文本：**不执行示例请求、不联网、不安装依赖、不绘图、不上传任何远程服务、不发布、不调用付费接口**。
@@ -86,17 +85,19 @@ examples_en:
 
 ```text
 <A>/<YYMMDD>-<文章短标题>/
-├── article.md                     ← 文章（正文引用图片只写相对路径 素材/xxx.jpg）
-├── 素材/                           ← 代码生成的插图、下载的图、截图、GIF、参考资料
-│   └── README.md                  ← 放什么、怎么命名、怎么引用（首次创建时写入）
-├── article-排版预览.html            ← 第 8 步生成，预览直接读 素材/ 里的本地文件
-└── article-排版预览-公众号正文.html  ← 备用片段（图片已内嵌，文本编辑器复制也能带图）
+├── article.md                       ← 文章（正文引用图片只写相对路径 素材/xxx.jpg）
+├── 素材/                             ← 代码生成的插图、下载的图、截图、GIF、参考资料
+│   └── README.md                    ← 放什么、怎么命名、怎么引用（首次创建时写入）
+├── article-预览.html                 ← 第 8 步生成，预览直接读 素材/ 里的本地文件
+└── article-预览-公众号正文.html       ← 备用片段（图片已内嵌，文本编辑器复制也能带图）
 ```
+
+> 预览页与片段实际文件名由第 8 步脚本按「文章文件名 stem + `-预览` / `-预览-公众号正文`」生成，以 stdout JSON 的 `previewPath` / `fragmentPath` 为准。
 
 - **不需要图床**：预览页直接引用本地文件就能显示；复制到公众号时，本地图自动压缩成
   内嵌图片随正文一起粘过去（单张 ≤100KB、宽 ≤1000px，压不到的会明确告警并列出文件名）。
 - 开新文章用：`python3 "<Skill>/scripts/init_article_dir.py" --root <A> --title "短标题"`，
-  已有文件一律保留、绝不覆盖；老文章没有 素材/ 目录的，先补建再继续。
+  会从 `templates/article-template.md` 复制完整骨架并填好 `title` / `date`（含小节结构、两种链接格式、Slogan、参考链接与相关阅读位置），同时建好 `素材/README.md`；已有文件一律保留、绝不覆盖；模板缺失时退回内置最小骨架。老文章没有 素材/ 目录的，先补建再继续。
 - 文章里引用图片**只写相对路径**：`![说明](素材/261201-xxx.jpg)`；不写绝对路径、
   不写 `file://`、不需要图床 URL。外链 http(s) 图片也可以，微信编辑器会自行转存。
 
@@ -173,9 +174,11 @@ title: 文章标题
 date: YYYY-MM-DD HH:MM:SS
 tags: [公众号文章, 标签1, 标签2]
 categories: [公众号文章]
-cover: 已验证的封面图URL
+cover: 已验证的封面图URL或素材/封面图.jpg
 ---
 ```
+
+- `cover` 必须是可访问的外链图片 URL，或本文 `素材/` 下真实存在的图片文件相对路径（不能是目录）；公众号封面在后台单独上传。
 
 详细写作规范见 [references/writing-guide.md](references/writing-guide.md)；实证写法见 [references/viral-patterns.md](references/viral-patterns.md)。
 
@@ -186,7 +189,7 @@ cover: 已验证的封面图URL
 | 内容类型 | 用什么图 | 方法 |
 |---------|---------|------|
 | 工具/网站/后台怎么用 | **真实截图** | 打开官网 → 截取相关区域 → 脱敏 |
-| 流程/原理/数据/对比/清单/观点 | **代码生图插图** | `scripts/illustrate.py`（默认；4 风格 4 版式可选） |
+| 流程/原理/数据/对比/清单/观点 | **代码生图插图** | `scripts/illustrate.py`（默认；5 风格 6 版式可选） |
 | 品牌/产品/发布会 | 官网素材 | 从 Press Kit 或产品页下载 → 存入本文 素材/ |
 
 **截图规范**：
@@ -199,14 +202,14 @@ cover: 已验证的封面图URL
 
 **插图规范（默认代码生图，不调生图模型、不联网、不花钱）**：
 
-- Agent 读文章后，把要画的段落内容写进 spec.json —— **图里的字严格来自原文，不编造**
+- Agent 读文章后，把要画的段落内容写进 spec.json —— **图里的字严格来自原文，不编造**；字段契约与各版式必填项见 [references/image-workflow.md](references/image-workflow.md)。脚本会严格校验 spec：字段名拼错、cards 为空、卡片数量越界、heatmap 行列对不上都会直接退出码 1 报错，不会静默出空图
 - 运行 `python3 "<Skill>/scripts/illustrate.py" --spec spec.json --out "<文章目录>/素材/<YYMMDD>-xxx.jpg"`
 - **风格让用户选，不选就用 mograph**：`mograph` 剪视频（晚枫，**默认**）冷深墨 +
   品牌绿，与 mograph-pro 自动剪视频同一套设计令牌，**与排版主题 `--theme mograph`
   成套使用**；`warm` 暖白橙 / `ink` 纯白极简 / `note` 浅黄便签 /
   `editorial` 深色杂志感（墨底 + 柠檬绿，晒数据晒对比用，与封面同套色）。
   AI 工具 / 产品测评类文章默认就是 mograph；纯观点、生活向的文章再切 warm
-- **版式按内容选**：`flow` 步骤流程 / `compare` 多列对比 / `checklist` 边界清单 / `quote` 观点卡
+- **版式按内容选（6 种）**：`flow` 步骤流程（2–4 张卡）/ `compare` 多列对比（2–3 张卡）/ `checklist` 边界清单（1–5 张卡）/ `quote` 观点卡（引文放 `title`）/ `stats` 大数字（1–4 张卡，每张含 `big`）/ `heatmap` 热力图（`row_labels` / `col_labels` / `values`）
 - 生成的图、下载的图、截图、GIF、参考资料**全部放本文 素材/ 子目录**，命名
   `<YYMMDD>-<主题>-<用途>.jpg`
 - 2 倍超采样 + `fit_text` 防溢出；生成后逐张打开目检：文字不溢出、脚注没被压住、一张图只讲一件事
@@ -277,6 +280,7 @@ cover: 已验证的封面图URL
 - [ ] 权益 / 费用 / 入选类信息带「以官方为准」口径
 - [ ] 结尾有具体互动 + 一条可复制指令 + 入口
 - [ ] 所有数字可溯源（官方文档 / 自己的截图），无编造
+- [ ] frontmatter 五字段齐全；`cover` 是可访问的外链图片 URL 或 素材/ 下真实存在的图片文件（不能是目录）
 - [ ] 图片为相对路径 `素材/…`（文件真实存在）或可访问的外链，没有占位链接
 - [ ] 截图已脱敏（无真实姓名、头像、账号 ID）
 - [ ] **隐私区零泄漏**：没有搬用工作区个人隐私区（`个人情况/`）的任何内容 —— 正文与配图无隐私区目录名、无本地绝对路径、无 `file://` 链接，也没有隐私区的具体事实（账户 / 金额 / 持仓 / 标的 / 机构 / 时间 / 文件名）；抽象表述可用（写「我做过量化交易」可以，写具体持仓与收益不行）
@@ -303,8 +307,10 @@ python3 "<Skill>/scripts/typeset_preview.py" "<文章.md>" \
 
 | 文件 | 用途 |
 |---|---|
-| `<文章名>-排版预览.html` | 预览页：顶部可切主题 / 主色，右上「复制到公众号」按钮；图片直接引用 素材/ 本地文件 |
-| `<文章名>-排版预览-公众号正文.html` | 备用片段：图片已内嵌成 data URI，文本编辑器全选复制也能带图 |
+| `<文章名>-预览.html` | 预览页：顶部可切主题 / 主色，右上「复制到公众号」按钮；图片直接引用 素材/ 本地文件 |
+| `<文章名>-预览-公众号正文.html` | 备用片段：图片已内嵌成 data URI，文本编辑器全选复制也能带图 |
+
+> 例：文章是 `article.md`，产出就是同目录的 `article-预览.html` 与 `article-预览-公众号正文.html`；以 stdout JSON 的 `previewPath` / `fragmentPath` 为准。
 
 **Agent 必须做的三件事**：
 
@@ -325,7 +331,7 @@ python3 "<Skill>/scripts/typeset_preview.py" "<文章.md>" \
 | 行为 | 是否执行 |
 |------|---------|
 | 联网查官方文档核实事实 | ✅ |
-| 生成暖白 / 剪视频（晚枫）风格插图 | ✅ |
+| 生成多风格代码插图（mograph / warm / ink / note / editorial） | ✅ |
 | 打开网页截图 | ✅ |
 | 裁剪/脱敏截图 | ✅ |
 | 图片/截图/下载图放进本文 素材/ 目录 | ✅ |
