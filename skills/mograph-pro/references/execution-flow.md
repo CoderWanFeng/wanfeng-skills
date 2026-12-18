@@ -11,6 +11,7 @@
 | Step 0 删减授权 | §2 | `cut-rules.md` / `cut-feature.md` |
 | Step A 版式与设计令牌 | §3 | `wanfeng-path.md` §3 §4、`aspect-ratio.md` §4 |
 | Step A2 配图 / 品牌 logo | §4 | `visual-assets.md` / `brand-logo.md` |
+| Step A3 字幕校订（有 SRT 才做） | §4.5 | `subtitle-check.md` |
 | Step B 场景表 / 语义→效果 | §5 | `wanfeng-path.md` §5 §6、`semantic-to-effect.md` |
 | Step C 静帧复核 / 样片 | §6 | `render-profiles.md`（draft 档） |
 | Step D–G 全片 / 终检 / 响度 / 交付 | §7 | `wanfeng-path.md` §8 §9 |
@@ -143,6 +144,32 @@ python3 scripts/brand_logo.py --brand GLM --site https://glm.cn \
 
 ---
 
+## 4.5 Step A3 · 字幕校订（有 SRT 才做）
+
+**切场景表之前，先把字幕里的品牌名 / 专业名词写法校一遍。** 字幕写错品牌名会直接上屏，比 logo 挂错还刺眼。
+
+```bash
+python3 scripts/subtitle_check.py --srt 字幕.srt --report 字幕校订建议.md --json 字幕疑点.json
+```
+
+脚本按内置术语表（`references/terminology.json`）做机械比对，出两类结果：**确定疑点**（写法与规范不一致，零误判）与**待判断候选**（表外的专名形态词，Agent 自己看一眼）。
+
+**三步顺序不能乱**：
+
+1. **AI 补漏** —— 逐个看「待判断候选」，确认确实是错拼的追加进术语表再重跑一遍；口语化说法、故意为之的梗、拿不准的，一律不动。
+2. **问用户** —— 把「确定疑点」整段贴给用户，逐条问「改」还是「保留」。**用户说故意的就照原样上屏，一个字不许改**；用户没提到的条目一律保持原样。
+3. **出校订版** ——
+
+```bash
+python3 scripts/subtitle_check.py --srt 字幕.srt --apply 字幕决定.json --out 字幕-校订.srt
+```
+
+时间码一个不动，只换文字；**原字幕文件保留不动**。后续步骤一律用 `字幕-校订.srt` 代替原 SRT。
+
+没有 SRT 就跳过这步，不要凭空造一份字幕去校。完整口径、决定文件格式、退出码与兜底见 [`subtitle-check.md`](subtitle-check.md)（**W28**）。
+
+---
+
 ## 5 Step B · 切场景表
 
 **手写，不靠正则。** 先用骨架脚本定位时间区间：
@@ -257,7 +284,7 @@ mograph-pro/
 ├── engine/                             # 本地引擎快照；分发包改为 engine.tar.gz
 ├── engine-source.json                  # 来源与逐文件哈希
 ├── requirements-digital.txt            # 仅数字人引擎所需 requests
-├── scripts/                            # 见 README 速查；render_profile.py = 两档渲染 + QC 目录
+├── scripts/                            # 见 README 速查；render_profile.py = 两档渲染 + QC 目录；subtitle_check.py = 字幕校订
 ├── assets/execution-flow.png           # 双分支总览图（Pillow 2 倍超采样自绘）
 ├── references/                         # ⭐ 按需加载，见 SKILL.md 指路表
 ├── cover-assets/                       # 封面换皮固定资产
@@ -310,6 +337,7 @@ ffmpeg 是系统依赖；**真人线不调用付费生成 API**。数字人线�
 6. **真人分支不调用付费接口**；数字人生成可能付费，积分画面 + MiniMax 配音也有独立语音费。自托管 H3 固定画幅等限制见数字人参考；真实人脸、口型及云端效果待用户实跑。
 7. **横竖是两种构图，不能一个文件通吃** —— 默认竖版通发国内；横版要单独重排版出片（不是裁竖版），比例切换后所有圆头坐标 / 安全区都要重新静帧复核。各平台规格会调整，发布前以官方当期说明为准。
 8. **logo 能自己上网取，但取不准就不露** —— 本地没有合适的 logo 时可以联网下载（`scripts/get_logo.py`）；**口播里提到的品牌也会自动取官方 logo**（`scripts/brand_logo.py` + `brand-logo.md`）。但官方源都拿不到、或拿不准是不是官方当期标识时，会退成「纯文字提产品名」，**不会拿近似 logo 硬凑**。
+9. **字幕校订只管写法、不管事实，术语表也只覆盖常见专名** —— 大小写、空格、连字符、常见错拼能机械查出来；**数字真假、功能是否存在、中文译名对不对都不查**（那归内容核实，W24）；术语表只收了常见 AI / 技术品牌，冷门产品名要靠 AI 看「待判断候选」时补进去（`subtitle-check.md`）。
 
 ---
 
@@ -318,12 +346,12 @@ ffmpeg 是系统依赖；**真人线不调用付费生成 API**。数字人线�
 同行项目清单 —— 都是**给 AI 编程助手用的技能包，靠写代码出图 / 出视频 / 改网页，不用剪辑软件**。
 **只作背景知识与方法论参考，不安装、不接入**（与本线「Python + 标准库、不装 Node、不起浏览器」的硬约束冲突）。
 
-→ [`docs/research/code-first-skills.md`](../../../docs/research/code-first-skills.md)
+→ 完整同行项目清单在仓库内的私有 research 目录（不随 Skill 分发）
 
 与本线最相关的几条：Huashu Motion（产品宣传片打法：20 种运动语言 + 先写谱再拍片 + 指着画面改）、MG Styles 15（MG 风格的完整提示词 + 源码 + 评分 rubric）、Animate（解说类短视频的 7 种内置画风）、Anidoodle（手绘插画与确定性渲染）、Impeccable（网页排版配色审查）。
 
-**「动画优先」支线会真的用到这份清单**（72 号实证）：按分镜挑一个参考风格做映射。许可证核实结论（5 个项目全部 MIT / Apache-2.0，免费商用 + 可二开 + 可闭源）与逐镜映射表落盘在 [`docs/research/code-first-skills-animation-refs.md`](../../../docs/research/code-first-skills-animation-refs.md)。
-**仍然是「不安装、不接入」** —— 只借风格名称与运动语言，用 Python + Pillow 从头逐帧自绘，不复制源码、不引入素材/字体/音频/依赖（W23）。这两份 research 文档均被 `.gitignore` 忽略，不随 Skill 分发。
+**「动画优先」支线会真的用到这份清单**（72 号实证）：按分镜挑一个参考风格做映射。许可证核实结论（5 个项目全部 MIT / Apache-2.0，免费商用 + 可二开 + 可闭源）与逐镜映射表落盘在仓库内的私有 research 目录。
+**仍然是「不安装、不接入」** —— 只借风格名称与运动语言，用 Python + Pillow 从头逐帧自绘，不复制源码、不引入素材/字体/音频/依赖（W23）。这两份 research 文档不随 Skill 分发，仓库版可见。
 
 | | 与免费版 `mograph` 的关系 |
 |---|---|

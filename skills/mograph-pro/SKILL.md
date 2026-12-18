@@ -2,10 +2,10 @@
 name: mograph-pro
 display_name: 晚枫自动剪视频-Pro
 display_name_en: WanFeng Mograph Pro
-description: "晚枫自动剪视频-Pro：把真人口播或文稿生成的数字人混剪做成有设计感的成片 + 封面（逐帧自己画、整屏排版、圆形人头、步骤条、一段话配一个画面、按语速配画面、说什么就出现什么效果、任意文稿通用、效果参数从口播句子里抽不写死、竖横版与各平台比例可选、音量自动对齐、封面换字换 logo）。**这是晚枫工作室自有账号的完整成片打法**，从选择素材来源 → 确认是否生成宽屏 → 确认文稿与语义分镜 → 准备素材 → 排画面 → 先看单张画面 → 出整条片子 → 最后检查 → 统一音量 → 写交付说明 → 做封面，一条龙，不联网找现成卡片代码、不装 Node、不起浏览器。先选择真人视频或文稿生成数字人，两条线都做语义 A/B 预分镜；真人始终可见，数字人 B-roll 无人像。数字人引擎内置，按阶段授权生成。日常随手拍碎片 vlog 不在这条线里，用姊妹技能「晚枫自动剪vlog」（mograph-vlog）。触发词：数字人混剪、文稿生成视频、自动剪辑、口播加动画、口播动效、给视频贴片、加花字、加数据卡、上下左右弹卡、晚枫专用、晚枫风格、我们自己的风格剪、Pro 版、mograph-pro、做封面、换个封面、封面换皮、换 logo、产品 logo、下 logo、下载 logo、logo 素材、加配图、找配图、加截图、素材采集、出样片、先出样片、品牌 logo 自动下载、提到品牌自动挂 logo、视频里放产品 logo。"
-description_zh: "9 块钱，你拿到一条能直接发的视频和一张配好的封面。给你一段口播视频，或者只给一段话就行。以前你要自己剪、自己配图、自己调声音、自己做封面，现在它全干：先剪掉废话（实测 3 分钟原话剪成 1 分 21 秒），再一句话配一个画面、你说的数字自己会动、提到的品牌 logo 它自己去官网找官方图挂上。26 项检查全程盯着，不用懂剪辑，也不用装软件。"
-description_en: "For 9 RMB you get one ready-to-post video plus a matching cover. Give it a talking-head clip, or just a script. Cutting, illustrations, audio levels and the cover used to be your job - now it does all of it: it drops the dead air (measured: 3 minutes of raw talking cut to 1 minute 21 seconds), matches one visual to every sentence, animates the numbers you mention, and pulls official brand logos straight from the source site when you name a brand. 26 checks run along the way, so no editing skills and no extra software are needed."
-version: 1.7.1
+description: "晚枫自动剪视频-Pro：把真人口播或文稿生成的数字人混剪做成有设计感的成片 + 封面（逐帧自己画、整屏排版、圆形人头、步骤条、一段话配一个画面、按语速配画面、说什么就出现什么效果、任意文稿通用、效果参数从口播句子里抽不写死、竖横版与各平台比例可选、音量自动对齐、封面换字换 logo）。**这是晚枫工作室自有账号的完整成片打法**，从选择素材来源 → 确认是否生成宽屏 → 确认文稿与语义分镜 → 准备素材 → 排画面 → 先看单张画面 → 出整条片子 → 最后检查 → 统一音量 → 写交付说明 → 做封面，一条龙，不联网找现成卡片代码、不装 Node、不起浏览器。先选择真人视频或文稿生成数字人，两条线都做语义 A/B 预分镜；真人始终可见，数字人 B-roll 无人像。数字人引擎内置，按阶段授权生成。日常随手拍碎片 vlog 不在这条线里，用姊妹技能「晚枫自动剪vlog」（mograph-vlog）。触发词：数字人混剪、文稿生成视频、自动剪辑、口播加动画、口播动效、给视频贴片、加花字、加数据卡、上下左右弹卡、晚枫专用、晚枫风格、我们自己的风格剪、Pro 版、mograph-pro、做封面、换个封面、封面换皮、换 logo、产品 logo、下 logo、下载 logo、logo 素材、加配图、找配图、加截图、素材采集、出样片、先出样片、品牌 logo 自动下载、提到品牌自动挂 logo、视频里放产品 logo、字幕校对、字幕校验、检查字幕里的品牌名写没写错、SRT 校验、字幕里的错别字。"
+description_zh: "9 块钱，你拿到一条能直接发的视频和一张配好的封面。给你一段口播视频，或者只给一段话就行。以前你要自己剪、自己配图、自己调声音、自己做封面，现在它全干：先剪掉废话（实测 3 分钟原话剪成 1 分 21 秒），再一句话配一个画面、你说的数字自己会动、提到的品牌 logo 它自己去官网找官方图挂上，字幕里品牌名写错了会先列出来问你，改不改你说了算。28 项检查全程盯着，不用懂剪辑，也不用装软件。"
+description_en: "For 9 RMB you get one ready-to-post video plus a matching cover. Give it a talking-head clip, or just a script. Cutting, illustrations, audio levels and the cover used to be your job - now it does all of it: it drops the dead air (measured: 3 minutes of raw talking cut to 1 minute 21 seconds), matches one visual to every sentence, animates the numbers you mention, pulls official brand logos straight from the source site when you name a brand, and lists any misspelled brand or product names in your subtitles so you can confirm them. 28 checks run along the way, so no editing skills and no extra software are needed."
+version: 1.8.0
 agent_created: true
 author: 晚枫工作室
 license: MIT-0
@@ -40,7 +40,7 @@ metadata:
 
 ## 一、何时使用
 
-**触发**：「按我们自己的风格剪」「用 Pro 版剪」「用文稿做数字人混剪」「加花字 / 数据卡 / 截图标注」「顺手换张封面」「提到品牌自动挂 logo」「这条太长帮我剪一下」。
+**触发**：「按我们自己的风格剪」「用 Pro 版剪」「用文稿做数字人混剪」「加花字 / 数据卡 / 截图标注」「顺手换张封面」「提到品牌自动挂 logo」「字幕里的品牌名写错了帮我校一下」「这条太长帮我剪一下」。
 
 | 需求 | 转介到 |
 |---|---|
@@ -77,6 +77,7 @@ metadata:
 | Step 0 | 语义删减授权（原始口播才走；未经授权不删减） | §2 |
 | Step A | 定版式与设计令牌，按画幅写 `CANVAS` | §3 |
 | Step A2 | 配图采集 + 品牌名自动取官方 logo | §4 |
+| Step A3 | 字幕校订（有 SRT 才做；错处先列给用户确认） | `subtitle-check.md` |
 | Step B | 手写场景表 + 逐句语义→效果 | §5 / §9 |
 | Step C | 静帧复核（逐张读图）+ **draft 8 秒样片** | §6 |
 | Step D–G | final 全片 → 抽帧终检 → 响度归一 → 交接文档 | §7 |
@@ -97,6 +98,7 @@ metadata:
 | Step 0 | §2 + `cut-rules.md` / `cut-feature.md` |
 | Step A / 画幅 | §3 §10 + `wanfeng-path.md` §3 §4 + `aspect-ratio.md` §4 |
 | Step A2 | §4 + `visual-assets.md` + `brand-logo.md` |
+| Step A3 | `subtitle-check.md` |
 | Step B / 动效 | §5 §9 + `wanfeng-path.md` §5 §6 + `semantic-to-effect.md` |
 | Step C / D | §6 §7 + `render-profiles.md` + `wanfeng-path.md` §8 |
 | Step E–G | §7 + `wanfeng-path.md` §9 + `stage-checklist.md` |
@@ -107,7 +109,7 @@ metadata:
 
 ---
 
-## 五、12 条铁律（W1–W27 合并速查，完整版见 `wanfeng-path.md` §11）
+## 五、13 条铁律（W1–W28 合并速查，完整版见 `wanfeng-path.md` §11）
 
 | # | 铁律（合并了哪些 W） | 违反后果 |
 |---|---|---|
@@ -123,6 +125,7 @@ metadata:
 | ⑩ | **交接文档写「本轮改了什么」+「哪些勿改」**（W8） | 下一次接力重做一遍 |
 | ⑪ | **动画优先支线走两阶段闸**：Demo 未确认前不叠真人、不做封面/响度、不叫「成片」（W21） | 越过阶段闸，白做合成与封面 |
 | ⑫ | **排版与性能细节**：`text()` y 按基线、pill fg/bg 跨明度配对；**S 倍画布收尾必须 `cv2.INTER_AREA`，禁 PIL `LANCZOS`**（W2/W10/W27） | 版式重叠/空胶囊；S=2 片子白等 2–3 分钟 |
+| ⑬ | **字幕里的品牌名 / 专业名词写法先列给用户确认再改**；用户说故意的就照原样上屏，一个字不许擅改（W28） | 品牌名写错直接上屏 = 事实错误；擅自改用户故意的口误也是越权 |
 
 ---
 
