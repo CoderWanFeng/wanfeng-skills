@@ -18,6 +18,7 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+from pick import ELIGIBILITY_TAGS, parse_date
 
 FIELDS = ("用途", "免费形态", "保质期", "实测", "证据", "推广链接", "坑", "上手")
 
@@ -99,8 +100,27 @@ def check(entries):
         if f.get("保质期") == "有到期日":
             if not f.get("复核"):
                 errors.append(f"{loc} 保质期=有到期日，必须写「- 复核：」")
-            elif not re.match(r"^20\d{2}-\d{2}-\d{2}|^无$", f["复核"]):
+            elif f["复核"] != "无" and parse_date(f["复核"]) is None:
                 errors.append(f"{loc} 复核须以 YYYY-MM-DD 开头（可跟说明），或写「无」：{f['复核']}")
+
+        # 扩展字段仅在相关活动中使用；复核日、截止日、资格不是同一个概念。
+        for key in ("开始", "截止", "更新"):
+            if key in f and parse_date(f[key]) is None:
+                errors.append(f"{loc} {key}须为有效 YYYY-MM-DD（可跟说明）")
+        start, end = parse_date(f.get("开始")), parse_date(f.get("截止"))
+        if start and end and start > end:
+            errors.append(f"{loc} 开始晚于截止")
+        if "推荐状态" in f and f["推荐状态"] not in {"正常", "待复核"}:
+            errors.append(f"{loc} 推荐状态非法")
+        if f.get("资格标签"):
+            tags = set(f["资格标签"].split("|"))
+            if not tags.issubset(ELIGIBILITY_TAGS) or not f.get("适用条件"):
+                errors.append(f"{loc} 资格标签非法或缺适用条件")
+        if "适用方式" in f and not set(f["适用方式"].split("|")).issubset({"1", "2", "3", "4"}):
+            errors.append(f"{loc} 适用方式须为 1–4，以 | 分隔")
+        for key in ("适用条件", "免费说明", "计费提醒"):
+            if PRIVATE_PATH_PAT.search(f.get(key, "")) or INTERNAL_REF_PAT.search(f.get(key, "")):
+                errors.append(f"{loc} {key}命中隐私红线")
 
         # 3) 已下线只准落在避坑区，且不能作为推荐项
         if f.get("保质期") == "已下线（不推）":

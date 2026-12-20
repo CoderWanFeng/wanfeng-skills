@@ -1,6 +1,6 @@
 # 免费 AI 资料包
 
-> 数据基准日：2026-12-07
+> 数据基准日：2026-12-20（增量整理；各块复核日期独立，不宣称全量重测）
 > 四级优先级：返佣（软件下载 / 入口，优先本人主推链接）→ 文章（本人公开文章）→ 视频（本人公开视频）→ 官方（网上官方链接兜底）
 > 输出纪律：四级找到的全给、按上述顺序分组；一工具只留 1 条主推返佣链接；返佣链接置顶并逐条披露；四级全空不显示资料包、不硬凑
 > 复核口径：链接可用性不联网核实，一律「以官方页面当日显示为准」
@@ -20,9 +20,49 @@ CASHBACK=返佣工具池 QUOTA=免费额度栏目
 
 ## 工具资料
 
+### OpenCode · DeepSeek V4.1 Flash 1214 Free
+- 主键：opencode-deepseek-v41-free
+- 别名：OpenCode · DeepSeek V4.1 Flash 1214 Free
+- 复核：2026-12-20
+- src：GZH
+- 官方-1：OpenCode 模型文档（Free 档、限时与客户端限制） | https://opencode.ai/docs/console/models/
+- 官方-2：OpenCode 入门文档 | https://opencode.ai/docs/
+
+### Qoder · 开源贡献者通行证 Ultra
+- 主键：qoder-developer-pass
+- 别名：Qoder · 开源贡献者通行证 Ultra
+- 复核：2026-12-18
+- src：GZH
+- 官方-1：Qoder 开源通行证活动与申请条件（需审核） | https://qoder.com/zh/open-source-activity
+- 官方-2：Qoder 开源通行证公告（权益发放看账户状态） | https://forum.qoder.com/t/introducing-the-qoder-developer-pass-a-free-month-of-ultra-200-value-for-open-source-contributors/14328
+- 官方-3：python-office 参与开源入口（不保证 Qoder 审核通过） | https://github.com/CoderWanFeng/python-office
+
+### Qoder · Ultimate 十二月限免
+- 主键：qoder-ultimate-dec
+- 别名：Qoder · Ultimate 十二月限免
+- 复核：2026-12-20
+- src：GZH
+- 文章-1：阿里 Qoder 官宣 Ultimate 限时免费（历史活动说明） | https://mp.weixin.qq.com/s/J8rhzf7JW_42_BTJLJykOQ
+- 官方-1：Ultimate 限免规则（仅符合条件的付费个人订阅） | https://docs.qoder.com/events/ultimatefreedec
+- 官方-2：Qoder 国际版官网 | https://qoder.com/
+
+### Grok Bot · 美国推荐试用
+- 主键：grok-bot-us-trial
+- 别名：Grok Bot · 美国推荐试用
+- 复核：2026-12-20
+- src：GZH
+- 官方-1：X Subscription 推荐试用条款（美国卡、自动续费等条件） | https://spacexsi.com/legal/referral-program-terms
+
+### Qoder · MiniMax M4 十二月限免（历史）
+- 主键：qoder-m4-dec
+- 别名：Qoder · MiniMax M4 十二月限免（历史）
+- 复核：2026-12-08
+- src：GZH
+- 官方-1：Qoder M4 历史限免规则（本轮已结束） | https://docs.qoder.cn/events/minimax-m4-discount
+
 ### WorkBuddy 国内版
 - 主键：workbuddy
-- 别名：WorkBuddy|WorkBuddy 积分（1000 / 3 万 / 国际版）|WorkBuddy（写行业研究 / 生成 PPT）|WorkBuddy 本地模型 Beta|WorkBuddy 积分（写行业研究 / 生成 PPT）|WorkBuddy / Qoder Work / 千问办公 QwenWork
+- 别名：WorkBuddy|WorkBuddy 积分（1000 / 3 万 / 国际版）|WorkBuddy（写行业研究 / 生成 PPT）|WorkBuddy 本地模型 Beta|WorkBuddy 积分（写行业研究 / 生成 PPT）|WorkBuddy / Qoder Work / 千问办公 QwenWork|WorkBuddy Code · Hy4 flash 限免
 - 复核：2026-12-03
 - src：CAT1,CAT3,FREE4,TJ,PROMO,GZH,BV
 - 返佣-1：WorkBuddy 国内版邀请入口（晚枫） | https://www.workbuddy.cn/events/invite?inviteCode=b1m7bevc9r7ma52y | 主推 | 披露
@@ -31,6 +71,7 @@ CASHBACK=返佣工具池 QUOTA=免费额度栏目
 - 文章-3：WorkBuddy可以免费用！官方自带的本地模型不扣积分，3步开启 | https://mp.weixin.qq.com/s/DV58buVKlbmwLebp6kzfOg
 - 文章-4：在 WorkBuddy 里做视频，简单到 3 步就出片 | https://mp.weixin.qq.com/s/lU49BY3FjMLeNVQoJRDu5A
 - 文章-5：用 WorkBuddy 积分免费生成数字人：晚枫数字人 Skill 发布新版本 | https://mp.weixin.qq.com/s/SiIpxiOLsbz1I8gR6cPOFg
+- 官方-1：WorkBuddy 官网（客户端实际额度为准） | https://www.workbuddy.cn/
 - 视频-1：WorkBuddy本地模型免费用，不扣积分，3步开启 | https://www.bilibili.com/video/BV1yv1NzXE2g
 - 视频-2：WorkBuddy自动领积分，免费用AI | https://www.bilibili.com/video/BV1PU4q6JEYu
 
@@ -61,6 +102,7 @@ CASHBACK=返佣工具池 QUOTA=免费额度栏目
 - 文章-2：2026年最值得装的AI神器：开源免费，连接所有大模型 | https://mp.weixin.qq.com/s/e5qz5U-2R14qGy88tMD1DA
 - 视频-1：白嫖 opencode api 的免费模型 | https://www.bilibili.com/video/BV1TmK36aEBh
 - 官方-1：OpenCode 官网 | https://opencode.ai
+- 官方-2：OpenCode 官方模型文档（Free 仅限客户端，非外接免费 API） | https://opencode.ai/docs/console/models/
 
 ### DeepSeek 网页 / App
 - 主键：deepseek
@@ -268,9 +310,9 @@ CASHBACK=返佣工具池 QUOTA=免费额度栏目
 - 返佣-1：火山引擎 Agent 计划入口（晚枫） | https://volcengine.cgref.cn/s/omklvl7n4d | 主推 | 披露
 - 官方-1：火山引擎官网 | https://www.volcengine.com
 
-### FreeLLMAPI（聚合 34 家 / 635 端点）
+### FreeLLMAPI（开源免费端点聚合）
 - 主键：freellmapi
-- 别名：FreeLLMAPI
+- 别名：FreeLLMAPI|FreeLLMAPI（聚合 34 家 / 635 端点）
 - 复核：2026-12-03
 - src：CAT3,FREE4,GZH,TJ
 - 文章-1：GitHub 2万星的开源神器：一个接口薅26家免费AI额度，但其中88个模型来路不明 | https://mp.weixin.qq.com/s/SAzlEdE6_E83K0fkWjk88g
@@ -340,7 +382,7 @@ CASHBACK=返佣工具池 QUOTA=免费额度栏目
 
 ### CodeBuddy / CodeBuddy IDE
 - 主键：codebuddy
-- 别名：CodeBuddy|CodeBuddy IDE
+- 别名：CodeBuddy|CodeBuddy IDE|WorkBuddy Code（原 CodeBuddy）
 - 复核：2026-12-03
 - src：CAT2,TJ
 - 官方-1：CodeBuddy 官网 | https://www.codebuddy.ai
@@ -639,6 +681,7 @@ CASHBACK=返佣工具池 QUOTA=免费额度栏目
 - src：CAT3,TJ
 - 官方-1：七牛云 Conatus Free 活动页 | https://www.qiniu.com/ai/free-models/conatus-2026
 - 官方-2：七牛云注册页 | https://portal.qiniu.com/signup
+- 官方-3：Conatus API Base URL（需自行建 Key） | https://api.qnaigc.com/v1
 
 ### 书生端砚 墨点计划
 - 主键：intern-ai
@@ -706,7 +749,7 @@ CASHBACK=返佣工具池 QUOTA=免费额度栏目
 - 返佣-3：ic1tpbrj2x | https://www.codebuddy.cn/events/invite?inviteCode=ic1tpbrj2x | 备查
 - 返佣-4：bflfcx96gj | https://www.codebuddy.cn/events/invite/?inviteCode=bflfcx96gj | 备查
 - 返佣-5：i1q83e03n | https://www.codebuddy.cn/fission/?inviteCode=i1q83e03n | 备查
-- 返佣-6：国际版邀请 | https://workbuddy.ai/invite?code=C2AAEF9G | 备查
+- 返佣-6：国际版邀请 | https://workbuddy.ai/invite?code=T74RT4KB | 备查
 - 返佣-7：WorkBuddy Skill 分享链 | https://www.workbuddy.cn/share/asset?shareCode=l6Db2M9PIgSq7zGj98JuOD&sig=UpntKZbYiI8mJ8uj | 备查
 
 ### Qoder 其余邀请码

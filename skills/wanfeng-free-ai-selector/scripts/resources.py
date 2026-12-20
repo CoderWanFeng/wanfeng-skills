@@ -30,8 +30,8 @@ from pathlib import Path
 
 LEVELS = ("返佣", "文章", "视频", "官方")
 PACK_NAME = "resource-pack.md"
-PACK_VERSION = "1.3.0"
-RESOURCE_DATE = "2026-12-07"
+PACK_VERSION = "1.4.0"
+RESOURCE_DATE = "2026-12-20"
 DISCLOSE_LINE = "这条是晚枫的推广链接，你点不点价格都一样"
 BACKUP_HEADING = "备查（不输出）"
 META_FIELDS = ("主键", "别名", "复核", "src")
@@ -387,6 +387,14 @@ def check_pack(path, names=()):
         "errors": errors,
         "warnings": warns,
     }
+    # 双向对账：catalog 声明与实际返佣资料必须一致，不能靠渲染层补披露掩盖数据错误。
+    from pick import load_all
+    for entry in load_all(path.parent):
+        block = match_tool(entry["name"], blocks, index)
+        has_promo = bool(block and block["resources"]["返佣"])
+        declared = entry["fields"].get("推广链接") == "有"
+        if has_promo != declared:
+            errors.append(f"{entry['name']}：推广链接字段与资料包返佣级不一致")
     return errors, warns, stats
 
 
