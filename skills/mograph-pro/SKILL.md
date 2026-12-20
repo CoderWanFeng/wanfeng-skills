@@ -2,10 +2,10 @@
 name: mograph-pro
 display_name: 晚枫自动剪视频-Pro
 display_name_en: WanFeng Mograph Pro
-description: "晚枫自动剪视频-Pro：把真人口播或文稿生成的数字人混剪做成有设计感的成片 + 封面（逐帧自己画、整屏排版、圆形人头、步骤条、一段话配一个画面、按语速配画面、说什么就出现什么效果、任意文稿通用、效果参数从口播句子里抽不写死、竖横版与各平台比例可选、音量自动对齐、封面换字换 logo）。**这是晚枫工作室自有账号的完整成片打法**，从选择素材来源 → 确认是否生成宽屏 → 确认文稿与语义分镜 → 准备素材 → 排画面 → 先看单张画面 → 出整条片子 → 最后检查 → 统一音量 → 写交付说明 → 做封面，一条龙，不联网找现成卡片代码、不装 Node、不起浏览器。先选择真人视频或文稿生成数字人，两条线都做语义 A/B 预分镜；真人始终可见，数字人 B-roll 无人像。数字人引擎内置，按阶段授权生成。日常随手拍碎片 vlog 不在这条线里，用姊妹技能「晚枫自动剪vlog」（mograph-vlog）。触发词：数字人混剪、文稿生成视频、自动剪辑、口播加动画、口播动效、给视频贴片、加花字、加数据卡、上下左右弹卡、晚枫专用、晚枫风格、我们自己的风格剪、Pro 版、mograph-pro、做封面、换个封面、封面换皮、换 logo、产品 logo、下 logo、下载 logo、logo 素材、加配图、找配图、加截图、素材采集、出样片、先出样片、品牌 logo 自动下载、提到品牌自动挂 logo、视频里放产品 logo、字幕校对、字幕校验、检查字幕里的品牌名写没写错、SRT 校验、字幕里的错别字。"
-description_zh: "9 块钱，你拿到一条能直接发的视频和一张配好的封面。给你一段口播视频，或者只给一段话就行。以前你要自己剪、自己配图、自己调声音、自己做封面，现在它全干：先剪掉废话（实测 3 分钟原话剪成 1 分 21 秒），再一句话配一个画面、你说的数字自己会动、提到的品牌 logo 它自己去官网找官方图挂上，字幕里品牌名写错了会先列出来问你，改不改你说了算。28 项检查全程盯着，不用懂剪辑，也不用装软件。"
-description_en: "For 9 RMB you get one ready-to-post video plus a matching cover. Give it a talking-head clip, or just a script. Cutting, illustrations, audio levels and the cover used to be your job - now it does all of it: it drops the dead air (measured: 3 minutes of raw talking cut to 1 minute 21 seconds), matches one visual to every sentence, animates the numbers you mention, pulls official brand logos straight from the source site when you name a brand, and lists any misspelled brand or product names in your subtitles so you can confirm them. 28 checks run along the way, so no editing skills and no extra software are needed."
-version: 1.8.0
+description: "晚枫自动剪视频-Pro：把真人口播或文稿生成的数字人混剪做成有设计感的成片 + 封面（逐帧自己画、整屏排版、圆形人头、步骤条、一段话配一个画面、按语速配画面、说什么就出现什么效果、任意文稿通用、效果参数从口播句子里抽不写死、竖横版与各平台比例可选、音量自动对齐、封面换字换 logo）。**这是晚枫工作室自有账号的完整成片打法**，从选择素材来源 → 确认是否生成宽屏 → 确认文稿与语义分镜 → 准备素材 → 排画面 → 先看单张画面 → 出整条片子 → 最后检查 → 统一音量 → 写交付说明 → 做封面，一条龙，不联网找现成卡片代码、不装 Node、不起浏览器。开场先单选「我自己提供口播」或「用数字人生成口播」，等用户选完再继续，两条线都做语义 A/B 预分镜；真人始终可见，数字人 B-roll 无人像。数字人引擎内置，按阶段授权生成。日常随手拍碎片 vlog 不在这条线里，用姊妹技能「晚枫自动剪vlog」（mograph-vlog）。触发词：数字人混剪、文稿生成视频、自动剪辑、口播加动画、口播动效、给视频贴片、加花字、加数据卡、上下左右弹卡、晚枫专用、晚枫风格、我们自己的风格剪、Pro 版、mograph-pro、做封面、换个封面、封面换皮、换 logo、产品 logo、下 logo、下载 logo、logo 素材、加配图、找配图、加截图、素材采集、出样片、先出样片、品牌 logo 自动下载、提到品牌自动挂 logo、视频里放产品 logo、字幕校对、字幕校验、检查字幕里的品牌名写没写错、SRT 校验、字幕里的错别字。"
+description_zh: "9 块钱，你拿到一条能直接发的视频和一张配好的封面。开头先让你选：自己提供口播，还是用数字人生成口播；选完再继续。以前你要自己剪、自己配图、自己调声音、自己做封面，现在它全干：先剪掉废话（实测 3 分钟原话剪成 1 分 21 秒），再一句话配一个画面、你说的数字自己会动、提到的品牌 logo 它自己去官网找官方图挂上，字幕里品牌名写错了会先列出来问你，改不改你说了算。28 项检查全程盯着，不用懂剪辑，也不用装软件。"
+description_en: "For 9 RMB you get one ready-to-post video plus a matching cover. First choose whether to provide your own talking-head clip or generate one with a digital presenter; nothing proceeds until you choose. Cutting, illustrations, audio levels and the cover used to be your job - now it does all of it: it drops the dead air (measured: 3 minutes of raw talking cut to 1 minute 21 seconds), matches one visual to every sentence, animates the numbers you mention, pulls official brand logos straight from the source site when you name a brand, and lists any misspelled brand or product names in your subtitles so you can confirm them. 28 checks run along the way, so no editing skills and no extra software are needed."
+version: 1.8.1
 agent_created: true
 author: 晚枫工作室
 license: MIT-0
@@ -35,6 +35,20 @@ metadata:
 
 > **安装**：已开源（MIT-0），可从 `skills/mograph-pro/` 安装，或在开放平台搜「晚枫自动剪视频-Pro」。
 > 只想先体验：免费版 https://skillhub.cn/skills/user_bf8c5b73/wanfeng-mograph
+
+---
+
+## 开场第一问 · 口播来源（先选再继续）
+
+**新建整条视频任务时，第一条回复只问口播来源**，不先问画幅、文稿、删减、数字人素材或生成方式，也不先检查环境、扫描素材、初始化工程或调用生成接口。使用 `AskUserQuestion` 单选（`header="口播来源"`、`multiSelect=false`），只有下面两个选项；不支持选择框时原样用文字提问：
+
+> 这次的口播怎么来？
+> - **A. 我自己提供口播**：使用你录好的口播视频和原声，后续再确认素材与是否允许删减。
+> - **B. 用数字人生成口播**：根据文稿生成数字人口播；没有稿子也可以先协助写稿。生成方式、费用与素材上传会另行说明并确认。
+
+**发出问题后停下，等用户选择；未回复不默认任何一项。** 选 A 不要求数字人素材或密钥；选 B 才读 `references/execution-flow.md` §1 的数字人后续问答与 `digital-human.md` / `digital-setup.md`。选择 B 只是选择路线，不等于授权付费生成、克隆音色或上传素材。
+
+用户在本轮请求中已明确选定来源（如「用我录好的视频剪」或「用数字人生成口播」）则直接记录、不重复问；**仅附视频或文稿不算明确选择**。同一任务后续修改继承已确认来源；只改封面、校字幕或局部效果不重走开场菜单。动画优先支线也先确认来源，再进入 Demo 阶段闸。
 
 ---
 
@@ -72,7 +86,7 @@ metadata:
 
 | 阶段 | 做什么 | 细节 |
 |---|---|---|
-| 入口 | 来源与生成方式（① 有无口播 → ② 有无数字人 → ③ 一次列全生成方式 → ④ 素材类型） | `execution-flow.md` §1 |
+| 入口（首问） | 先单选「我自己提供口播 / 用数字人生成口播」并等待；选 B 后才问数字人形象 → 生成方式 → 素材类型 | 本文开场第一问 / `execution-flow.md` §1 |
 | 画幅 | 排版前问一次「仅竖版 / 横竖双版 / 仅宽屏」，已明确不重问 | §10 |
 | Step 0 | 语义删减授权（原始口播才走；未经授权不删减） | §2 |
 | Step A | 定版式与设计令牌，按画幅写 `CANVAS` | §3 |
@@ -94,7 +108,7 @@ metadata:
 
 | 走到这步 | 只读这些 |
 |---|---|
-| 入口 / 数字人 | `execution-flow.md` §1 + `digital-human.md` / `digital-setup.md` |
+| 入口 / 数字人 | 先执行本文开场第一问；选 A 只读 `execution-flow.md` §1 的自带口播规则，选 B 才读数字人后续问答 + `digital-human.md` / `digital-setup.md` |
 | Step 0 | §2 + `cut-rules.md` / `cut-feature.md` |
 | Step A / 画幅 | §3 §10 + `wanfeng-path.md` §3 §4 + `aspect-ratio.md` §4 |
 | Step A2 | §4 + `visual-assets.md` + `brand-logo.md` |
@@ -102,14 +116,14 @@ metadata:
 | Step B / 动效 | §5 §9 + `wanfeng-path.md` §5 §6 + `semantic-to-effect.md` |
 | Step C / D | §6 §7 + `render-profiles.md` + `wanfeng-path.md` §8 |
 | Step E–G | §7 + `wanfeng-path.md` §9 + `stage-checklist.md` |
-| Step H | §8 + `wanfeng-cover.md` |
+| Step H | §8 + `wanfeng-cover.md`（B 站 / 横封面双比例 → §6） |
 | 动画优先支线 | `animation-first.md` |
 | 完整 W 规则 / 阶段检查 | `wanfeng-path.md` §11 / `stage-checklist.md` |
 | 目录结构 / 交付物 / 限制 | `execution-flow.md` §11–§14 |
 
 ---
 
-## 五、13 条铁律（W1–W28 合并速查，完整版见 `wanfeng-path.md` §11）
+## 五、14 条铁律（W1–W28 合并速查 + 封面双比例，完整版见 `wanfeng-path.md` §11）
 
 | # | 铁律（合并了哪些 W） | 违反后果 |
 |---|---|---|
@@ -126,6 +140,7 @@ metadata:
 | ⑪ | **动画优先支线走两阶段闸**：Demo 未确认前不叠真人、不做封面/响度、不叫「成片」（W21） | 越过阶段闸，白做合成与封面 |
 | ⑫ | **排版与性能细节**：`text()` y 按基线、pill fg/bg 跨明度配对；**S 倍画布收尾必须 `cv2.INTER_AREA`，禁 PIL `LANCZOS`**（W2/W10/W27） | 版式重叠/空胶囊；S=2 片子白等 2–3 分钟 |
 | ⑬ | **字幕里的品牌名 / 专业名词写法先列给用户确认再改**；用户说故意的就照原样上屏，一个字不许擅改（W28） | 品牌名写错直接上屏 = 事实错误；擅自改用户故意的口误也是越权 |
+| ⑭ | **B 站横封面一张图通吃 4:3 与 16:9**：先实测裁切窗口（4:3 满高裁宽，40 期实测**左对齐 x0..1440**，居中 x240..1680 兜底），内容收进交集安全带（1920×1080 上 x280..1400）、**禁止双栏铺满**，两种裁切模拟 + 360×203 缩略图逐张读图（`wanfeng-cover.md` §6） | 右栏被 4:3 裁掉半边，用户在创作者后台才发现 |
 
 ---
 
