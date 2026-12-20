@@ -10,15 +10,25 @@
 
 **核心特性**：
 
-- 8 步工作流：选题素材 → 起标题 → 判类型搭结构 → 配图 → 素材归档 → 插入图片与链接 → 发布前检查 → 排版预览 + 一键复制到公众号
-- **一篇文章一个子目录，不需要图床**：文章、图片、GIF、参考资料都在本文子目录的 `素材/` 里，预览直接引用本地文件，`scripts/init_article_dir.py` 一键建目录
-- **最后一步出本地预览页，不上传草稿**：全标签 inline style 的 HTML + 复制按钮（富文本 `text/html` + 纯文本 `text/plain`，带降级），粘到公众号排版不丢；**本地图片自动压缩内嵌（单张 ≤100KB、宽 ≤1000px）随正文一起粘过去**；不联网、不调公众号 API
+- 9 步工作流：选题素材 → 起标题 → 判类型搭结构 → 配图 → 素材归档 → 插入图片与链接 → 发布前检查 → 排版预览 + 一键复制到公众号 → 文章封面（写完必问，放到文章开头）
+- **一篇文章一个子目录，正文配图不需要图床**：文章、图片、GIF、参考资料都在本文子目录的 `素材/` 里，预览直接引用本地文件，`scripts/init_article_dir.py` 一键建目录
+- **第 8 步出本地预览页，不上传草稿**：全标签 inline style 的 HTML + 复制按钮（富文本 `text/html` + 纯文本 `text/plain`，带降级），粘到公众号排版不丢；**本地图片自动压缩内嵌（单张 ≤100KB、宽 ≤1000px）随正文一起粘过去**；不联网、不调公众号 API
+- **第 9 步写完后必问封面**：用户同意后用 `scripts/cover_maker.py` 读 `cover.json` 直绘 2350×1000 深墨绿主封面（2 倍超采样、Pillow 画字贴图，不交给生图模型），目检后写到文章开头两处（frontmatter `cover:` + 正文第一行 `![文章封面](同一地址)`）；本机已有用户配好的图床就上传校验直链，没有就用本地 `素材/<YYMMDD>-<主题>-cover.jpg`（详见 `references/cover-workflow.md`）
 - **写法来自 4 篇高互动实证文章**：利益前置标题、第一句给结果、主动亮短板、共情自嘲、决策信息表格化、结尾按类型（见 `references/viral-patterns.md`）
 - **按文章类型分叉**：科普 / 教程 / 产品发布 / 免费福利 / 合作公告，不再一刀切「必含 AI 原理段、≤3 小节、Slogan 必写」
 - 配图默认**代码生图**（不调生图模型）：`scripts/illustrate.py`，5 种风格（默认 `mograph` 剪视频（晚枫）；另有 warm / ink / note / editorial）× 6 种版式（flow / compare / checklist / quote / stats / heatmap），图里的字全部来自文章原文，spec 字段不合法会直接报错不出图；另有暖白示例图脚本与截图脱敏流程
 - 附带按类型判定的文章格式自检脚本，发布前一键过一遍硬性规则
 
 ---
+
+## v1.8.0：第 9 步 · 文章封面（写完必问，放到文章开头）
+
+- **工作流扩成 9 步**：第 8 步交付完，每次都先问用户「要不要给这篇文章生成一张公众号封面」；同意才动手，说不用就跳过，不生成、不上传、不改 frontmatter 和正文。
+- **新增 `references/cover-workflow.md`**：把晚枫公众号封面打法固化成可复用流程 —— 2350×1000（2.35:1）深墨绿科技风主封面（与 `illustrate.py --style mograph`、`typeset_preview.py --theme mograph` 同源），含版面槽位坐标速查、配色表、文案硬规则（最大字回答「这是什么＋发生了什么」、数字/原话回正文核对、不写「不扣积分」「口播」、价格带「以页面为准」）、生成后自检清单、图床/本地二选一、隐私边界与实测踩坑。
+- **新增 `scripts/cover_maker.py`**：读 `cover.json` 直绘（2 倍超采样后 LANCZOS 缩回 2350×1000，主文件 quality=94、归档副本 quality=93）。spec 字段拼错、缺 `title_lines`、截图文件不存在都会输出 JSON `errors` 并以退出码 1 结束；左栏文字右边界超过安全线时在 stdout JSON `warnings` 里提醒。缺 numpy 时背景退化为纯渐变；缺 Pillow 时明确报错。
+- **封面放到文章开头**：定稿后改文章两处、写同一个地址 —— frontmatter `cover:` 与正文第一行 `![文章封面](<同一地址>)`（在「大家好，我是程序员晚枫。」之前）。本机已有用户配置好的图床 → 上传后校验直链（字节数/摘要 + 图片文件头或 Content-Type）再写 URL；没有图床或上传失败 → 写本地相对路径 `素材/<YYMMDD>-<主题>-cover.jpg`，交付说明里注明。
+- **正文配图口径不变**：第 5 步仍是「不碰图床、素材放本地 素材/」；只有第 9 步封面允许使用用户自己已有的图床，不要求用户注册、不写任何人的账号/仓库/Token/配置路径。
+- **同步更新**：`SKILL.md`（v1.8.0，九步工作流、第 9 步、边界与安全、失败兜底、相关文档）、`references/image-workflow.md` §六、`references/writing-guide.md`（cover 字段说明）、`templates/article-template.md`（封面放置注释）。
 
 ## v1.7.0：脚本与文档口径对齐（严格校验 + 完整模板 + cover 校验）
 
@@ -115,18 +125,20 @@ v1.1.0 将平台入口示例与本地示例库分开：`examples_zh` / `examples
 
 ```
 wanfeng-writing-partner/
-├── SKILL.md                       # ⭐ 主入口（8 步工作流 + frontmatter）
+├── SKILL.md                       # ⭐ 主入口（9 步工作流 + frontmatter）
 ├── README.md                      # 本文件（维护说明）
 ├── references/
 │   ├── viral-patterns.md          # ⭐ 高互动写法实证（4 篇样本，冲突时以此为准）
 │   ├── writing-guide.md           # 写作规范详解（标题 / 结构 / 排版 / 链接）
 │   ├── image-workflow.md          # 配图与素材归档流程（截图 / 插图 / 归档 / 引用）
+│   ├── cover-workflow.md          # 第 9 步文章封面流程（2350×1000 版面 / 配色 / 文案 / 图床或本地 / 踩坑）
 │   ├── privacy-checklist.md       # 发布前脱敏检查清单
 │   └── wechat-typesetting.md      # 公众号排版规范（内联样式 / 图片内嵌阈值 / 许可署名）
 ├── scripts/
 │   ├── init_examples.py           # 首次提示前准备本地使用示例（纯标准库，只补缺）
 │   ├── init_article_dir.py        # 新建「一篇文章一个子目录」（含 素材/，不覆盖）
 │   ├── illustrate.py              # 多风格代码生图（默认配图方式，Pillow）
+│   ├── cover_maker.py             # 文章封面渲染：读 cover.json 直绘 2350×1000（Pillow，numpy 可选）
 │   ├── warm_illustration.py       # 暖白示例插图生成器（Pillow，跨平台字体探测）
 │   ├── check_article.py           # 文章格式自检（纯标准库，无依赖）
 │   └── typeset_preview.py         # 排版预览 + 一键复制 + 图片内嵌（核心纯标准库）
@@ -142,7 +154,7 @@ wanfeng-writing-partner/
 
 - ❌ GitHub 用户名、图床仓库地址、PicGo 配置路径
 - ❌ 任何本机绝对路径（家目录开头的完整路径）、账号 ID、Token、密钥
-- ✅ 图床相关统一写「不碰图床 / 素材放本地目录」，不绑定任何人的账号 / 仓库 / 密钥
+- ✅ 图床相关统一写「正文配图不碰图床 / 素材放本地目录」；文章封面只在「本机已有用户配好的图床」时用直链、没有就用本地 `素材/`，不绑定任何人的账号 / 仓库 / 密钥
 
 改脚本或文档后，提交前务必跑一次隐私 grep。把下面尖括号替换成你自己的标识符再查（**不要把真实值写进这条命令、更不要提交进仓库**）：
 
@@ -180,4 +192,9 @@ python3 scripts/check_article.py --type tutorial /path/to/article.md
 # 第 8 步：生成排版预览页（用 present_files 打开，点「复制到公众号」；
 # 带 Pillow 的解释器运行时本地图自动压缩内嵌；--theme mograph 为剪视频（晚枫）深色主题）
 python3 scripts/typeset_preview.py /path/to/article.md --theme simple --color orange
+
+# 第 9 步：文章封面（用户同意后；2 倍超采样直绘 2350×1000，主文件 quality=94、归档 quality=93）
+python3 scripts/cover_maker.py --spec cover.json \
+  --out "<文章目录>/素材/261218-xxx-cover.jpg" \
+  --archive "<文章目录>/封面制作-261218-xxx/成品/261218-xxx-cover.jpg"
 ```

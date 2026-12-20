@@ -215,7 +215,7 @@ img.save('screenshot_clean.jpg', quality=94)
 
 | 用途 | 尺寸 |
 |------|------|
-| 封面 | 1200×675（16:9） |
+| 示例图封面（`warm_illustration.py` 旧示例） | 1200×675（16:9）；文章主封面见第六节 2350×1000 |
 | 步骤图 | 1200×640 |
 | 正文图 | 1200×600 |
 
@@ -315,15 +315,17 @@ python3 scripts/warm_illustration.py --out /tmp/illus --only cover flow
 - 不得把图片写成绝对路径或 `file://`（预览与复制都会失效）
 - 不得使用占位符路径（如 `素材/待补充.jpg`）当成成稿
 - 不得在文章里暴露任何人的图床账号、Token、配置路径
-- 不得要求用户注册图床、不得调用任何上传接口（本 Skill 不碰图床）
+- 不得要求用户注册图床、不得调用任何上传接口（正文配图不碰图床；第 9 步文章封面仅在用户本机已有图床时上传，见 [cover-workflow.md](cover-workflow.md)）
 - 单张图 >100KB 或过宽时必须先压缩再引用（第 8 步脚本会自动压并告警）
 
 ---
 
 ## 六、封面图
 
-Frontmatter 的 `cover` 字段指向封面图：推荐放本文 素材/ 目录里的本地文件（相对路径），也可以是已验证可访问的外链 URL。
+**文章封面是第 9 步**，在文章写完、第 8 步预览交付完并**问过用户**之后才做；完整流程（版面坐标、配色、文案硬规则、目检清单、图床/本地二选一、实测踩坑）见 [cover-workflow.md](cover-workflow.md)。
 
-- 宽度 1200px，与文章核心主题相关
-- 用 `scripts/illustrate.py` 或同套色板自绘，信息量比通用图库封面大
-- 工具 / 工作流类文章用默认 `mograph` 冷深墨封面，纯观点 / 生活向用 `warm` 暖白封面，与正文插图统一
+- 主规格：**2350×1000（2.35:1）** 公众号主封面，JPEG，深墨绿科技风（与 `illustrate.py --style mograph`、`typeset_preview.py --theme mograph` 同源）；只出这一张，不额外出 1:1 缩略图
+- 用 [scripts/cover_maker.py](../scripts/cover_maker.py) 读 `cover.json` 直绘（2 倍超采样后 LANCZOS 缩回）；文字、官方 logo、真实截图全用 Pillow 画/贴，不交给生图模型
+- 定稿后**放到文章开头**：frontmatter `cover:` 与正文第一行 `![文章封面](<同一地址>)` 写同一个地址——本机已有用户配好的图床就上传校验后用直链，没有图床或上传失败就用本地 `素材/<YYMMDD>-<主题>-cover.jpg`
+- 本地 `素材/` 文件与 `封面制作-<YYMMDD>-<主题>/` 工程目录都要留档；新版本另存 `-v2` 新文件，不覆盖旧版
+- 第 4 步 `warm_illustration.py` 的 `--only cover` 只是参考版式示例图，不是文章主封面
