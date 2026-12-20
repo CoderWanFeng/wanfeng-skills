@@ -4,6 +4,8 @@
 - 语音：1 个汉字计 2 个字符，其余字符各计 1 个；单位为「元 / 万字符」。
 - 音色：每个音色首次用于合成时一次性收取「元 / 音色」。
 - 视频：按输出视频时长计费，单位为「元 / 秒」，随模型与分辨率变化。
+- HappyWan（千问AI平台）：输入视频与输出视频分别按秒计费，单价随输出分辨率变化；
+  数字人场景只传参考图与参考音频，没有输入视频，所以实际只付输出费。
 - 图像：按张计费。
 
 以下三种出口不计 RMB，这里统一记 0：
@@ -77,6 +79,50 @@ VIDEO_MODEL_INFO: dict[str, dict[str, object]] = {
     },
 }
 
+# ---- HappyWan（千问AI平台）----
+
+# HappyWan 档位：(模型, 输出分辨率) -> (输出单价元/秒, 最短请求秒数)
+# 官方计费：输入视频与输出视频分别按秒计费，单价由输出分辨率决定，失败任务不收费。
+# 价格取自官方模型价格页（华北 2（北京）），其他地域单价不同，报价时按用户实际地域说明。
+# 数字人流程只喂参考图与参考音频，没有输入视频，所以实际只付输出费。
+HAPPYWAN_TIERS: dict[tuple[str, str], tuple[float, int]] = {
+    ("happywan", "480P"): (0.30, 2),
+    ("happywan", "720P"): (0.60, 2),
+    ("happywan", "1080P"): (1.20, 2),
+    ("happywan-prime", "480P"): (0.45, 2),
+    ("happywan-prime", "720P"): (0.90, 2),
+    ("happywan-prime", "1080P"): (1.80, 2),
+    ("happywan-prime", "4K"): (3.30, 2),
+    ("happywan-prime", "4K-HDR"): (3.80, 2),
+}
+
+# HappyWan 输入视频单价，单位：元 / 秒，键为 (模型, 输出分辨率)。
+# 数字人流程没有输入视频，这张表只在需要给用户解释「输入也按秒计费」时用。
+HAPPYWAN_INPUT_PRICE_PER_SECOND: dict[tuple[str, str], float] = {
+    ("happywan", "480P"): 0.30,
+    ("happywan", "720P"): 0.60,
+    ("happywan", "1080P"): 1.20,
+    ("happywan-prime", "480P"): 0.27,
+    ("happywan-prime", "720P"): 0.54,
+    ("happywan-prime", "1080P"): 1.08,
+    ("happywan-prime", "4K"): 1.98,
+    ("happywan-prime", "4K-HDR"): 1.98,
+}
+
+# HappyWan 模型定位，供选档位时摊给用户看。
+HAPPYWAN_MODEL_INFO: dict[str, dict[str, object]] = {
+    "happywan": {
+        "label": "HappyWan 标准档",
+        "desc": "输入输出同价，计费简单、单价低，适合常规生产",
+        "recommended": True,
+    },
+    "happywan-prime": {
+        "label": "HappyWan 优速档",
+        "desc": "生成更快、唯一支持 4K 与 HDR，但输出单价更高",
+        "recommended": False,
+    },
+}
+
 # 图像单价，单位：元 / 张
 IMAGE_PRICE_PER_IMAGE = 0.025
 
@@ -110,6 +156,33 @@ def estimate_video_cost(model: str, resolution: str, seconds: float) -> float:
 def video_tier_min_seconds(model: str, resolution: str) -> int:
     """返回该档位的最短请求秒数；段时长不足时按这个下限计费。"""
     tier = VIDEO_TIERS.get((model, resolution))
+    if tier is None:
+        raise KeyError(f"未知计价档位：{model} @ {resolution}")
+    return tier[1]
+
+
+def estimate_happywan_video_cost(
+    model: str,
+    resolution: str,
+    output_seconds: float,
+    input_video_seconds: float = 0.0,
+) -> float:
+    """估算 HappyWan 费用，单位：元。
+
+    输入视频与输出视频分别按秒计费；只传参考图与参考音频时
+    input_video_seconds 为 0，只付输出费。
+    """
+    tier = HAPPYWAN_TIERS.get((model, resolution))
+    if tier is None:
+        raise KeyError(f"未知计价档位：{model} @ {resolution}")
+    output_price, _ = tier
+    input_price = HAPPYWAN_INPUT_PRICE_PER_SECOND.get((model, resolution), 0.0)
+    return output_seconds * output_price + input_video_seconds * input_price
+
+
+def happywan_tier_min_seconds(model: str, resolution: str) -> int:
+    """返回该档位的最短请求秒数；段时长不足时按这个下限计费。"""
+    tier = HAPPYWAN_TIERS.get((model, resolution))
     if tier is None:
         raise KeyError(f"未知计价档位：{model} @ {resolution}")
     return tier[1]

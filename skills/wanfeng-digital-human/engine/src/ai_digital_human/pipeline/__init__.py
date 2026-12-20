@@ -16,6 +16,8 @@ _LAZY: dict[str, str] = {
     "generate_talking_videos": "ai_digital_human.pipeline.talking_line",
     "VoiceResult": "ai_digital_human.pipeline.voice_line",
     "synthesize_script": "ai_digital_human.pipeline.voice_line",
+    "generate_happywan_videos": "ai_digital_human.pipeline.happywan_line",
+    "happywan_prompt_template": "ai_digital_human.pipeline.happywan_line",
 }
 
 __all__ = sorted(_LAZY)

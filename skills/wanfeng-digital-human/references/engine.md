@@ -15,21 +15,26 @@
 
 依赖：`ffmpeg` / `ffprobe` + Python 3.9+，**不需要任何第三方包**。
 
-## 路线二 · MiniMax H3 长视频
+## 路线二 · 长视频（MiniMax H3 / HappyWan）
 
 这条路才需要网络与密钥，用的是 `engine/` 这份引擎快照：
 
 | 模块 | 作用 | 是否联网 |
 | --- | --- | --- |
 | `engine/src/ai_digital_human/client/` | MiniMax 开放平台：语音、视频、文件上传 | 联网 |
+| `engine/src/ai_digital_human/client/happywan.py` | 千问AI平台 HappyWan：上传换临时 URL、建任务、查任务、轮询、下载 | 联网 |
 | `engine/src/ai_digital_human/pipeline/` | 切段、语音合成、口型视频生成 | 视调用而定 |
+| `engine/src/ai_digital_human/pipeline/happywan_line.py` | HappyWan 逐段生成产线（与 talking_line 同构） | 联网 |
 | `engine/src/ai_digital_human/media/ffmpeg.py` | 静音检测、切音频、拼接、换音轨 | 本地 |
 | `engine/src/ai_digital_human/pricing.py` | 费用估算（只报价，不计费）+ 档位元数据（单价、最短请求秒数、模型定位） | 本地 |
-| `scripts/build_digital.py` | 对外入口：报价 / 生成长视频 | 报价本地，生成联网 |
+| `scripts/build_digital.py` | 对外入口：报价 / 生成长视频（`--video-backend minimax\|happywan`） | 报价本地，生成联网 |
 
 依赖：`ffmpeg` + `requests`（`pip install -r requirements.txt`）。
 
 **顶层符号是惰性导出的**：只做报价与切段测算时不会连带加载网络客户端，所以没装 `requests` 也能跑报价预览——报价这一步本来就是不花钱的动作，不该被依赖卡住。
+
+**两个视频后端共用同一套流程**：切段 → 逐段生成 → 贴回原始音轨 → 拼接，只有生成模型、接口与计费不同。
+`client/__init__.py` 里两个平台的函数名不重名（`create_happywan_task` vs `create_video_task`），避免同名互相覆盖。
 
 ## 打包分发形态
 
@@ -61,4 +66,4 @@
 - **路线一永远是零成本**：不碰付费接口，也不引导用户去开密钥。
 - **路线二确实花钱**：必须先报价、拿到用户明确同意再生成。
 - **路线二的素材要过体检**：官方硬性限制不达标时接口直接报错，体检能提前拦下。
-- 两条路线不要混：路线一不用 `.env`，路线二必须有 `MINIMAX_API_KEY`。
+- 两条路线不要混：路线一不用 `.env`，路线二必须有 Key（MiniMax H3 用 `MINIMAX_API_KEY`，HappyWan 用 `DASHSCOPE_API_KEY`）。

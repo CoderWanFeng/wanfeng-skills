@@ -2,11 +2,12 @@
 
 生成数字人视频。**先选路线**——两条路的花费、输入、产出完全不同。
 
-| | 路线一 · 零成本短片 | 路线二 · MiniMax H3 长视频 |
+| | 路线一 · 零成本短片 | 路线二 · 长视频 |
 |---|---|---|
 | 长度 | 4–10 秒 | 30 秒以上，多长都行 |
 | 花费 | 0 元，扣软件自带积分 | 按秒计费，视频 0.16 元/秒起（默认画质最好的 H3 品质档 0.50） |
-| 密钥 | 不要填 | MiniMax 开放平台 Key |
+| 密钥 | 不要填 | 平台 Key：MiniMax H3 用 `MINIMAX_API_KEY`，HappyWan 用 `DASHSCOPE_API_KEY` |
+| 视频后端 | 软件自带积分能力（不可选） | **二选一**：MiniMax H3 / 千问AI平台 HappyWan |
 | 输入 | 一段视频或一张正脸照片 + 一句台词，随手给都能玩 | 形象素材（**要求严**）+ **文稿** 或 **你自己的录音**（可带字幕） |
 | 产出 | 一条 mp4 短片 | 一条 mp4 长视频 |
 | 耗时 | 1–2 分钟 | 几分钟到十几分钟 |
@@ -75,11 +76,29 @@ python3 scripts/prep.py subtitle --video 成片.mp4 --srt 字幕.srt --out 成�
 
 ---
 
-## 路线二 · MiniMax H3 长视频
+## 路线二 · 长视频（两个视频后端任选）
 
-生成一段 30 秒以上的数字人视频，走 MiniMax 开放平台，**按秒计费**。
+生成一段 30 秒以上的数字人视频，**按秒计费**。
 
 这条路只做一件事：**让一个人物形象把内容说出来**。不做 A-roll / B-roll 混剪，不加字幕动画，不做封面。
+
+### 视频后端二选一
+
+两个后端的**流程完全一样**（切段 → 逐段生成 → 贴回原始音轨 → 拼接），只有生成模型、接口与计费不同。
+
+| 后端 | 档位 | 最高分辨率 | 输出单价 | 特点 |
+|---|---|---|---|---|
+| **MiniMax H3** ★默认 | 4 个档位 | 2K | 0.16–0.80 元/秒 | 生态成熟、单价低、档位多 |
+| **HappyWan**（千问AI平台） | 2 个档位 | 4K + HDR | 0.30–3.80 元/秒 | 能出 4K/HDR，标准档输入输出同价好算 |
+
+切换只需加一个参数：
+
+```bash
+python3 scripts/build_digital.py --persona 人像.jpg --script 稿子.txt --out output/digital \
+  --video-backend happywan --video-model happywan --resolution 1080P
+```
+
+切到 HappyWan 时，声音合成仍然走 MiniMax（或本机），**只是画面换了个模型**。
 
 ### 两种输入，给哪个都行
 
@@ -121,7 +140,9 @@ ffmpeg -i 原视频.mp4 -t 15 -r 30 -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a a
 
 自带录音（`--audio`）则没有这个选择——声音本来就是你自己的。
 
-### 画质档位：4 个档位任选
+### 画质档位：MiniMax H3 4 档 / HappyWan 2 档
+
+**MiniMax H3：**
 
 | 档位 | 模型 | 分辨率 | 单价 | 说明 |
 |---|---|---|---|---|
@@ -129,6 +150,15 @@ ffmpeg -i 原视频.mp4 -t 15 -r 30 -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a a
 | H3 高速档 | `MiniMax-H3-Highspeed` | 480P / 768P | 0.26 / 0.40 元/秒 | 兼顾质量与速度 |
 | H3 轻量档 | `MiniMax-H3-Lite` | 480P / 768P | 0.16 / 0.26 元/秒 | 最便宜，适合先试效果 |
 | H3 极速档 | `MiniMax-H3-Max` | 480P / 768P | 0.33 / 0.50 元/秒 | 生成最快，单次最短 5 秒 |
+
+**HappyWan：**
+
+| 档位 | 模型 | 分辨率 | 输出单价 | 说明 |
+|---|---|---|---|---|
+| **HappyWan 标准档** ★推荐 | `happywan` | 480P / 720P / 1080P | 0.30 / 0.60 / 1.20 元/秒 | 输入输出同价，计费简单 |
+| HappyWan 优速档 | `happywan-prime` | 480P / 720P / 1080P / 4K / 4K-HDR | 0.45 / 0.90 / 1.80 / 3.30 / 3.80 元/秒 | 生成更快，唯一支持 4K 与 HDR |
+
+HappyWan 的价格是华北 2（北京）地域的，其他地域单价不同。
 
 默认用画质最好的 H3 品质档 768P。报价命令会把整张档位表打出来，可以直接换 `--video-model` 和 `--resolution`。
 
@@ -145,6 +175,13 @@ MINIMAX_API_KEY=sk-api-你的Key
 ```
 
 Key 在 platform.minimax.cn 创建，要**完成实名认证**，用**按量付费** Key（`sk-api-` 开头）——订阅套餐 Key（`sk-cp-` 开头）调按量接口会报 2049。
+
+用 HappyWan 后端时，额外填这两个（Key 与地域必须同地域）：
+
+```
+DASHSCOPE_API_KEY=你的Key
+DH_HAPPYWAN_REGION=cn-beijing
+```
 
 ### 先报价，再生成
 
@@ -181,13 +218,15 @@ output/digital/
 | 视频 `MiniMax-H3-Highspeed` 480P / 768P | 0.26 / 0.40 元 / 秒 |
 | 视频 `MiniMax-H3-Lite` 480P / 768P | 0.16 / 0.26 元 / 秒 |
 | 视频 `MiniMax-H3-Max` 480P / 768P | 0.33 / 0.50 元 / 秒 |
+| 视频 `happywan` 480P / 720P / 1080P | 0.30 / 0.60 / 1.20 元 / 秒 |
+| 视频 `happywan-prime` 480P / 720P / 1080P / 4K / 4K-HDR | 0.45 / 0.90 / 1.80 / 3.30 / 3.80 元 / 秒 |
 | 语音 `speech-2.8-hd` | 3.50 元 / 万字符 |
 | 语音 本机合成 | 0 元 |
 | 音色复刻 | 9.90 元 / 音色（首次正式合成时才扣） |
 
-**按请求秒数计费，不按成片秒数。** 单段最低 4 秒（H3 Max 是 5 秒），请求 7 秒实际只用 1.5 秒也按 7 秒算。
+**按请求秒数计费，不按成片秒数。** MiniMax 单段最低 4 秒（H3 Max 是 5 秒），HappyWan 单段最低 2 秒；请求 7 秒实际只用 1.5 秒也按 7 秒算。
 
-详细流程见 [`references/h3-longform.md`](references/h3-longform.md)。
+详细流程见 [`references/h3-longform.md`](references/h3-longform.md)（MiniMax H3）与 [`references/happywan.md`](references/happywan.md)（HappyWan）。
 
 ---
 
@@ -197,11 +236,11 @@ output/digital/
 |---|---|---|
 | 出不出片 | **出 mp4** | **出 mp4**（下载到本地） |
 | 路线一 | 4–10 秒零成本短片 | — |
-| 路线二 | 只接 MiniMax H3 | 多平台直调：可灵 / Vidu / HeyGen / D-ID / 百炼万相 / 火山 / MiniMax / ComfyUI 自托管 |
+| 路线二 | 只接 MiniMax H3 与 HappyWan | 多平台直调：可灵 / Vidu / HeyGen / D-ID / 百炼万相 / 火山 / MiniMax / ComfyUI 自托管 |
 | 花费 | 路线一 0 元；路线二按秒计费 | 按各平台口径报价；官方价需登录控制台的会标「估算」 |
 | 输入 | 素材 + 台词，或文稿 / 录音 | 形象 + 音频（或文本，部分平台支持） |
 | 产出 | 一条视频 | 一条视频 + 体检与报价记录 |
-| 适合 | 只用 MiniMax，图省事 | 想挑平台、想比价、要长片 |
+| 适合 | 只用这两个平台，图省事 | 想挑平台、想比价、要长片 |
 
 **在意「声音像不像我」**：路线二用你自己提供的录音驱动口型，出来的就是你的声音。
 

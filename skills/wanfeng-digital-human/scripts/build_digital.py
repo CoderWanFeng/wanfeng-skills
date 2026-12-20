@@ -1,13 +1,19 @@
 #!/usr/bin/env python3
-"""数字人长视频生成入口（MiniMax H3）。
+"""数字人长视频生成入口（MiniMax H3 / HappyWan）。
 
 两种输入形态：
 
 1. 文稿模式 ``--script 稿子.txt``
-   文稿 → 切段 → TTS 合成每段音频 → H3 用音频驱动口型 → 拼接成片
+   文稿 → 切段 → TTS 合成每段音频 → 用音频驱动口型 → 拼接成片
 2. 录音模式 ``--audio 我的录音.mp3 [--subtitle 字幕.srt]``
-   录音 → 按静音点切段 → H3 直接用这段音频驱动口型 → 拼接成片
+   录音 → 按静音点切段 → 直接用这段音频驱动口型 → 拼接成片
    这条路不合成声音，片子里是什么声音就是用户自己的声音。
+
+视频生成有两个后端，**流程完全一致**（切段 → 逐段生成 → 拼接 → 贴回原始音轨），
+差别只在模型、素材限制、时长区间与单价：
+
+- ``--video-backend minimax``（默认）：MiniMax H3，4 个画质档位，0.16–0.80 元/秒
+- ``--video-backend happywan``：千问AI平台 HappyWan，2 个模型多个分辨率，0.30–3.80 元/秒
 
 默认只输出计划与报价，不调用任何接口；确认费用后再加 ``--run`` 真正生成。
 """
@@ -100,21 +106,39 @@ from ai_digital_human.pipeline.voice_line import (  # noqa: E402
     group_script,
 )
 from ai_digital_human.pricing import (  # noqa: E402
+    HAPPYWAN_MODEL_INFO,
+    HAPPYWAN_TIERS,
     VIDEO_MODEL_INFO,
     VIDEO_TIERS,
     VOICE_FEE,
     estimate_cost,
+    estimate_happywan_video_cost,
     estimate_video_cost,
+    happywan_tier_min_seconds,
     video_tier_min_seconds,
 )
 
 # 视频客户端与语音合成要联网，等真正生成时再导入；
 # 这样报价预览与切段测算在没装 requests 的机器上也能跑。
 
+# 视频生成后端。两个后端的流程一样（切段 → 逐段生成 → 拼接 → 贴回原始音轨），
+# 差别在模型、素材限制、时长区间与单价。
+VIDEO_BACKENDS = ("minimax", "happywan")
+
+# 每个后端的默认档位（--video-model / --resolution 不填时用这个）。
+BACKEND_DEFAULTS = {
+    "minimax": {"model": "MiniMax-H3", "resolution": "768P", "label": "MiniMax H3"},
+    "happywan": {"model": "happywan", "resolution": "1080P", "label": "HappyWan"},
+}
+
 # 视频接口单次请求的时长区间：下限随档位而变（H3 Max 是 5 秒，其余 4 秒），
 # 超过 15 秒截断。
 MIN_SEGMENT_SECONDS = 4
 MAX_SEGMENT_SECONDS = 15
+
+# HappyWan 单次请求的时长区间：2–45 秒。
+HAPPYWAN_MIN_SEGMENT_SECONDS = 2
+HAPPYWAN_MAX_SEGMENT_SECONDS = 45
 
 # ---- MiniMax H3 对素材的硬性限制（官方接口文档）----
 # 违反这些不是效果打折，是接口直接报参数错，所以要在花钱前拦下来。
@@ -134,6 +158,28 @@ MIN_REFERENCE_SECONDS = 2.0
 MAX_REFERENCE_SECONDS = 15.0
 # 建议短边分辨率：低于这个值，脸部细节不足以生成清晰口型。
 RECOMMENDED_EDGE_PX = 720
+
+# ---- HappyWan 对素材的硬性限制（官方接口文档）----
+# 同样是违反就报参数错，所以要在花钱前拦下来。
+HW_IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".bmp", ".webp", ".heic", ".heif", ".tiff", ".gif"}
+HW_VIDEO_SUFFIXES = {".mp4", ".mov"}
+HW_VIDEO_CODECS = {"h264", "hevc"}
+HW_AUDIO_SUFFIXES = {".wav", ".mp3"}
+HW_MIN_EDGE_PX = 240
+# 图片单边到 8000 px，参考视频单边到 4096 px
+HW_MAX_IMAGE_EDGE_PX = 8000
+HW_MAX_VIDEO_EDGE_PX = 4096
+# 长宽比不超过 8:1（短边可以到长边的 1/8）
+HW_MAX_ASPECT = 8.0
+HW_MIN_ASPECT = 0.125
+HW_MAX_IMAGE_MB = 30
+HW_MAX_VIDEO_MB = 200
+HW_MAX_AUDIO_MB = 15
+# 参考视频与参考音频都是单段 2–45 秒
+HW_MIN_REF_SECONDS = 2.0
+HW_MAX_REF_SECONDS = 45.0
+HW_MIN_FPS = 24.0
+HW_MAX_FPS = 60.0
 
 # 录音模式没有台词行，提示词换一版，避免出现空的「角色说：」。
 AUDIO_PROMPT = "角色跟着音频说话，口型与音频严格对齐，画面稳定，角色正面看向镜头，表情自然。{scene}"
@@ -212,6 +258,38 @@ def text_in_window(cues: list[tuple[float, float, str]], start: float, end: floa
     return " ".join(picked).strip()
 
 
+def _dimension_errors(
+    width: int,
+    height: int,
+    *,
+    min_edge: int,
+    max_edge: int,
+    min_aspect: float,
+    max_aspect: float,
+) -> list[str]:
+    """尺寸与宽高比体检。两个后端判定逻辑一样，只是阈值不同。"""
+    errors: list[str] = []
+    if width < min_edge or height < min_edge:
+        errors.append(f"宽高 {width}×{height} 小于 {min_edge} px 下限")
+    if width > max_edge or height > max_edge:
+        errors.append(f"宽高 {width}×{height} 超过 {max_edge} px 上限")
+    aspect = width / height
+    if aspect < min_aspect or aspect > max_aspect:
+        errors.append(f"宽高比 {aspect:.2f} 超出 {min_aspect:g}–{max_aspect:g} 的允许范围")
+    return errors
+
+
+def _short_edge_warning(width: int, height: int, recommended_edge: int) -> list[str]:
+    """短边不够高时提醒一句：这不是接口会拒，是成片不够清晰。"""
+    short_edge = min(width, height)
+    if short_edge >= recommended_edge:
+        return []
+    return [
+        f"短边只有 {short_edge} px，建议至少 {recommended_edge} px，"
+        "否则脸部细节不足以生成清晰口型"
+    ]
+
+
 def inspect_persona(path: Path, kind: str) -> tuple[list[str], list[str]]:
     """按 MiniMax H3 的接口限制体检形象素材。
 
@@ -257,43 +335,149 @@ def inspect_persona(path: Path, kind: str) -> tuple[list[str], list[str]]:
         elif fps < 24:
             warnings.append(f"帧率 {fps:.3f} 偏低，建议用 30 或 60")
 
-    if width < MIN_EDGE_PX or height < MIN_EDGE_PX:
-        errors.append(f"宽高 {width}×{height} 小于 256 px 下限")
-    if width > MAX_EDGE_PX or height > MAX_EDGE_PX:
-        errors.append(f"宽高 {width}×{height} 超过 5760 px 上限")
-    aspect = width / height
-    if aspect < MIN_ASPECT or aspect > MAX_ASPECT:
-        errors.append(f"宽高比 {aspect:.2f} 超出 0.4–2.5 的允许范围")
-    short_edge = min(width, height)
-    if short_edge < RECOMMENDED_EDGE_PX:
-        warnings.append(
-            f"短边只有 {short_edge} px，建议至少 {RECOMMENDED_EDGE_PX} px，"
-            "否则脸部细节不足以生成清晰口型"
-        )
+    errors += _dimension_errors(
+        width, height,
+        min_edge=MIN_EDGE_PX, max_edge=MAX_EDGE_PX,
+        min_aspect=MIN_ASPECT, max_aspect=MAX_ASPECT,
+    )
+    warnings += _short_edge_warning(width, height, RECOMMENDED_EDGE_PX)
     return errors, warnings
 
 
-def print_tiers(current_model: str, current_resolution: str) -> None:
+def inspect_persona_happywan(path: Path, kind: str) -> tuple[list[str], list[str]]:
+    """按 HappyWan 的接口限制体检形象素材。
+
+    阈值比 H3 宽（图片单边到 8000 px、宽高比到 8:1、参考视频到 45 秒），
+    但参考音频另有限制，音频段单独体检。
+    """
+    errors: list[str] = []
+    warnings: list[str] = []
+    size_mb = path.stat().st_size / 1024 / 1024
+
+    if kind == "image":
+        if path.suffix.lower() not in HW_IMAGE_SUFFIXES:
+            errors.append(
+                f"图片格式 {path.suffix or '未知'} 不支持，"
+                "要转成 jpg / png / webp / bmp / tiff / gif"
+            )
+        if size_mb > HW_MAX_IMAGE_MB:
+            errors.append(f"图片 {size_mb:.1f} MB 超过 30 MB 上限")
+    else:
+        if path.suffix.lower() not in HW_VIDEO_SUFFIXES:
+            errors.append(f"视频容器 {path.suffix or '未知'} 不支持，要转成 mp4 / mov")
+        if size_mb > HW_MAX_VIDEO_MB:
+            errors.append(f"视频 {size_mb:.1f} MB 超过 200 MB 上限")
+
+    info = probe(path)
+    width = info["display_width"] if kind == "video" else info["width"]
+    height = info["display_height"] if kind == "video" else info["height"]
+    if not width or not height:
+        errors.append("读不到素材尺寸，文件可能损坏")
+        return errors, warnings
+
+    if kind == "video":
+        codec = (info.get("codec") or "").lower()
+        if codec and codec not in HW_VIDEO_CODECS:
+            errors.append(f"视频编码 {codec} 不支持，要 H.264 / H.265")
+        duration = info.get("duration") or 0.0
+        if duration > HW_MAX_REF_SECONDS:
+            errors.append(
+                f"参考视频 {duration:.1f} 秒超过 45 秒上限（所有参考视频的总时长也算），要先剪短"
+            )
+        elif duration < HW_MIN_REF_SECONDS:
+            errors.append(f"参考视频只有 {duration:.1f} 秒，不足 2 秒下限")
+        fps = frame_rate(path)
+        if fps < HW_MIN_FPS - 0.01 or fps > HW_MAX_FPS + 0.01:
+            errors.append(f"帧率 {fps:.3f} 超出 24–60 的允许范围")
+
+    errors += _dimension_errors(
+        width, height,
+        min_edge=HW_MIN_EDGE_PX,
+        max_edge=HW_MAX_IMAGE_EDGE_PX if kind == "image" else HW_MAX_VIDEO_EDGE_PX,
+        min_aspect=HW_MIN_ASPECT, max_aspect=HW_MAX_ASPECT,
+    )
+    warnings += _short_edge_warning(width, height, RECOMMENDED_EDGE_PX)
+    return errors, warnings
+
+
+def inspect_audio_segment(
+    path: Path, duration: float, *, min_seconds: float, max_seconds: float
+) -> list[str]:
+    """体检参考音频段，返回不达标项；空列表表示这一段能直接用。"""
+    errors: list[str] = []
+    suffix = path.suffix.lower()
+    if suffix not in HW_AUDIO_SUFFIXES:
+        errors.append(f"音频格式 {suffix or '未知'} 不支持，要转成 wav / mp3")
+    size_mb = path.stat().st_size / 1024 / 1024
+    if size_mb > HW_MAX_AUDIO_MB:
+        errors.append(f"音频 {size_mb:.1f} MB 超过 15 MB 上限")
+    if duration > max_seconds:
+        errors.append(f"音频 {duration:.1f} 秒超过 {max_seconds:g} 秒上限")
+    elif duration < min_seconds:
+        errors.append(f"音频只有 {duration:.1f} 秒，不足 {min_seconds:g} 秒下限")
+    return errors
+
+
+def backend_tiers(backend: str) -> tuple[dict, dict]:
+    """返回该后端的档位表与模型说明。"""
+    if backend == "happywan":
+        return HAPPYWAN_TIERS, HAPPYWAN_MODEL_INFO
+    return VIDEO_TIERS, VIDEO_MODEL_INFO
+
+
+def backend_tier_min_seconds(backend: str, model: str, resolution: str) -> int:
+    """该档位的最短请求秒数；段时长不足时按这个下限计费。"""
+    if backend == "happywan":
+        return happywan_tier_min_seconds(model, resolution)
+    return video_tier_min_seconds(model, resolution)
+
+
+def backend_max_seconds(backend: str) -> int:
+    """该后端单次请求的时长上限。"""
+    if backend == "happywan":
+        return HAPPYWAN_MAX_SEGMENT_SECONDS
+    return MAX_SEGMENT_SECONDS
+
+
+def backend_video_cost(backend: str, model: str, resolution: str, seconds: float) -> float:
+    """该后端的视频费用估算，单位：元。"""
+    if backend == "happywan":
+        return estimate_happywan_video_cost(model, resolution, seconds)
+    return estimate_video_cost(model, resolution, seconds)
+
+
+def print_tiers(
+    current_model: str,
+    current_resolution: str,
+    *,
+    tiers: dict,
+    model_info: dict,
+    max_seconds: int,
+) -> None:
     """把可选的视频档位摊开，方便直接转述给用户挑。"""
     print()
     print("--- 可选档位（按秒计费）---")
-    for model, info in VIDEO_MODEL_INFO.items():
-        resolutions = [res for (m, res) in VIDEO_TIERS if m == model]
-        resolutions.sort(key=lambda res: VIDEO_TIERS[(model, res)][0])
+    for model, info in model_info.items():
+        resolutions = [res for (m, res) in tiers if m == model]
+        resolutions.sort(key=lambda res: tiers[(model, res)][0])
         star = "  ★推荐" if info.get("recommended") else ""
         print(f"  {info['label']}  {model}{star}")
         print(f"    {info['desc']}")
         for res in resolutions:
-            price, min_sec = VIDEO_TIERS[(model, res)]
+            price, min_sec = tiers[(model, res)]
             picked = "  ← 当前选择" if (model, res) == (current_model, current_resolution) else ""
-            print(f"      {res:<6} {price:.2f} 元/秒   单次 {min_sec}–15 秒{picked}")
+            print(f"      {res:<8} {price:.2f} 元/秒   单次 {min_sec}–{max_seconds} 秒{picked}")
 
 
-def billed_seconds(durations: list[float], min_seconds: int = MIN_SEGMENT_SECONDS) -> float:
-    """按接口实际请求时长计费：单段不足下限按下限算，超过 15 秒截断。"""
+def billed_seconds(
+    durations: list[float],
+    min_seconds: int = MIN_SEGMENT_SECONDS,
+    max_seconds: int = MAX_SEGMENT_SECONDS,
+) -> float:
+    """按接口实际请求时长计费：单段不足下限按下限算，超过上限截断。"""
     return float(
         sum(
-            max(min_seconds, min(MAX_SEGMENT_SECONDS, int(round(d + 0.5))))
+            max(min_seconds, min(max_seconds, int(round(d + 0.5))))
             for d in durations
         )
     )
@@ -347,8 +531,23 @@ def build_parser() -> argparse.ArgumentParser:
         help="声音来源：minimax = MiniMax 合成（自然，按字符计费）；"
              "local = 本机合成（不花钱，但语气机械）",
     )
-    parser.add_argument("--video-model", default="MiniMax-H3", help="视频档位，默认品质最好的 H3")
-    parser.add_argument("--resolution", default="768P", help="输出分辨率；2K 仅 H3 支持")
+    parser.add_argument(
+        "--video-backend",
+        choices=VIDEO_BACKENDS,
+        default="minimax",
+        help="视频生成后端：minimax = MiniMax H3（默认）；"
+             "happywan = 千问AI平台 HappyWan。两者流程一致，只是模型与计费不同",
+    )
+    parser.add_argument(
+        "--video-model",
+        default=None,
+        help="视频档位；不填按后端取默认（minimax=MiniMax-H3，happywan=happywan）",
+    )
+    parser.add_argument(
+        "--resolution",
+        default=None,
+        help="输出分辨率；不填按后端取默认（minimax=768P，happywan=1080P）",
+    )
     parser.add_argument("--ratio", default="auto", help="画幅，auto = 跟随素材")
     parser.add_argument("--scene", default="", help="场景描述，写进画面提示词")
     parser.add_argument("--emotion", default=None, help="全局情绪，文稿里可用 [[A:happy]] 逐段指定")
@@ -376,21 +575,33 @@ def main(argv: list[str] | None = None) -> int:
         print("文稿与录音二选一：--script 与 --audio 只能给一个")
         return 2
 
+    backend = args.video_backend
+    defaults = BACKEND_DEFAULTS[backend]
+    if not args.video_model:
+        args.video_model = defaults["model"]
+    if not args.resolution:
+        args.resolution = defaults["resolution"]
+    tiers, model_info = backend_tiers(backend)
+    max_seconds = backend_max_seconds(backend)
+
     persona_kind = "video" if persona.suffix.lower() in VIDEO_SUFFIXES else "image"
     audio_mode = bool(args.audio)
 
     # ---- 档位校验：组合不存在时直接列出全部可选，不让接口报参数错 ----
-    if (args.video_model, args.resolution) not in VIDEO_TIERS:
+    if (args.video_model, args.resolution) not in tiers:
         print(f"档位不存在：{args.video_model} @ {args.resolution}")
         print("可用档位：")
-        for model, info in VIDEO_MODEL_INFO.items():
-            resolutions = [res for (m, res) in VIDEO_TIERS if m == model]
+        for model, info in model_info.items():
+            resolutions = [res for (m, res) in tiers if m == model]
             print(f"  {model}：{' / '.join(resolutions)}")
         return 2
 
-    # ---- 形象素材体检：走 MiniMax 这条线，素材必须达标 ----
-    print("=== 形象素材体检 ===")
-    errors, warnings = inspect_persona(persona, persona_kind)
+    # ---- 形象素材体检：素材必须达标，否则接口直接报参数错 ----
+    print(f"=== 形象素材体检（{defaults['label']}）===")
+    if backend == "happywan":
+        errors, warnings = inspect_persona_happywan(persona, persona_kind)
+    else:
+        errors, warnings = inspect_persona(persona, persona_kind)
     if errors:
         print(f"不达标（{len(errors)} 项，接口会直接报参数错，先改完再报价）：")
         for item in errors:
@@ -398,8 +609,9 @@ def main(argv: list[str] | None = None) -> int:
         print()
         print("可参考这条命令改：")
         if persona_kind == "video":
+            clip = max_seconds if backend == "happywan" else 15
             print(
-                f'  ffmpeg -i "{persona}" -t 15 -r 30 -c:v libx264 -crf 20 '
+                f'  ffmpeg -i "{persona}" -t {clip} -r 30 -c:v libx264 -crf 20 '
                 f'-pix_fmt yuv420p -c:a aac -movflags +faststart 输出目录/规范版.mp4'
             )
         else:
@@ -461,9 +673,25 @@ def main(argv: list[str] | None = None) -> int:
         print("切分后没有可生成的段")
         return 2
 
-    min_seconds = video_tier_min_seconds(args.video_model, args.resolution)
-    billed = billed_seconds(durations, min_seconds=min_seconds)
-    video_cost = estimate_video_cost(args.video_model, args.resolution, billed)
+    # ---- 参考音频体检：HappyWan 对参考音频单独有限制，先拦下来 ----
+    if backend == "happywan" and audio_mode:
+        audio_errors: list[str] = []
+        for seg in segments:
+            for item in inspect_audio_segment(
+                seg.audio_path, seg.duration,
+                min_seconds=HW_MIN_REF_SECONDS, max_seconds=HW_MAX_REF_SECONDS,
+            ):
+                audio_errors.append(f"第 {seg.index} 段：{item}")
+        if audio_errors:
+            print("=== 参考音频体检 ===")
+            print(f"不达标（{len(audio_errors)} 项，接口会直接报参数错）：")
+            for item in audio_errors:
+                print(f"  ✗ {item}")
+            return 2
+
+    min_seconds = backend_tier_min_seconds(backend, args.video_model, args.resolution)
+    billed = billed_seconds(durations, min_seconds=min_seconds, max_seconds=max_seconds)
+    video_cost = backend_video_cost(backend, args.video_model, args.resolution, billed)
 
     # 本地语音后端的配置检查：缺环境变量要在报价阶段就说，别等生成时炸
     if not audio_mode and args.voice_backend == "local":
@@ -471,17 +699,25 @@ def main(argv: list[str] | None = None) -> int:
         if missing:
             print(f"警告：本地语音还缺配置 {'、'.join(missing)}，写进 .env 才能跑")
 
+    # 视频后端的 Key 检查：同理，报价阶段就该说清楚，别等生成时才发现
+    if backend == "happywan" and not os.getenv("DASHSCOPE_API_KEY", "").strip():
+        print("警告：HappyWan 还缺配置 DASHSCOPE_API_KEY，写进 .env 才能跑")
+
     # ---- 报价 ----
     print("=== 生成计划 ===")
     print(f"形象素材：{persona.name}（{'视频' if persona_kind == 'video' else '图片'}）")
     if audio_mode:
-        print("输入方式：已有录音 → 按静音切段 → H3 直接驱动口型（不合成声音）")
+        print("输入方式：已有录音 → 按静音切段 → 直接驱动口型（不合成声音）")
     else:
-        print("输入方式：文稿 → 切段 → TTS 合成 → H3 驱动口型")
+        print("输入方式：文稿 → 切段 → TTS 合成 → 驱动口型")
     print(f"段数：{len(durations)} 段")
+    print(f"视频后端：{defaults['label']}")
     print(f"视频模型：{args.video_model} @ {args.resolution}")
     print(f"预计请求时长：{billed:.0f} 秒")
-    print_tiers(args.video_model, args.resolution)
+    print_tiers(
+        args.video_model, args.resolution,
+        tiers=tiers, model_info=model_info, max_seconds=max_seconds,
+    )
     print()
     print("--- 切段结果 ---")
     if audio_mode:
@@ -510,7 +746,13 @@ def main(argv: list[str] | None = None) -> int:
             f"语音合成（{args.voice_model}）：{charged_chars} 字符 → {tts_cost:.2f} 元"
             "（MiniMax 合成，音色自然、有情绪起伏）"
         )
-    print(f"视频生成（{billed:.0f} 秒）：{video_cost:.2f} 元")
+    if backend == "happywan":
+        print(
+            f"视频生成（{billed:.0f} 秒 @{args.resolution}）：{video_cost:.2f} 元"
+            "（按输出秒数计费；本次没有输入视频，不产生输入费）"
+        )
+    else:
+        print(f"视频生成（{billed:.0f} 秒）：{video_cost:.2f} 元")
     print(f"合计：{tts_cost + video_cost:.2f} 元")
     if args.voice_id:
         print(f"另：首次正式使用该克隆音色时一次性收取 {VOICE_FEE:.2f} 元")
@@ -545,25 +787,46 @@ def main(argv: list[str] | None = None) -> int:
     if args.limit_segments:
         voice_segments = voice_segments[: args.limit_segments]
 
-    from ai_digital_human.pipeline.talking_line import (
-        DEFAULT_PROMPT,
-        generate_talking_videos,
-    )
+    if backend == "happywan":
+        from ai_digital_human.pipeline.happywan_line import (
+            generate_happywan_videos,
+            prompt_template as happywan_prompt_template,
+        )
 
-    result = generate_talking_videos(
-        voice_segments,
-        persona_asset=persona,
-        out_dir=out_dir / "video",
-        model=args.video_model,
-        resolution=args.resolution,
-        ratio=args.ratio,
-        prompt_template=AUDIO_PROMPT if audio_mode else DEFAULT_PROMPT,
-        scene=args.scene,
-        persona_kind=persona_kind,
-        max_workers=args.max_workers,
-        transition=args.transition,
-        resume=not args.no_resume,
-    )
+        result = generate_happywan_videos(
+            voice_segments,
+            persona_asset=persona,
+            out_dir=out_dir / "video",
+            model=args.video_model,
+            resolution=args.resolution,
+            ratio=args.ratio,
+            prompt_template_text=happywan_prompt_template(persona_kind, audio_mode),
+            scene=args.scene,
+            persona_kind=persona_kind,
+            max_workers=args.max_workers,
+            transition=args.transition,
+            resume=not args.no_resume,
+        )
+    else:
+        from ai_digital_human.pipeline.talking_line import (
+            DEFAULT_PROMPT,
+            generate_talking_videos,
+        )
+
+        result = generate_talking_videos(
+            voice_segments,
+            persona_asset=persona,
+            out_dir=out_dir / "video",
+            model=args.video_model,
+            resolution=args.resolution,
+            ratio=args.ratio,
+            prompt_template=AUDIO_PROMPT if audio_mode else DEFAULT_PROMPT,
+            scene=args.scene,
+            persona_kind=persona_kind,
+            max_workers=args.max_workers,
+            transition=args.transition,
+            resume=not args.no_resume,
+        )
 
     if not result.final_video:
         print("没有生成出成片")
