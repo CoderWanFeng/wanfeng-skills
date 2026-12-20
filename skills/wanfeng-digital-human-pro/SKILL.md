@@ -5,7 +5,7 @@ display_name_en: WanFeng Digital Human Pro
 description: AI 数字人视频生成，**一次对接多家平台直接出片**。内置可灵 Kling、Vidu、HeyGen、D-ID、阿里云百炼万相、火山引擎、MiniMax H3、ComfyUI 自托管八家平台适配器——用户选平台、填该平台的 Key，本地先做素材体检与费用报价，确认后才调官方 API 生成并拼成一条 mp4。当用户说「做个数字人视频」「用可灵生成数字人」「Vidu 出数字人」「HeyGen 数字人」「百炼万相数字人」「火山数字人」「照片生成会说话的视频」「用我的录音驱动数字人」「数字人平台对比」「数字人多少钱」时使用。素材不达标会在花钱之前拦下来；只做「让一个人物形象把你给的内容说出来」这一件事，写稿、配音、剪辑包装交给别的 skill。要 4–10 秒零成本短片用「晚枫数字人」；成片要加动效卡做包装，交给「晚枫自动剪视频 Pro」。
 description_zh: "AI 数字人视频生成，一次对接多家平台直接出片。可灵、Vidu、HeyGen、D-ID、阿里云百炼、火山引擎、MiniMax、ComfyUI 八家平台适配器，先本地体检素材与报价，确认后才调官方 API 生成成片。"
 description_en: "Generate digital human videos across eight platforms — Kling, Vidu, HeyGen, D-ID, Alibaba Wanxiang, Volcengine, MiniMax and self-hosted ComfyUI. Materials are checked and priced locally first; the official API is called only after you approve the cost."
-version: 4.0.0
+version: 4.1.0
 author: 晚枫工作室
 license: MIT-0
 allowed-tools: Bash, Read, Write, Edit, Glob, Grep, AskUserQuestion
@@ -15,6 +15,10 @@ allowed-tools: Bash, Read, Write, Edit, Glob, Grep, AskUserQuestion
 
 # 晚枫数字人-Pro
 
+> **⚠️ 本 Skill 已停止更新（归档维护，末版 v4.1.0）。**
+> 以后做数字人优先用「**晚枫数字人**」（`wanfeng-digital-human`）：它现在覆盖两条路——软件积分 4–10 秒零成本短片，以及 MiniMax H3 / 千问AI平台 HappyWan 的长视频（支持切段、最高 4K/HDR）。
+> 本 skill 的八平台适配能力**仍然可用**，只是不再迭代代码、文档与平台接口。只有普通版没接的平台（可灵 / Vidu / HeyGen / D-ID / 百炼万相 / 火山 / ComfyUI 自托管）需要用这个已归档的 skill。
+
 多平台数字人生成。**选平台 → 本地体检 → 报价 → 调官方 API → 出片**。
 
 **本 Skill 开源、不单独售卖。**「Pro」表示多平台适配能力，不代表付费。
@@ -23,8 +27,8 @@ allowed-tools: Bash, Read, Write, Edit, Glob, Grep, AskUserQuestion
 
 | Skill | 干什么 | 何时用 |
 | --- | --- | --- |
-| 晚枫数字人（免费） | 软件积分跑一条 4–10 秒零成本短片 | 只想快速试效果，不要长片 |
-| **晚枫数字人-Pro（本 skill）** | 多平台接入，直接调官方 API 出片 | 要长片、要挑平台、要控制成本 |
+| **晚枫数字人（首选）** | 软件积分 4–10 秒零成本短片；或 MiniMax H3 / HappyWan 生成 30 秒以上长视频 | 默认走这个：短片、长片、4K/HDR 都能做 |
+| **晚枫数字人-Pro（本 skill，已归档）** | 八平台接入，直接调官方 API 出片 | 只有要普通版没接的平台（可灵 / Vidu / HeyGen / D-ID / 百炼万相 / 火山 / ComfyUI）时才用 |
 | 晚枫自动剪视频 Pro | 数字人画面 + 动效卡 → 成片 + 封面 | 数字人画面已生成好，接下来加包装 |
 
 **本 skill 不做的事**：写稿、切段、配音克隆音色、剪辑包装。口播那套由别的 skill 实现。
