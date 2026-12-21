@@ -191,6 +191,8 @@ python3 scripts/cut_plan.py --video raw.MOV --out plan.json --apply base.mov
 
 **动画占比 ≤50%（W29）**：实在没有素材，或自绘动画时长占比将超过 50% 时，去 https://www.pexels.com/ 找主题相关的可商用图片 / 视频，补进原本要自绘动画的场次（落 `assets/pexels/`，按 `Pexels License` 登记 URL / 作者 / 下载日期）；Pexels 素材只做氛围 / 空镜 / B-roll，不能冒充操作或数据证据（W13 不放松）。场景表定稿后把每场画面主体登记进 `assets/visual-ratio.json` 并跑 `scripts/check_visual_ratio.py`，占比 >50% 先补素材再往下走。完整口径见 `visual-assets.md` §10。
 
+**开头实拍钩子（W29 延伸）**：开场前两句讲的是场景 / 动作 / 概念时，前几秒别用自绘卡硬顶 —— **先看用户有没有给对得上的素材，给了就用用户的**；用户没有 → 去 Pexels 找语义匹配的实拍视频，全屏铺底 + 慢推 + 压暗托字 + 图外注「实拍示意 · Pexels」（32 期开头 4 场：搜索实拍 → 搜索框联想 → 搜索实拍 → 自绘搜索结果卡）；Pexels 也找不到对得上的 → 回自绘并记 `fallback`。开头是产品名 / 界面 / 操作 / 数据时仍用官方截图 / 录屏，不拿实拍冒充证据。完整口径见 [`visual-assets.md`](visual-assets.md) §11。
+
 ### 2.4 Step A2-2 · 品牌 Logo 自动采集（口播提到品牌名 → 自动挂官方 logo）
 
 口播里点了哪个品牌（GLM / MiniMax / WorkBuddy / Hy4-Flash…），就自动去下载那个品牌的**官方 logo**，
@@ -710,5 +712,5 @@ ffmpeg -i 母版.mp4 -af "loudnorm=I=-14:TP=-1.0:LRA=11:linear=true:measured_I=.
 | **W26** | **视频内品牌 logo 只在口播真的点名该品牌时出现**，且三关全过：① 是这个品牌 ② 官方源 ③ 同一版本（[`brand-logo.md`](brand-logo.md) §3）；取不到官方源就退成纯文字，**不许拿近似 logo 硬凑**；每片上屏 ≤3 次，不得遮挡圆形人头与正文（W22） | 挂错 logo = 事实错误，比不好看严重得多；logo 刷屏抢走主效果 |
 | **W27** | **S 倍画布收尾必须用区域平均缩放**（`cv2.INTER_AREA`，无 cv2 时用 PIL `BOX`），**不许用 PIL `LANCZOS`**：S=2 时 LANCZOS 占单帧 79% 时间，换区域平均全片快 3 倍以上，PSNR 45dB 肉眼无差。见 §3.2 | 每条 S=2 的片子白等 2–3 分钟，还误以为「Pillow 渲染就是这么慢」 |
 | **W28** | **有 SRT 时先做字幕校订再切场景表**：品牌名与专业名词的写法（大小写 / 空格 / 连字符 / 常见错拼）逐条列给用户确认，**用户说「故意的」就照原样上屏，一个字不许改**；只查写法不查事实真伪（[`subtitle-check.md`](subtitle-check.md)） | 品牌名写错直接上屏 = 事实错误，比挂错 logo 还刺眼；擅自改用户故意为之的口误同样是越权 |
-| **W29** | **素材实在不足，或自绘动画时长占比将超过 50% 时，必须从 Pexels（https://www.pexels.com/）找主题相关的可商用素材补足，把自绘动画占比控制在 ≤50%**：按成片时长统计画面主体为自绘动画的场次，登记 `assets/visual-ratio.json` 并用 `scripts/check_visual_ratio.py` 实测；Pexels 素材按 `Pexels License` 登记 URL / 作者 / 下载日期，只做氛围 / 空镜 / B-roll，不能冒充界面或数据证据；找不到合适素材就先问用户，不默认超标（[`visual-assets.md`](visual-assets.md) §10） | 全片变成自绘动画卡堆砌、与主题素材脱节；素材不足硬凑动画，超出上限返工 |
+| **W29** | **素材实在不足，或自绘动画时长占比将超过 50% 时，必须从 Pexels（https://www.pexels.com/）找主题相关的可商用素材补足，把自绘动画占比控制在 ≤50%**：按成片时长统计画面主体为自绘动画的场次，登记 `assets/visual-ratio.json` 并用 `scripts/check_visual_ratio.py` 实测；Pexels 素材按 `Pexels License` 登记 URL / 作者 / 下载日期，只做氛围 / 空镜 / B-roll，不能冒充界面或数据证据；找不到合适素材就先问用户，不默认超标（[`visual-assets.md`](visual-assets.md) §10）。**开头实拍钩子（同条延伸）**：开场前几秒讲场景 / 动作 / 概念时，优先用**用户提供的素材**，用户没有就从 Pexels 找语义匹配的实拍视频全屏铺底（慢推 + 压暗托字 + 图外注「实拍示意 · Pexels」），Pexels 也找不到就回自绘并记 `fallback`（[`visual-assets.md`](visual-assets.md) §11） | 全片变成自绘动画卡堆砌、与主题素材脱节；素材不足硬凑动画，超出上限返工；开头拿自绘卡硬顶、观众 3 秒划走，或用户给了素材还去网上找 |
 

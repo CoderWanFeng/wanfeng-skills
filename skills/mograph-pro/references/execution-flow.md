@@ -10,7 +10,7 @@
 | 口播来源首问 / 数字人生成方式 | §1（先选择再继续） | 选 B 才读 `digital-human.md` / `digital-setup.md` |
 | Step 0 删减授权 | §2 | `cut-rules.md` / `cut-feature.md` |
 | Step A 版式与设计令牌 | §3 | `wanfeng-path.md` §3 §4、`aspect-ratio.md` §4 |
-| Step A2 配图 / 品牌 logo / Pexels 补素材 | §4 | `visual-assets.md`（§10）/ `brand-logo.md` |
+| Step A2 配图 / 品牌 logo / Pexels 补素材 / 开头实拍钩子 | §4 | `visual-assets.md`（§10 §11）/ `brand-logo.md` |
 | Step A3 字幕校订（有 SRT 才做） | §4.5 | `subtitle-check.md` |
 | Step B 场景表 / 语义→效果 | §5 | `wanfeng-path.md` §5 §6、`semantic-to-effect.md` |
 | Step C 静帧复核 / 样片 | §6 | `render-profiles.md`（draft 档） |
@@ -138,6 +138,8 @@ python3 scripts/cut_plan.py --video raw.MOV --out plan.json --apply base.mov
 规范见 [`visual-assets.md`](visual-assets.md)。三条硬判据（图上出现的东西必须正是那句口播在讲的 / 图上不可见的内容不能当证据 / 文件名与 OCR 命中都不等于证据成立）落到 W13–W15。
 
 **素材不足 / 动画将超 50% → 从 Pexels 补主题素材（W29）**：实在没有素材，或自绘动画时长占比将超过 50% 时，去 https://www.pexels.com/ 找与主题相关的免费可商用图片 / 视频，补进原本要自绘动画的场次；落盘 `assets/pexels/`，按 `Pexels License` 登记页面 URL / 作者 / 下载日期到 `asset-manifest.json`。Pexels 素材只做氛围 / 空镜 / B-roll，不能冒充产品界面、操作步骤或数据证据（W13/W14 不放松）；找不到合适素材就停下问用户，不默认超标。完整口径见 [`visual-assets.md`](visual-assets.md) §10。
+
+**开头实拍钩子（W29 延伸）**：开头前几秒讲场景 / 动作 / 概念时，优先用**用户提供的素材**；用户没有 → 从 Pexels 找语义匹配的实拍视频全屏铺底（慢推 + 压暗托字 + 图外注「实拍示意 · Pexels」）；Pexels 也没有 → 回自绘并记 `fallback`。开头是产品名 / 界面 / 操作 / 数据仍用官方截图 / 录屏。完整口径见 [`visual-assets.md`](visual-assets.md) §11。
 
 **A2-2 · 品牌 Logo 自动采集（口播提到品牌名 → 自动挂官方 logo）**
 
@@ -333,7 +335,7 @@ ffmpeg 是系统依赖；**真人线不调用付费生成 API**。数字人线�
 
 **发布包整理时问一次**：要不要顺手做一套「小绿书 / 小红书」贴图（公众号图片消息，3:4 竖版 1080×1440，1 张主封面 + 3-4 张内页）？用户要就按 [`xiaolvshu.md`](xiaolvshu.md) 生成，不要擅自跳过问询直接做。
 
-交付时必带四句话：**时间戳是实测还是估算**、**本片画幅档位（默认竖版通用 9:16 还是选了横版/平台）及成片分辨率**、**封面用的哪套 CONFIG**、**配图是用户给的 / 网上找的 / Pexels 补的 / 动画兜底的**，并写明自绘动画占比（须 ≤50%）；原始口播还要说明是否执行了删减。
+交付时必带四句话：**时间戳是实测还是估算**、**本片画幅档位（默认竖版通用 9:16 还是选了横版/平台）及成片分辨率**、**封面用的哪套 CONFIG**、**配图是用户给的 / 网上找的 / Pexels 补的 / 动画兜底的**（含开头实拍来源：用户提供 / Pexels 实拍示意 / 自绘），并写明自绘动画占比（须 ≤50%）；原始口播还要说明是否执行了删减。
 工程目录（如 `05-真人口播/动画Demo/输出/`）里的 MP4 一律**留档，不要发布**；封面脚本的输出路径随发布包位置同步上移，避免重跑又在深处生成一份。
 
 ---

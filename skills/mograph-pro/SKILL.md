@@ -2,10 +2,10 @@
 name: mograph-pro
 display_name: 晚枫自动剪视频-Pro
 display_name_en: WanFeng Mograph Pro
-description: "晚枫自动剪视频-Pro：把真人口播或文稿生成的数字人混剪做成有设计感的成片 + 封面（逐帧自己画、整屏排版、圆形人头、步骤条、一段话配一个画面、按语速配画面、说什么就出现什么效果、任意文稿通用、效果参数从口播句子里抽不写死、竖横版与各平台比例可选、音量自动对齐、封面换字换 logo）。**这是晚枫工作室自有账号的完整成片打法**，从选择素材来源 → 确认是否生成宽屏 → 确认文稿与语义分镜 → 准备素材 → 排画面 → 先看单张画面 → 出整条片子 → 最后检查 → 统一音量 → 写交付说明 → 做封面，一条龙，不联网找现成卡片代码、不装 Node、不起浏览器。开场先单选「我自己提供口播」或「用数字人生成口播」，等用户选完再继续，两条线都做语义 A/B 预分镜；真人始终可见，数字人 B-roll 无人像。数字人引擎内置，按阶段授权生成；素材实在不够或自绘动画将超过全片 50% 时，会从 Pexels 找主题相关的可商用素材补足，把自绘动画控制在 50% 以内。日常随手拍碎片 vlog 不在这条线里，用姊妹技能「晚枫自动剪vlog」（mograph-vlog）。触发词：数字人混剪、文稿生成视频、自动剪辑、口播加动画、口播动效、给视频贴片、加花字、加数据卡、上下左右弹卡、晚枫专用、晚枫风格、我们自己的风格剪、Pro 版、mograph-pro、做封面、换个封面、封面换皮、换 logo、产品 logo、下 logo、下载 logo、logo 素材、加配图、找配图、加截图、素材采集、出样片、先出样片、Pexels、补素材、素材不够、动画太多、动画占比、品牌 logo 自动下载、提到品牌自动挂 logo、视频里放产品 logo、字幕校对、字幕校验、检查字幕里的品牌名写没写错、SRT 校验、字幕里的错别字。"
-description_zh: "9 块钱，你拿到一条能直接发的视频和一张配好的封面。开头先让你选：自己提供口播，还是用数字人生成口播；选完再继续。以前你要自己剪、自己配图、自己调声音、自己做封面，现在它全干：先剪掉废话（实测 3 分钟原话剪成 1 分 21 秒），再一句话配一个画面、你说的数字自己会动、提到的品牌 logo 它自己去官网找官方图挂上，字幕里品牌名写错了会先列出来问你，改不改你说了算。素材不够或者动画要超过一半时，它会去 Pexels 找主题相关的免费可商用素材补上，全片动画不超过一半。29 项检查全程盯着，不用懂剪辑，也不用装软件。"
-description_en: "For 9 RMB you get one ready-to-post video plus a matching cover. First choose whether to provide your own talking-head clip or generate one with a digital presenter; nothing proceeds until you choose. Cutting, illustrations, audio levels and the cover used to be your job - now it does all of it: it drops the dead air (measured: 3 minutes of raw talking cut to 1 minute 21 seconds), matches one visual to every sentence, animates the numbers you mention, pulls official brand logos straight from the source site when you name a brand, and lists any misspelled brand or product names in your subtitles so you can confirm them, and when footage is scarce or hand-drawn animation would exceed half the runtime, pulls topic-relevant free commercial-use visuals from Pexels to keep animation within 50%. 29 checks run along the way, so no editing skills and no extra software are needed."
-version: 1.9.0
+description: "晚枫自动剪视频-Pro：把真人口播或文稿生成的数字人混剪做成有设计感的成片 + 封面（逐帧自己画、整屏排版、圆形人头、步骤条、一段话配一个画面、按语速配画面、说什么就出现什么效果、任意文稿通用、效果参数从口播句子里抽不写死、竖横版与各平台比例可选、音量自动对齐、封面换字换 logo）。**这是晚枫工作室自有账号的完整成片打法**，从选择素材来源 → 确认是否生成宽屏 → 确认文稿与语义分镜 → 准备素材 → 排画面 → 先看单张画面 → 出整条片子 → 最后检查 → 统一音量 → 写交付说明 → 做封面，一条龙，不联网找现成卡片代码、不装 Node、不起浏览器。开场先单选「我自己提供口播」或「用数字人生成口播」，等用户选完再继续，两条线都做语义 A/B 预分镜；真人始终可见，数字人 B-roll 无人像。数字人引擎内置，按阶段授权生成；素材实在不够或自绘动画将超过全片 50% 时，会从 Pexels 找主题相关的可商用素材补足，把自绘动画控制在 50% 以内。成片开头前几秒优先用实拍把开场那句口播演出来：用户给了对得上的素材就用用户的，没有就去 Pexels 找主题匹配的实拍视频（全屏铺底 + 图外注「实拍示意 · Pexels」），实在没有再用自绘。日常随手拍碎片 vlog 不在这条线里，用姊妹技能「晚枫自动剪vlog」（mograph-vlog）。触发词：数字人混剪、文稿生成视频、自动剪辑、口播加动画、口播动效、给视频贴片、加花字、加数据卡、上下左右弹卡、晚枫专用、晚枫风格、我们自己的风格剪、Pro 版、mograph-pro、做封面、换个封面、封面换皮、换 logo、产品 logo、下 logo、下载 logo、logo 素材、加配图、找配图、加截图、素材采集、出样片、先出样片、Pexels、补素材、素材不够、动画太多、动画占比、开头实拍、开场实拍、开头素材、开头空镜、Pexels 实拍、品牌 logo 自动下载、提到品牌自动挂 logo、视频里放产品 logo、字幕校对、字幕校验、检查字幕里的品牌名写没写错、SRT 校验、字幕里的错别字。"
+description_zh: "9 块钱，你拿到一条能直接发的视频和一张配好的封面。开头先让你选：自己提供口播，还是用数字人生成口播；选完再继续。以前你要自己剪、自己配图、自己调声音、自己做封面，现在它全干：先剪掉废话（实测 3 分钟原话剪成 1 分 21 秒），再一句话配一个画面、你说的数字自己会动、提到的品牌 logo 它自己去官网找官方图挂上，字幕里品牌名写错了会先列出来问你，改不改你说了算。素材不够或者动画要超过一半时，它会去 Pexels 找主题相关的免费可商用素材补上，全片动画不超过一半。开头前几秒还会先用实拍把开场那句话演出来：你给了素材就用你的，没有就用 Pexels 的实拍。29 项检查全程盯着，不用懂剪辑，也不用装软件。"
+description_en: "For 9 RMB you get one ready-to-post video plus a matching cover. First choose whether to provide your own talking-head clip or generate one with a digital presenter; nothing proceeds until you choose. Cutting, illustrations, audio levels and the cover used to be your job - now it does all of it: it drops the dead air (measured: 3 minutes of raw talking cut to 1 minute 21 seconds), matches one visual to every sentence, animates the numbers you mention, pulls official brand logos straight from the source site when you name a brand, and lists any misspelled brand or product names in your subtitles so you can confirm them, and when footage is scarce or hand-drawn animation would exceed half the runtime, pulls topic-relevant free commercial-use visuals from Pexels to keep animation within 50%. It opens the first few seconds with real stock footage that matches the opening line - user-supplied footage first, then Pexels, then hand-drawn. 29 checks run along the way, so no editing skills and no extra software are needed."
+version: 1.10.0
 agent_created: true
 author: 晚枫工作室
 license: MIT-0
@@ -90,7 +90,7 @@ metadata:
 | 画幅 | 排版前问一次「仅竖版 / 横竖双版 / 仅宽屏」，已明确不重问 | §10 |
 | Step 0 | 语义删减授权（原始口播才走；未经授权不删减） | §2 |
 | Step A | 定版式与设计令牌，按画幅写 `CANVAS` | §3 |
-| Step A2 | 配图采集 + 品牌名自动取官方 logo + Pexels 补素材（动画 ≤50%，W29） | §4 / `visual-assets.md` §10 |
+| Step A2 | 配图采集 + 品牌名自动取官方 logo + Pexels 补素材（动画 ≤50%，W29）＋ 开头实拍钩子（用户素材优先，无则 Pexels 实拍，§11） | §4 / `visual-assets.md` §10 §11 |
 | Step A3 | 字幕校订（有 SRT 才做；错处先列给用户确认） | `subtitle-check.md` |
 | Step B | 手写场景表 + 逐句语义→效果；登记 `visual-ratio.json` 并跑 `check_visual_ratio.py`（W29） | §5 / §9 |
 | Step C | 静帧复核（逐张读图）+ **draft 8 秒样片** | §6 |
@@ -111,7 +111,7 @@ metadata:
 | 入口 / 数字人 | 先执行本文开场第一问；选 A 只读 `execution-flow.md` §1 的自带口播规则，选 B 才读数字人后续问答 + `digital-human.md` / `digital-setup.md` |
 | Step 0 | §2 + `cut-rules.md` / `cut-feature.md` |
 | Step A / 画幅 | §3 §10 + `wanfeng-path.md` §3 §4 + `aspect-ratio.md` §4 |
-| Step A2 | §4 + `visual-assets.md`（Pexels 补素材与占比 → §10）+ `brand-logo.md` |
+| Step A2 | §4 + `visual-assets.md`（Pexels 补素材与占比 → §10；开头实拍钩子 → §11）+ `brand-logo.md` |
 | Step A3 | `subtitle-check.md` |
 | Step B / 动效 | §5 §9 + `wanfeng-path.md` §5 §6 + `semantic-to-effect.md` |
 | Step C / D | §6 §7 + `render-profiles.md` + `wanfeng-path.md` §8 |
@@ -123,7 +123,7 @@ metadata:
 
 ---
 
-## 五、15 条铁律（W1–W29 合并速查 + 封面双比例，完整版见 `wanfeng-path.md` §11）
+## 五、16 条铁律（W1–W29 合并速查 + 封面双比例 + 开头实拍钩子，完整版见 `wanfeng-path.md` §11）
 
 | # | 铁律（合并了哪些 W） | 违反后果 |
 |---|---|---|
@@ -142,6 +142,7 @@ metadata:
 | ⑬ | **字幕里的品牌名 / 专业名词写法先列给用户确认再改**；用户说故意的就照原样上屏，一个字不许擅改（W28） | 品牌名写错直接上屏 = 事实错误；擅自改用户故意的口误也是越权 |
 | ⑭ | **B 站横封面一张图通吃 4:3 与 16:9**：先实测裁切窗口（4:3 满高裁宽，40 期实测**左对齐 x0..1440**，居中 x240..1680 兜底），内容收进交集安全带（1920×1080 上 x280..1400）、**禁止双栏铺满**，两种裁切模拟 + 360×203 缩略图逐张读图（`wanfeng-cover.md` §6） | 右栏被 4:3 裁掉半边，用户在创作者后台才发现 |
 | ⑮ | **素材不足或自绘动画占比将超 50% 时必须从 Pexels 补主题素材**：按成片时长统计画面主体为自绘动画的场次，占比 ≤50%；Pexels 素材按 Pexels License 登记 URL / 作者 / 下载日期，只做氛围 / 空镜 / B-roll，不冒充界面或数据证据；找不到先问用户（W29） | 全片变成自绘动画卡堆砌、素材不足硬凑动画，超过上限返工 |
+| ⑯ | **开头前几秒用实拍钩子**：开场讲的是场景 / 动作 / 概念时，优先用**用户提供的素材**；用户没有 → 从 Pexels 找语义匹配的实拍视频（全屏铺底 + 慢推 + 压暗托字 + 图外注「实拍示意 · Pexels」）；Pexels 也找不到 → 回自绘并记 `fallback`。实拍只做示意，不冒充界面或数据证据（W29 延伸，`visual-assets.md` §11） | 开头拿自绘卡硬顶、观众 3 秒划走；或用户明明给了素材还去网上找；或拿不相关的实拍硬凑 |
 
 ---
 
@@ -160,7 +161,7 @@ metadata:
     └── 横版视频/                 # 确认宽屏才建
 ```
 
-**交付时必带四句话**：时间戳是实测还是估算 / 画幅档位与成片分辨率 / 封面用哪套 CONFIG / 配图是用户给的·网上找的·Pexels 补的·动画兜底的，并写明自绘动画占比（须 ≤50%）；原始口播还要说明是否删减。工程目录深处的 MP4 一律留档不发布。
+**交付时必带四句话**：时间戳是实测还是估算 / 画幅档位与成片分辨率 / 封面用哪套 CONFIG / 配图是用户给的·网上找的·Pexels 补的·动画兜底的（含开头实拍来源：用户提供 / Pexels 实拍示意 / 自绘），并写明自绘动画占比（须 ≤50%）；原始口播还要说明是否删减。工程目录深处的 MP4 一律留档不发布。
 完整目录、发布包整理话术、8 条已知限制见 `execution-flow.md` §12–§13。
 
 **交付前隐私闸**：口播稿、配图、封面文字里不得出现工作区个人隐私区（个人档案 / 金融记录 / 移民材料 / 求职简历）的内容，也不得出现本地绝对路径；素材只取工作区的对外目录（内容更新 / 商单投放），不碰个人隐私目录。违反这条的成片一旦发布就不可撤回。
