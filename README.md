@@ -81,7 +81,7 @@ git clone https://atomgit.com/CoderWanFeng1/wanfeng-skills.git
 | [ai-style-video](skills/ai-style-video/) | 晚枫AI动画：一句话生成 MG 短视频，8 风格 × 6 画幅 × 3 配音档，全程零付费 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-ai-style-video) |
 | [wanfeng-ai-model](skills/wanfeng-ai-model/) | 晚枫模特换装：模特图 + 服装图 → 分步确认参数，自动换装、生成卡点音乐、合成 9:16 短片并逐帧质检（生成前确认积分） |
 | [mograph](skills/mograph/) | 晚枫自动剪视频：给真人口播视频按讲话内容定时弹出字卡 / 数据 / 图表并渲染成片 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-mograph) |
-| [mograph-pro（旗舰开源版）](skills/mograph-pro/) | 开头先选「我自己提供口播 / 用数字人生成口播」，选完再走对应成片流程：语义分镜、逐帧动效、宽屏可选、品牌 logo 自动采集、响度归一、封面换皮；素材不够或自绘动画将超 50% 时去 Pexels 补主题相关可商用素材，动画占比实测 ≤50%；源码、文档、引擎全部开源（MIT-0） |
+| [mograph-pro（旗舰开源版）](skills/mograph-pro/) | 开头先选「我自己提供口播 / 用数字人生成口播」，选完再走对应成片流程：语义分镜、逐帧动效、宽屏可选、品牌 logo 自动采集、响度归一、封面换皮；素材不够或自绘动画将超 50% 时去 Pexels 补主题相关可商用素材，动画占比实测 ≤50%；开头前几秒先用实拍素材钩住观众（用户素材优先 → Pexels 实拍 → 自绘兜底）；源码、文档、引擎全部开源（MIT-0） |
 | [mograph-vlog（晚枫自动剪vlog）](skills/mograph-vlog/) | 日常碎片 vlog：只给随手拍的视频 / 照片目录，AI 看素材、选形式、写第一人称旁白、排转场与动效，先出几秒样片再成片；不需要口播、稿子或数字人 |
 | [wanfeng-digital-human](skills/wanfeng-digital-human/) | 数字人两条路：4–10 秒短片零成本（只扣软件积分）；或用 MiniMax H3 / 千问AI平台 HappyWan 生成长视频（可选 4K/HDR），文稿 / 自有录音驱动口型、画质档位按秒计费 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-digital-human) |
 | [wanfeng-digital-human-pro](skills/wanfeng-digital-human-pro/) | **⚠️ 已停止更新（归档维护，末版 v4.1.0）**，日常做数字人用上面的 `wanfeng-digital-human`。开源 Pro：一次对接八家平台（可灵 / Vidu / HeyGen / D-ID / 百炼万相 / 火山 / MiniMax / ComfyUI）直接调官方 API 出数字人，本地先体检素材与报价，不单独售卖（第三方平台费用另计） |
