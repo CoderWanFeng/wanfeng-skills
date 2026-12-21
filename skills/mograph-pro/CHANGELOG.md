@@ -5,6 +5,24 @@
 
 ---
 
+## v1.9.0 · 2026-12-21
+
+**素材实在不够或自绘动画将超全片 50% 时，自动去 Pexels 找主题相关的可商用素材补上，把动画占比控制在 ≤50%。**
+
+| 变化 | 是什么 | 入口 |
+|---|---|---|
+| **W29 动画占比 ≤50%** ⭐ | 自绘动画按成片时长统计（画面主体为自绘动画的场次），占比不能超过 50%；实在没有素材或占比将超限时，去 https://www.pexels.com/ 找主题相关的图片 / 视频补进原本要自绘动画的场次 | `wanfeng-path.md` §11、`SKILL.md` §五 ⑮ |
+| **Pexels 补素材规范** ⭐ | 搜索模板（`/search/<英文关键词>/` 与 `/search/videos/<英文关键词>/`）、落盘 `assets/pexels/`、按 `Pexels License` 登记页面 URL / 作者 / 下载日期到 `assets/asset-manifest.json`；只做氛围 / 空镜 / B-roll，不能冒充产品界面、操作步骤或数据证据（W13/W14 不放松）；找不到合适素材就停下问用户 | `references/visual-assets.md` §10 |
+| **占比校验脚本** ⭐ | `scripts/check_visual_ratio.py`（纯标准库）：读 `assets/visual-ratio.json`（`total_duration` + 每场 `start/end/kind`，`kind` 只有 `material` / `animation`），校验时间轴合法、计算自绘动画占比；退出码 0 达标 / 2 参数或账本非法 / 3 超过上限并给出至少需要替换的秒数 | `scripts/check_visual_ratio.py` |
+| **闸门与检查同步** | 进 Step C 前新增第四道闸「自绘动画占比实测 ≤50%」；Step A2 / Step B、阶段检查清单、动画优先支线（阶段①纯动画 Demo 例外、阶段②正式成片适用）、交付四句话、README 同步；顺带修正 stage-checklist / README 里 W 规则数量漂移（W1–W27 / 12 条铁律 → W1–W29 / 15 条铁律） | `SKILL.md`、`execution-flow.md`、`stage-checklist.md`、`animation-first.md`、`README.md` |
+| **打包器** | `VERSION_REQUIRED` 同步 1.9.0；W 连续性校验改为 W1–W29；新增 W29 契约守卫（`visual-assets.md` 必须含 Pexels 地址、50%、Pexels License、脚本名，`scripts/check_visual_ratio.py` 必须在分发包内） | `.build/package-mograph-pro.py` |
+
+**为什么改**：没有素材时全靠自绘动画兜底，容易把整条片子做成「动画卡堆砌」、和主题真实素材脱节。给出一个明确的 50% 硬上限：素材不足或动画将超限时，从 Pexels 补主题相关的免费可商用素材，既保画面真实感，也把版权与证据边界写清楚（Pexels 素材不冒充界面或数据证据）。
+
+**怎么验**：`check_visual_ratio.py` 正例（占比 ≤50%）退出 0、反例（>50%）退出 3 并给出需替换秒数、非法账本退出 2；打包器 `--check-only` 全部通过；重新生成 `dist/mograph-pro.zip` 并干净重装本机校验逐字节一致。真实视频里「Pexels 找素材 → 补进场景表 → 占比达标」的端到端效果待用户实跑验收。
+
+---
+
 ## v1.8.1 · 2026-12-20
 
 **开头先单选口播来源，选完再继续。**

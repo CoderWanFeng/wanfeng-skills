@@ -1,5 +1,6 @@
 # 晚枫自动剪视频-Pro（mograph-pro）
 
+> **v1.9.0：素材不够或动画太多时，自动去 Pexels 找主题相关的免费可商用素材补上** —— 自绘动画按成片时长实测不能超过 50%，超了就从 https://www.pexels.com/ 补图片 / 视频到原本要自绘动画的场次（登记来源与 Pexels License；只配氛围 / 空镜，不冒充界面或数据证据）。
 > **v1.8.1：开头先选口播来源** —— 「我自己提供口播」或「用数字人生成口播」，选完再继续；不会一上来就要稿子、问画幅或选生成平台。
 > **v1.8.0：字幕里的品牌名写错了会先列出来问你，改不改你说了算**（大小写 / 空格 / 连字符 / 常见错拼都查得出来，你说故意的就照原样上屏）。
 > **v1.7.0：主线瘦身 74% + 新增 draft/final 两档渲染** —— SKILL.md 从 50KB 压到 13KB（细节按需加载），改版式先出 8 秒样片，实测 3.9 秒出片，不再每次等全片。
@@ -33,6 +34,7 @@
 | 封面 | 无 | 有（**固定底图换字换 logo，人像完全不动**，自动检查三处；文案按视频号缩略图适配：更粗、更靠下） |
 | **视频里的品牌 logo** | 无 | 有（**口播提到 GLM / MiniMax / WorkBuddy… 就自动取官方 logo 并上屏**；自动去白底裁留白、自动登记来源；取不准就退纯文字，**不拿近似 logo 硬凑**） |
 | **字幕里的品牌名 / 专业名词** | 无 | 有（有 SRT 时先校一遍：`chatgpt` → `ChatGPT`、`Langchain` → `LangChain`、`nodejs` → `Node.js`；**错处逐条问你，你说故意的就照原样上屏，一个字不改**） |
+| **素材不足 / 动画占比 ≤50%** | 无 | 有（素材实在不够或自绘动画将超全片 50% 时，自动去 **Pexels** 找主题相关的图片 / 视频补进原本要自绘动画的场次，按成片时长实测占比 ≤50%，见 `visual-assets.md` §10） |
 | 小绿书 / 小红书贴图 | 无 | 有（发布包整理时问一次，3:4 竖版 1080×1440，1 张主封面 + 3–4 张内页，深墨绿终端工作台风，`xiaolvshu.md`） |
 | 交付说明 | 简版 | 八节交付说明（写清「本轮改了什么」「哪些勿改」） |
 
@@ -51,7 +53,7 @@
 预分镜 语义 A/B     → 内容与素材需求（估时不能当最终时间）
 数字人 素材准备    → plan → 配音试听 → 第一段出镜样段 → 补齐 → 完整时间轴
 A   定版式与令牌    → mograph-task 工程骨架
-A2  配图素材采集    → 截图 / 配图 / 红框标注 + 来源登记表
+A2  配图素材采集    → 截图 / 配图 / 红框标注 + 来源登记表 + 素材不足时 Pexels 补主题素材（动画 ≤50%）
 A2-2 品牌 logo 采集 → 口播提到品牌名 → 自动取官方 logo 并上屏
 A3  字幕校订        → 有 SRT 才做：品牌名 / 专业名词写法逐条问用户
 B   切场景表        → build_scenes()，逐句对齐 SRT
@@ -68,7 +70,7 @@ I   小绿书贴图      → 发布包整理时问一次；要则出 3:4 竖版�
 
 1. **设计令牌与版式库**（`references/wanfeng-path.md` §4–§5）：配色、字幕条、卡片圆角、胶囊配对铁律、
    `fs` 全屏分层坐标、圆形人头位置半径、步骤条、截图面板与红框规格 —— **每一行都是四轮用户反馈收敛出来的**，不是审美玄学。
-2. **27 条硬规则（W1–W27）**：`SKILL.md` 只留 12 条合并速查，完整版（含「违反的后果」）在 `references/wanfeng-path.md` §11，按阶段怎么勾看 `references/stage-checklist.md`。其中 **W24「说什么出什么」是面向任意文稿 / 使用者的通用引擎**（映射表 + 效果基元库 + 指令通道 + 逐句对照表，见 `references/semantic-to-effect.md`）；**W25「宽屏选择」**（排版前一次选定；横屏独立排版和验收，见 `references/aspect-ratio.md`）；**W26「视频内品牌 logo」**（提到才上、三关准确、每片 ≤3 次，见 `references/brand-logo.md`）；**W27「S 倍画布收尾用区域平均」**（禁 PIL LANCZOS，全片快 3 倍）。22 条踩坑清单逐条附解法
+2. **29 条硬规则（W1–W29）**：`SKILL.md` 只留 15 条合并速查，完整版（含「违反的后果」）在 `references/wanfeng-path.md` §11，按阶段怎么勾看 `references/stage-checklist.md`。其中 **W24「说什么出什么」是面向任意文稿 / 使用者的通用引擎**（映射表 + 效果基元库 + 指令通道 + 逐句对照表，见 `references/semantic-to-effect.md`）；**W25「宽屏选择」**（排版前一次选定；横屏独立排版和验收，见 `references/aspect-ratio.md`）；**W26「视频内品牌 logo」**（提到才上、三关准确、每片 ≤3 次，见 `references/brand-logo.md`）；**W27「S 倍画布收尾用区域平均」**（禁 PIL LANCZOS，全片快 3 倍）；**W28「字幕校订」**（品牌名写法先列给用户确认，见 `references/subtitle-check.md`）；**W29「Pexels 补素材 / 动画占比 ≤50%」**（素材不足或自绘动画将超 50% 时从 Pexels 找主题相关可商用素材，按成片时长实测占比 ≤50%，见 `references/visual-assets.md` §10）。22 条踩坑清单逐条附解法
    （基线锚点、胶囊同明度、语速只改一半、`✓` 字形缺失、投影盖字、椅子渗进墙面、宽光带盖正文、翻牌器重影、横版拉伸竖版帧……）。
 3. **实证数据底账**：71 号原片的 30 块全表（含时长与 ASR 原文）、发布版保留的 25 句对照、
    删除量构成、阈值检验 —— 规则为什么这么定，写在数据里，不靠「经验」二字糊弄。
@@ -172,6 +174,10 @@ python3 scripts/brand_logo.py \
   --out "<选题>/mograph-task/assets/logos/GLM.png" \
   --manifest "<选题>/mograph-task/assets/asset-manifest.json"
 # 取不到官方源会退成纯文字品牌名，不会拿近似 logo 硬凑
+
+# ⑥ 自绘动画占比检查（W29，纯标准库）
+python3 scripts/check_visual_ratio.py --ledger "<选题>/mograph-task/assets/visual-ratio.json"
+# 占比 ≤50% 退出 0；>50% 退出 3 并给出至少需要替换多少秒（优先从 Pexels 补主题素材）
 ```
 
 ---
@@ -196,7 +202,7 @@ python3 scripts/digital_human.py --root <工作区> --script 标记稿.txt --job
 
 分发包将深目录引擎压为 `engine.tar.gz`，初始化时校验哈希、安全展开到工作区；只补缺失，不覆盖已有稿件、配置与结果。
 
-## 六、七条可以单独跑的能力
+## 六、九条可以单独跑的能力
 
 不必做整条片，只要其中一件事：
 
@@ -208,6 +214,7 @@ python3 scripts/digital_human.py --root <工作区> --script 标记稿.txt --job
 | **封面换皮** | `references/wanfeng-cover.md` | 托管解释器 + cv2，秒级出图；logo 本地没有就 `scripts/get_logo.py` 自己上网取 |
 | **视频里的品牌 logo** | `references/brand-logo.md` | 只需文稿 / SRT；扫出提到的品牌 → 自动取官方 logo → 上屏；取不准就退纯文字 |
 | **场景骨架** | `scripts/make_scene_plan.py` | 纯标准库，秒出，离线可跑 |
+| **自绘动画占比检查（W29）** | `scripts/check_visual_ratio.py` + `references/visual-assets.md` §10 | 纯标准库；读 `assets/visual-ratio.json`，按成片时长算自绘动画占比，>50% 退出码 3 并给出需替换秒数；素材不足就从 Pexels 补主题素材 |
 | **动画优先两阶段** | `references/animation-first.md` | 成片 + 现成 SRT 即可，无需重新识别；先纯动画 Demo 确认，再叠真人层出成片 |
 | **小绿书 / 小红书贴图** | `references/xiaolvshu.md` | 发布包整理时问一次再决定；3:4 竖版 1080×1440，1 张主封面 + 3–4 张内页，模板 `templates/xiaolvshu.example.py` |
 
@@ -224,7 +231,7 @@ python3 scripts/digital_human.py --root <工作区> --script 标记稿.txt --job
 | 改语速后音画错位 | 只改了音频没改画面时间轴 | 底片预处理 + `map_t()` 映射，两边都要改（W3） |
 | 胶囊看得见框看不见字 | 前景色与底色同明度 | 见 §5.7 四种合法配对，改 pill 前先看 fg 和 bg 是不是同一亮度带 |
 | 配图跟口播对不上 | 图上不是那句在讲的东西 | 查 `asset-manifest.json` 的 `shows` / `proves`，写不出 `proves` 的图换掉 |
-| 找不到图 | 小众工具没公开截图 | 退自动效卡 / 自绘示意图，**绝不拿「看起来相关」的图硬凑** |
+| 找不到图 | 小众工具没公开截图 | 先按 W29 去 Pexels（https://www.pexels.com/）找主题相关的免费可商用图片 / 视频补上并登记来源，仍不够才退自动效卡 / 自绘示意图；全片自绘动画占比实测 ≤50%，找不到先问你，**绝不拿「看起来相关」的图硬凑** |
 | 封面改完字压到头发 | 没跑三闸自检 | 净空闸 ≥ 30px，投影收在发顶之上 |
 | 封面 logo 本地没有 / 不合适 | 本地素材里没有那个产品的标识 | 它会自己从官方源下载（`scripts/get_logo.py`）；拿不准准不准就问你，**宁可用纯文字也不用近似 logo** |
 | 提到了品牌但画面上没 logo | 品牌名没加引号、扫描扫不出来 | 用 `scripts/brand_scan.py --add "品牌名"` 手工补；或直接说「把 XX 的 logo 放上去」，它会按官网取件 |

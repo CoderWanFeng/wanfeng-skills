@@ -10,7 +10,7 @@
 | 口播来源首问 / 数字人生成方式 | §1（先选择再继续） | 选 B 才读 `digital-human.md` / `digital-setup.md` |
 | Step 0 删减授权 | §2 | `cut-rules.md` / `cut-feature.md` |
 | Step A 版式与设计令牌 | §3 | `wanfeng-path.md` §3 §4、`aspect-ratio.md` §4 |
-| Step A2 配图 / 品牌 logo | §4 | `visual-assets.md` / `brand-logo.md` |
+| Step A2 配图 / 品牌 logo / Pexels 补素材 | §4 | `visual-assets.md`（§10）/ `brand-logo.md` |
 | Step A3 字幕校订（有 SRT 才做） | §4.5 | `subtitle-check.md` |
 | Step B 场景表 / 语义→效果 | §5 | `wanfeng-path.md` §5 §6、`semantic-to-effect.md` |
 | Step C 静帧复核 / 样片 | §6 | `render-profiles.md`（draft 档） |
@@ -137,6 +137,8 @@ python3 scripts/cut_plan.py --video raw.MOV --out plan.json --apply base.mov
 
 规范见 [`visual-assets.md`](visual-assets.md)。三条硬判据（图上出现的东西必须正是那句口播在讲的 / 图上不可见的内容不能当证据 / 文件名与 OCR 命中都不等于证据成立）落到 W13–W15。
 
+**素材不足 / 动画将超 50% → 从 Pexels 补主题素材（W29）**：实在没有素材，或自绘动画时长占比将超过 50% 时，去 https://www.pexels.com/ 找与主题相关的免费可商用图片 / 视频，补进原本要自绘动画的场次；落盘 `assets/pexels/`，按 `Pexels License` 登记页面 URL / 作者 / 下载日期到 `asset-manifest.json`。Pexels 素材只做氛围 / 空镜 / B-roll，不能冒充产品界面、操作步骤或数据证据（W13/W14 不放松）；找不到合适素材就停下问用户，不默认超标。完整口径见 [`visual-assets.md`](visual-assets.md) §10。
+
 **A2-2 · 品牌 Logo 自动采集（口播提到品牌名 → 自动挂官方 logo）**
 
 口播点名了品牌（GLM / MiniMax / WorkBuddy / Hy4-Flash…），就自动取该品牌的**官方 logo** 用进成片，用户不用自己找图：
@@ -192,6 +194,8 @@ python3 scripts/make_scene_plan.py --script 口播稿.md --srt 字幕.srt --stdo
 骨架只给「时间区间 + 建议版式 + 该段口播原文」。**正式渲染前必须按 `wanfeng-path.md` §5 / §6 手写每一场的 layers 与文案** —— 这一步交给审美，不交给正则。
 **同时按 §9 / `semantic-to-effect.md` 给每句可视觉化表达配一个真动的效果基元**（W24）：语义判断交给 Agent，效果从基元库查、参数从那句话抽，不靠关键词正则、不写死数值。
 
+**场景表定稿后登记画面主体占比（W29）**：把每场按成片时长与画面主体登记进 `assets/visual-ratio.json`（`kind` 只有 `material` / `animation` 两类），跑 `python3 scripts/check_visual_ratio.py --ledger <assets>/visual-ratio.json`；超过 50% 就先回 Step A2 从 Pexels 补主题素材并调整场次，达标才进 Step C。
+
 ---
 
 ## 6 Step C · 静帧复核（秒级）
@@ -212,7 +216,7 @@ QC 帧默认写 `qc_dir()`（`/tmp/mg-qc/<工程名>/`，见 `scripts/render_pro
 见 [`wanfeng-path.md`](wanfeng-path.md) §8（渲染与交付）。**D 步渲完先 `ffprobe` 验时长再谈内容**（W9）—— 后台任务会被会话回收打断，ffmpeg 边写边封装，进程被杀会产出「moov 缺失」的废片。
 E 步**逐张读图**（W5），F 步两遍法 loudnorm 出 `-14.4 LUFS / TP -1.0` 的发布版，母版留档（W6）。
 
-**默认先 draft 再 final**（[`render-profiles.md`](render-profiles.md)）：draft 只出 5–10 秒样片，确认版式与动效后才跑 final 全片。C 步之前不许进 D 步。
+**默认先 draft 再 final**（[`render-profiles.md`](render-profiles.md)）：draft 只出 5–10 秒样片，确认版式与动效后才跑 final 全片。进 C 前自绘动画占比已实测 ≤50%（W29）。C 步之前不许进 D 步。
 
 ---
 
@@ -329,7 +333,7 @@ ffmpeg 是系统依赖；**真人线不调用付费生成 API**。数字人线�
 
 **发布包整理时问一次**：要不要顺手做一套「小绿书 / 小红书」贴图（公众号图片消息，3:4 竖版 1080×1440，1 张主封面 + 3-4 张内页）？用户要就按 [`xiaolvshu.md`](xiaolvshu.md) 生成，不要擅自跳过问询直接做。
 
-交付时必带四句话：**时间戳是实测还是估算**、**本片画幅档位（默认竖版通用 9:16 还是选了横版/平台）及成片分辨率**、**封面用的哪套 CONFIG**、**配图是用户给的 / 网上找的 / 动画兜底的**；原始口播还要说明是否执行了删减。
+交付时必带四句话：**时间戳是实测还是估算**、**本片画幅档位（默认竖版通用 9:16 还是选了横版/平台）及成片分辨率**、**封面用的哪套 CONFIG**、**配图是用户给的 / 网上找的 / Pexels 补的 / 动画兜底的**，并写明自绘动画占比（须 ≤50%）；原始口播还要说明是否执行了删减。
 工程目录（如 `05-真人口播/动画Demo/输出/`）里的 MP4 一律**留档，不要发布**；封面脚本的输出路径随发布包位置同步上移，避免重跑又在深处生成一份。
 
 ---
@@ -340,7 +344,7 @@ ffmpeg 是系统依赖；**真人线不调用付费生成 API**。数字人线�
 2. **绑死中文字体** —— Hiragino Sans GB 是 macOS 自带。换到没装这个字体的机器要手工换字体并重跑静帧。
 3. **封面底图里是晚枫本人的形象** —— 换封面是「在人像不变的前提下换字换 logo」。要做自己的账号人像，需要另配底图并重算配准值（DX/DY、两行 cx/cy/size、ICON 坐标），见 `wanfeng-cover.md` §1.1。
 4. **真人分支不重新配音；两线不做复杂多轨剪辑** —— 数字人按确认稿生成连续配音。
-5. **配图靠自己找，不保证有** —— 小众工具往往没有公开截图。找不到就退自动效卡，但**配图与口播对不上就是事故**，宁可少配几张。
+5. **配图靠自己找，不保证有** —— 小众工具往往没有公开截图。实在没素材或自绘动画将超 50% 时，先去 Pexels 找主题相关的可商用图片 / 视频补足（W29）；仍不够才退自动效卡，且全片自绘动画占比 ≤50%，找不到合适素材先问用户。但**配图与口播对不上就是事故**，宁可少配几张。
 6. **真人分支不调用付费接口**；数字人生成可能付费，积分画面 + MiniMax 配音也有独立语音费。自托管 H3 固定画幅等限制见数字人参考；真实人脸、口型及云端效果待用户实跑。
 7. **横竖是两种构图，不能一个文件通吃** —— 默认竖版通发国内；横版要单独重排版出片（不是裁竖版），比例切换后所有圆头坐标 / 安全区都要重新静帧复核。各平台规格会调整，发布前以官方当期说明为准。
 8. **logo 能自己上网取，但取不准就不露** —— 本地没有合适的 logo 时可以联网下载（`scripts/get_logo.py`）；**口播里提到的品牌也会自动取官方 logo**（`scripts/brand_logo.py` + `brand-logo.md`）。但官方源都拿不到、或拿不准是不是官方当期标识时，会退成「纯文字提产品名」，**不会拿近似 logo 硬凑**。

@@ -58,7 +58,7 @@ Step 0 · 确定文稿             → 真人先问删减；数字人无稿先�
 预分镜 · 按语义定 A/B         → 内容与素材需求，估时不当最终时间
 数字人 · 准备完整素材         → plan → broll 配音试听 → digital 样段再补齐 → merge 回填
 Step A · 定版式与设计令牌     → 抄 §3 §4，建 mograph-task 工程；按画幅写 CANVAS，坐标参数化（aspect-ratio.md §4）
-Step A2 · 配图素材采集          → 按主题找图/截图/做标注，登记来源 → §2.3
+Step A2 · 配图素材采集          → 按主题找图/截图/做标注 + 素材不足或动画将超 50% 时 Pexels 补主题素材，登记来源 → §2.3
 Step A2-2 · 品牌 logo 自动采集  → 口播提到品牌名 → 自动取官方 logo 并上屏 → §2.4
 Step B · 切场景表             → 按 §5 写 build_scenes()，逐句对齐 SRT
 Step C · 静帧复核（秒级）      → 出 PNG 读图，改到干净再往下
@@ -186,8 +186,10 @@ python3 scripts/cut_plan.py --video raw.MOV --out plan.json --apply base.mov
 **三条硬判据**（详见规范 §4，落到 W13）：图上出现的东西，必须正是那一句口播在讲的东西；
 图上不可见的内容不能当证据；文件名、OCR 命中、目录里的现成文件都不等于证据成立。
 
-**兜底**：真人找不到图 → 改成 `overlay` 文字卡/数字卡；数字人 B 段找不到图 → 实现全屏自绘说明 layers，不画人头，不能把占位底片当成品。
+**兜底**：真人找不到图 → 先用 Pexels 补主题素材（W29），仍不够改成 `overlay` 文字卡/数字卡；数字人 B 段找不到图 → 同样先补 Pexels 素材，再实现全屏自绘说明 layers，不画人头，不能把占位底片当成品。
 **绝不拿"看起来相关"的图硬凑**（71 号成片的截图全是对得上的，不能靠这条路补）。
+
+**动画占比 ≤50%（W29）**：实在没有素材，或自绘动画时长占比将超过 50% 时，去 https://www.pexels.com/ 找主题相关的可商用图片 / 视频，补进原本要自绘动画的场次（落 `assets/pexels/`，按 `Pexels License` 登记 URL / 作者 / 下载日期）；Pexels 素材只做氛围 / 空镜 / B-roll，不能冒充操作或数据证据（W13 不放松）。场景表定稿后把每场画面主体登记进 `assets/visual-ratio.json` 并跑 `scripts/check_visual_ratio.py`，占比 >50% 先补素材再往下走。完整口径见 `visual-assets.md` §10。
 
 ### 2.4 Step A2-2 · 品牌 Logo 自动采集（口播提到品牌名 → 自动挂官方 logo）
 
@@ -672,9 +674,9 @@ ffmpeg -i 母版.mp4 -af "loudnorm=I=-14:TP=-1.0:LRA=11:linear=true:measured_I=.
 
 ---
 
-## 11. 硬规则（W1–W28）
+## 11. 硬规则（W1–W29）
 
-> **这 28 条不许违反。** 违反的后果都写在右列里 —— 绝大多数是「白跑一遍」或「账号调性漂移」。
+> **这 29 条不许违反。** 违反的后果都写在右列里 —— 绝大多数是「白跑一遍」或「账号调性漂移」。
 > 其中 **W24「说什么出什么」是主线通用能力，面向任意文稿 / 任意使用者**，方法见 [`semantic-to-effect.md`](semantic-to-effect.md)；
 > **W25「宽屏选择」**，未指定画幅先问一次；选宽屏后按专项制作，见 [`aspect-ratio.md`](aspect-ratio.md)。
 
@@ -708,4 +710,5 @@ ffmpeg -i 母版.mp4 -af "loudnorm=I=-14:TP=-1.0:LRA=11:linear=true:measured_I=.
 | **W26** | **视频内品牌 logo 只在口播真的点名该品牌时出现**，且三关全过：① 是这个品牌 ② 官方源 ③ 同一版本（[`brand-logo.md`](brand-logo.md) §3）；取不到官方源就退成纯文字，**不许拿近似 logo 硬凑**；每片上屏 ≤3 次，不得遮挡圆形人头与正文（W22） | 挂错 logo = 事实错误，比不好看严重得多；logo 刷屏抢走主效果 |
 | **W27** | **S 倍画布收尾必须用区域平均缩放**（`cv2.INTER_AREA`，无 cv2 时用 PIL `BOX`），**不许用 PIL `LANCZOS`**：S=2 时 LANCZOS 占单帧 79% 时间，换区域平均全片快 3 倍以上，PSNR 45dB 肉眼无差。见 §3.2 | 每条 S=2 的片子白等 2–3 分钟，还误以为「Pillow 渲染就是这么慢」 |
 | **W28** | **有 SRT 时先做字幕校订再切场景表**：品牌名与专业名词的写法（大小写 / 空格 / 连字符 / 常见错拼）逐条列给用户确认，**用户说「故意的」就照原样上屏，一个字不许改**；只查写法不查事实真伪（[`subtitle-check.md`](subtitle-check.md)） | 品牌名写错直接上屏 = 事实错误，比挂错 logo 还刺眼；擅自改用户故意为之的口误同样是越权 |
+| **W29** | **素材实在不足，或自绘动画时长占比将超过 50% 时，必须从 Pexels（https://www.pexels.com/）找主题相关的可商用素材补足，把自绘动画占比控制在 ≤50%**：按成片时长统计画面主体为自绘动画的场次，登记 `assets/visual-ratio.json` 并用 `scripts/check_visual_ratio.py` 实测；Pexels 素材按 `Pexels License` 登记 URL / 作者 / 下载日期，只做氛围 / 空镜 / B-roll，不能冒充界面或数据证据；找不到合适素材就先问用户，不默认超标（[`visual-assets.md`](visual-assets.md) §10） | 全片变成自绘动画卡堆砌、与主题素材脱节；素材不足硬凑动画，超出上限返工 |
 
