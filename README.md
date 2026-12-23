@@ -5,7 +5,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-CoderWanFeng%2Fwanfeng--skills-blue?logo=github)](https://github.com/CoderWanFeng/wanfeng-skills)
 [![AtomGit](https://img.shields.io/badge/AtomGit-CoderWanFeng1%2Fwanfeng--skills-orange?logo=git)](https://atomgit.com/CoderWanFeng1/wanfeng-skills)
 [![skills.sh](https://img.shields.io/badge/skills.sh-Install%20Skills-black?logo=vercel)](https://www.skills.sh/coderwanfeng/wanfeng-skills)
-[![skills.sh installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FCoderWanFeng%2Fwanfeng-skills%2Fmain%2Fdocs%2Fskills-stats.json&query=%24.total&label=skills.sh%20installs&color=black&logo=vercel&cacheSeconds=3600)](https://www.skills.sh/coderwanfeng/wanfeng-skills)
+[![skills.sh installs](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FCoderWanFeng%2Fwanfeng-skills%2Fmain%2Fdocs%2Fskills-stats.json&query=%24.total&label=skills.sh%20installs&color=black&logo=vercel&cacheSeconds=1800)](https://www.skills.sh/coderwanfeng/wanfeng-skills)
 
 ---
 
