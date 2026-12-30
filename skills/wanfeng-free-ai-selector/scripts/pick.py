@@ -73,7 +73,7 @@ WAY_ALIASES = {
     "4": ["不限", "随便", "好用就行", "付费也行", "你看着办", "any", "都行"],
 }
 
-DATA_DATE = "2026-12-20"
+DATA_DATE = "2026-12-31"
 MAX_RECHECK_DAYS = 30
 ELIGIBILITY_TAGS = {"开源资格", "Qoder付费", "美国试用"}
 EXCLUDE_LIFE = {"已下线（不推）"}

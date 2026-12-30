@@ -31,7 +31,7 @@ from pathlib import Path
 LEVELS = ("返佣", "文章", "视频", "官方")
 PACK_NAME = "resource-pack.md"
 PACK_VERSION = "1.4.0"
-RESOURCE_DATE = "2026-12-20"
+RESOURCE_DATE = "2026-12-31"
 DISCLOSE_LINE = "这条是晚枫的推广链接，你点不点价格都一样"
 BACKUP_HEADING = "备查（不输出）"
 META_FIELDS = ("主键", "别名", "复核", "src")

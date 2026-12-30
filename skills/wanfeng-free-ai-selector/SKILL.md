@@ -152,4 +152,4 @@ wanfeng-free-ai-selector/
 >
 > **资料库与 catalog 完全解耦**：`resource-pack.md` 存四级公开链接，不把资料链接混入 catalog 的筛选字段；`## 备查（不输出）` 区永不进对话。
 >
-> 数据整理日 **2026-12-20**，各活动以逐条复核/截止字段为准。改 catalog 后跑 `python3 scripts/check_catalog.py`；改资料库后跑 `python3 scripts/resources.py --check`；改推荐规则后跑 `python3 scripts/check_picker.py`，全部通过才算改完。
+> 数据整理日 **2026-12-31**，各活动以逐条复核/截止字段为准。改 catalog 后跑 `python3 scripts/check_catalog.py`；改资料库后跑 `python3 scripts/resources.py --check`；改推荐规则后跑 `python3 scripts/check_picker.py`，全部通过才算改完。

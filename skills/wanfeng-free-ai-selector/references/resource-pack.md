@@ -1,6 +1,6 @@
 # 免费 AI 资料包
 
-> 数据基准日：2026-12-20（增量整理；各块复核日期独立，不宣称全量重测）
+> 数据基准日：2026-12-31（增量整理；各块复核日期独立，不宣称全量重测）
 > 四级优先级：返佣（软件下载 / 入口，优先本人主推链接）→ 文章（本人公开文章）→ 视频（本人公开视频）→ 官方（网上官方链接兜底）
 > 输出纪律：四级找到的全给、按上述顺序分组；一工具只留 1 条主推返佣链接；返佣链接置顶并逐条披露；四级全空不显示资料包、不硬凑
 > 复核口径：链接可用性不联网核实，一律「以官方页面当日显示为准」
@@ -23,16 +23,27 @@ CASHBACK=返佣工具池 QUOTA=免费额度栏目
 ### OpenCode · DeepSeek V4.1 Flash 1214 Free
 - 主键：opencode-deepseek-v41-free
 - 别名：OpenCode · DeepSeek V4.1 Flash 1214 Free
-- 复核：2026-12-20
+- 复核：2026-12-31
 - src：GZH
+- 文章-1：DeepSeek V4.1免费用，OpenCode三步搞定 | https://www.python4office.cn/opencode-deepseek-v41-free-20261218/
 - 官方-1：OpenCode 模型文档（Free 档、限时与客户端限制） | https://opencode.ai/docs/console/models/
 - 官方-2：OpenCode 入门文档 | https://opencode.ai/docs/
+
+### OpenCode · Hy4.1 flash Free
+- 主键：opencode-hy41-free
+- 别名：OpenCode · Hy4.1 flash Free
+- 复核：2026-12-31
+- src：GZH
+- 官方-1：OpenCode 模型文档（Hy4.1 flash Free 档定价） | https://opencode.ai/docs/console/models/
+- 官方-2：OpenCode 官网 | https://opencode.ai
 
 ### Qoder · 开源贡献者通行证 Ultra
 - 主键：qoder-developer-pass
 - 别名：Qoder · 开源贡献者通行证 Ultra
-- 复核：2026-12-18
+- 复核：2026-12-31
 - src：GZH
+- 文章-1：Qoder免费用200美刀的Ultra，做开源就能申请 | https://www.python4office.cn/qoder-open-source-ultra-20261218/
+- 文章-2：每月"白嫖"200美元？Qoder国际版Ultra免费用，亲测有效 | https://mp.weixin.qq.com/s/A28lNyRugQEJrZ5Plyq-TQ
 - 官方-1：Qoder 开源通行证活动与申请条件（需审核） | https://qoder.com/zh/open-source-activity
 - 官方-2：Qoder 开源通行证公告（权益发放看账户状态） | https://forum.qoder.com/t/introducing-the-qoder-developer-pass-a-free-month-of-ultra-200-value-for-open-source-contributors/14328
 - 官方-3：python-office 参与开源入口（不保证 Qoder 审核通过） | https://github.com/CoderWanFeng/python-office
@@ -40,7 +51,7 @@ CASHBACK=返佣工具池 QUOTA=免费额度栏目
 ### Qoder · Ultimate 十二月限免
 - 主键：qoder-ultimate-dec
 - 别名：Qoder · Ultimate 十二月限免
-- 复核：2026-12-20
+- 复核：2026-12-31
 - src：GZH
 - 文章-1：阿里 Qoder 官宣 Ultimate 限时免费（历史活动说明） | https://mp.weixin.qq.com/s/J8rhzf7JW_42_BTJLJykOQ
 - 官方-1：Ultimate 限免规则（仅符合条件的付费个人订阅） | https://docs.qoder.com/events/ultimatefreedec
@@ -62,8 +73,8 @@ CASHBACK=返佣工具池 QUOTA=免费额度栏目
 
 ### WorkBuddy 国内版
 - 主键：workbuddy
-- 别名：WorkBuddy|WorkBuddy 积分（1000 / 3 万 / 国际版）|WorkBuddy（写行业研究 / 生成 PPT）|WorkBuddy 本地模型 Beta|WorkBuddy 积分（写行业研究 / 生成 PPT）|WorkBuddy / Qoder Work / 千问办公 QwenWork|WorkBuddy Code · Hy4 flash 限免
-- 复核：2026-12-03
+- 别名：WorkBuddy|WorkBuddy 积分（1000 / 3 万 / 国际版）|WorkBuddy（写行业研究 / 生成 PPT）|WorkBuddy 本地模型 Beta|WorkBuddy 积分（写行业研究 / 生成 PPT）|WorkBuddy / Qoder Work / 千问办公 QwenWork|WorkBuddy Code · Hy4 flash 限免|WorkBuddy · Hy4.1 flash 限免（到 1 月底）
+- 复核：2026-12-31
 - src：CAT1,CAT3,FREE4,TJ,PROMO,GZH,BV
 - 返佣-1：WorkBuddy 国内版邀请入口（晚枫） | https://www.workbuddy.cn/events/invite?inviteCode=b1m7bevc9r7ma52y | 主推 | 披露
 - 文章-1：播放破300万，免费用AI的4种方法全在这了 | https://mp.weixin.qq.com/s/UZNsWaCq3HQ5f2UNxxP0DA
@@ -71,7 +82,9 @@ CASHBACK=返佣工具池 QUOTA=免费额度栏目
 - 文章-3：WorkBuddy可以免费用！官方自带的本地模型不扣积分，3步开启 | https://mp.weixin.qq.com/s/DV58buVKlbmwLebp6kzfOg
 - 文章-4：在 WorkBuddy 里做视频，简单到 3 步就出片 | https://mp.weixin.qq.com/s/lU49BY3FjMLeNVQoJRDu5A
 - 文章-5：用 WorkBuddy 积分免费生成数字人：晚枫数字人 Skill 发布新版本 | https://mp.weixin.qq.com/s/SiIpxiOLsbz1I8gR6cPOFg
+- 文章-6：WorkBuddy上线官方学院：323个学习资源 | https://www.python4office.cn/workbuddy-academy-20261230/
 - 官方-1：WorkBuddy 官网（客户端实际额度为准） | https://www.workbuddy.cn/
+- 官方-2：WorkBuddy 官方学院（免费课程 + 实践教程） | https://www.workbuddy.cn/academy
 - 视频-1：WorkBuddy本地模型免费用，不扣积分，3步开启 | https://www.bilibili.com/video/BV1yv1NzXE2g
 - 视频-2：WorkBuddy自动领积分，免费用AI | https://www.bilibili.com/video/BV1PU4q6JEYu
 
@@ -115,12 +128,14 @@ CASHBACK=返佣工具池 QUOTA=免费额度栏目
 
 ### 千问办公 QwenWork
 - 主键：qwenwork
-- 别名：千问办公|千问办公限免 MiniMax-M3.1-Flash
-- 复核：2026-12-03
+- 别名：千问办公|千问办公限免 MiniMax-M3.1-Flash|千问办公官方学院
+- 复核：2026-12-31
 - src：CAT1,CAT3,TJ,GZH,BV
 - 文章-1：千问办公正式发布：AI 办公又添一个玩家 | https://mp.weixin.qq.com/s/f05PrU-u8TqxILFPBZ7t6A
+- 文章-2：千问办公上线免费官方学院：11节必修课、153个真实案例 | https://www.python4office.cn/qwenwork-academy-free-20261230/
 - 视频-1：千问办公限免：MiniMax完全免费，不扣1个积分 | https://www.bilibili.com/video/BV1Th1Nz4E6u
 - 官方-1：千问办公网页版 | https://qwenwork.cn/app
+- 官方-2：千问办公官方学院 | https://learn.qwenwork.cn/
 
 ### 讯飞 Loomy / LUMIE
 - 主键：loomy
