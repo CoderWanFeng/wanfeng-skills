@@ -118,7 +118,6 @@ CASHBACK=返佣工具池 QUOTA=免费额度栏目
 - 别名：千问办公|千问办公限免 MiniMax-M3.1-Flash
 - 复核：2026-12-03
 - src：CAT1,CAT3,TJ,GZH,BV
-- 返佣-1：千问办公桌面端下载（晚枫专属渠道） | https://assets.qwenwork.cn/release/latest/qwenworkcn-setup-x64.exe?response-content-disposition=attachment%3Bfilename%3Dqwenworkcn-xingdoukejiDownload78_setup-x64.exe | 主推 | 披露
 - 文章-1：千问办公正式发布：AI 办公又添一个玩家 | https://mp.weixin.qq.com/s/f05PrU-u8TqxILFPBZ7t6A
 - 视频-1：千问办公限免：MiniMax完全免费，不扣1个积分 | https://www.bilibili.com/video/BV1Th1Nz4E6u
 - 官方-1：千问办公网页版 | https://qwenwork.cn/app

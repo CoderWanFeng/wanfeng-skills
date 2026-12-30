@@ -5,12 +5,12 @@ display_name_en: WanFeng Free AI Picker
 description: "晚枫免费 AI 选择器：纯对话式推荐官。两问正交——第一问「你想免费用 AI 做什么」（做视频 / 写代码 / 写文档 PPT / 做图片 / 做办公 / 随便看看），第二问「你打算怎么用」（免费 AI 工具打开就能用 / 免费 Token·API 接进自己工具 / 免费开源模型装本机 / 不限方式挑好用的）。答完直接给 2–3 个能上手的推荐，附晚枫实测过的教程、保质期判断和踩过的坑。推荐池只来自晚枫工作室已实测/写过的内容 + 自有 AI 导航站收录，实测优先、未实测必标注；沿用「免费也分保质期三档」与「免费用 AI 的 4 条路」口径。不打分、不排名、不卖课、不写死会过期的额度、对话里不出现本地路径。触发词：推荐免费 AI、有没有免费的 XX、做视频用哪个 AI、白嫖大模型、免费 Token、帮我挑个 AI。Invoke when a user wants a free AI tool recommended by use case, or wants to pick among free tools / AI tools / free tokens."
 description_zh: "两轮对话帮人选一个免费 AI：先选「想做什么」（做视频/写代码/写文档/做图/办公），再选「怎么用」（免费 AI 工具 / 免费 Token / 本地开源 / 不限方式），直接给 2–3 个能上手的推荐，带晚枫实测教程、保质期判断和避坑提醒。只推晚枫实测过或自有导航站收过的，未实测会明说。"
 description_en: "A two-question conversational picker for free AI. First choose what you want to do (video, coding, writing, images, office), then how you want to use it (ready-to-use free AI tool, free token/API, local open-source model, or no preference). Returns 2-3 actionable picks with hands-on evidence, free-tier shelf-life warnings and honest drawbacks. Only recommends items actually tested or catalogued by WanFeng Studio; untested items are explicitly labelled."
-version: 1.3.0
+version: 1.3.1
 author: 晚枫工作室
 user-invocable: true
 metadata:
-  version: "1.3.0"
-  last_modified: "2026-12-20"
+  version: "1.3.1"
+  last_modified: "2026-12-31"
 examples_zh:
   - "给我推荐一个免费的 AI"
   - "有没有能免费做视频的 AI"
