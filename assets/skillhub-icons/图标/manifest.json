@@ -2,13 +2,13 @@
   {
     "name": "ai-style-video",
     "original": "assets/skillhub-icons/图标/ai-style-video.png",
-    "original_bytes": 818163,
+    "original_bytes": 810551,
     "original_dimensions": [
       1024,
       1024
     ],
     "compressed": "assets/skillhub-icons/图标/512x512-500KB/ai-style-video.png",
-    "compressed_bytes": 244534,
+    "compressed_bytes": 242940,
     "compressed_dimensions": [
       512,
       512
@@ -19,13 +19,13 @@
   {
     "name": "doc-speedreader",
     "original": "assets/skillhub-icons/图标/doc-speedreader.png",
-    "original_bytes": 742958,
+    "original_bytes": 735306,
     "original_dimensions": [
       1024,
       1024
     ],
     "compressed": "assets/skillhub-icons/图标/512x512-500KB/doc-speedreader.png",
-    "compressed_bytes": 228872,
+    "compressed_bytes": 227650,
     "compressed_dimensions": [
       512,
       512
@@ -36,13 +36,13 @@
   {
     "name": "mograph-pro",
     "original": "assets/skillhub-icons/图标/mograph-pro.png",
-    "original_bytes": 797250,
+    "original_bytes": 790005,
     "original_dimensions": [
       1024,
       1024
     ],
     "compressed": "assets/skillhub-icons/图标/512x512-500KB/mograph-pro.png",
-    "compressed_bytes": 242818,
+    "compressed_bytes": 241127,
     "compressed_dimensions": [
       512,
       512
@@ -53,13 +53,13 @@
   {
     "name": "mograph",
     "original": "assets/skillhub-icons/图标/mograph.png",
-    "original_bytes": 798125,
+    "original_bytes": 790765,
     "original_dimensions": [
       1024,
       1024
     ],
     "compressed": "assets/skillhub-icons/图标/512x512-500KB/mograph.png",
-    "compressed_bytes": 244929,
+    "compressed_bytes": 243617,
     "compressed_dimensions": [
       512,
       512
@@ -70,13 +70,13 @@
   {
     "name": "opensource-housekeeper",
     "original": "assets/skillhub-icons/图标/opensource-housekeeper.png",
-    "original_bytes": 788961,
+    "original_bytes": 782470,
     "original_dimensions": [
       1024,
       1024
     ],
     "compressed": "assets/skillhub-icons/图标/512x512-500KB/opensource-housekeeper.png",
-    "compressed_bytes": 239972,
+    "compressed_bytes": 238758,
     "compressed_dimensions": [
       512,
       512
@@ -87,13 +87,13 @@
   {
     "name": "personal-website-builder",
     "original": "assets/skillhub-icons/图标/personal-website-builder.png",
-    "original_bytes": 749006,
+    "original_bytes": 741058,
     "original_dimensions": [
       1024,
       1024
     ],
     "compressed": "assets/skillhub-icons/图标/512x512-500KB/personal-website-builder.png",
-    "compressed_bytes": 230048,
+    "compressed_bytes": 228707,
     "compressed_dimensions": [
       512,
       512
@@ -104,13 +104,13 @@
   {
     "name": "repowiki-generator",
     "original": "assets/skillhub-icons/图标/repowiki-generator.png",
-    "original_bytes": 756632,
+    "original_bytes": 748877,
     "original_dimensions": [
       1024,
       1024
     ],
     "compressed": "assets/skillhub-icons/图标/512x512-500KB/repowiki-generator.png",
-    "compressed_bytes": 234001,
+    "compressed_bytes": 232578,
     "compressed_dimensions": [
       512,
       512
@@ -121,13 +121,13 @@
   {
     "name": "wanfeng-ai-model",
     "original": "assets/skillhub-icons/图标/wanfeng-ai-model.png",
-    "original_bytes": 259535,
+    "original_bytes": 248340,
     "original_dimensions": [
       1024,
       1024
     ],
     "compressed": "assets/skillhub-icons/图标/512x512-500KB/wanfeng-ai-model.png",
-    "compressed_bytes": 116330,
+    "compressed_bytes": 114065,
     "compressed_dimensions": [
       512,
       512
@@ -138,13 +138,13 @@
   {
     "name": "wanfeng-digital-human-pro",
     "original": "assets/skillhub-icons/图标/wanfeng-digital-human-pro.png",
-    "original_bytes": 753443,
+    "original_bytes": 746493,
     "original_dimensions": [
       1024,
       1024
     ],
     "compressed": "assets/skillhub-icons/图标/512x512-500KB/wanfeng-digital-human-pro.png",
-    "compressed_bytes": 230791,
+    "compressed_bytes": 229711,
     "compressed_dimensions": [
       512,
       512
@@ -155,13 +155,13 @@
   {
     "name": "wanfeng-digital-human",
     "original": "assets/skillhub-icons/图标/wanfeng-digital-human.png",
-    "original_bytes": 811572,
+    "original_bytes": 804411,
     "original_dimensions": [
       1024,
       1024
     ],
     "compressed": "assets/skillhub-icons/图标/512x512-500KB/wanfeng-digital-human.png",
-    "compressed_bytes": 247370,
+    "compressed_bytes": 245733,
     "compressed_dimensions": [
       512,
       512
@@ -172,13 +172,13 @@
   {
     "name": "wanfeng-free-ai-selector",
     "original": "assets/skillhub-icons/图标/wanfeng-free-ai-selector.png",
-    "original_bytes": 773159,
+    "original_bytes": 765618,
     "original_dimensions": [
       1024,
       1024
     ],
     "compressed": "assets/skillhub-icons/图标/512x512-500KB/wanfeng-free-ai-selector.png",
-    "compressed_bytes": 230470,
+    "compressed_bytes": 229042,
     "compressed_dimensions": [
       512,
       512
@@ -189,13 +189,13 @@
   {
     "name": "wanfeng-hit-ops",
     "original": "assets/skillhub-icons/图标/wanfeng-hit-ops.png",
-    "original_bytes": 841513,
+    "original_bytes": 834010,
     "original_dimensions": [
       1024,
       1024
     ],
     "compressed": "assets/skillhub-icons/图标/512x512-500KB/wanfeng-hit-ops.png",
-    "compressed_bytes": 249371,
+    "compressed_bytes": 247649,
     "compressed_dimensions": [
       512,
       512
@@ -206,13 +206,13 @@
   {
     "name": "wanfeng-writing-partner",
     "original": "assets/skillhub-icons/图标/wanfeng-writing-partner.png",
-    "original_bytes": 837040,
+    "original_bytes": 828874,
     "original_dimensions": [
       1024,
       1024
     ],
     "compressed": "assets/skillhub-icons/图标/512x512-500KB/wanfeng-writing-partner.png",
-    "compressed_bytes": 257069,
+    "compressed_bytes": 255271,
     "compressed_dimensions": [
       512,
       512
@@ -223,13 +223,30 @@
   {
     "name": "wanfeng-ai-sales-video",
     "original": "assets/skillhub-icons/图标/wanfeng-ai-sales-video.png",
-    "original_bytes": 818484,
+    "original_bytes": 811981,
     "original_dimensions": [
       1024,
       1024
     ],
     "compressed": "assets/skillhub-icons/图标/512x512-500KB/wanfeng-ai-sales-video.png",
-    "compressed_bytes": 247737,
+    "compressed_bytes": 245927,
+    "compressed_dimensions": [
+      512,
+      512
+    ],
+    "compressed_format": "PNG",
+    "under_limit": true
+  },
+  {
+    "name": "wanfeng-workbuddy-speed",
+    "original": "assets/skillhub-icons/图标/wanfeng-workbuddy-speed.png",
+    "original_bytes": 885805,
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "compressed": "assets/skillhub-icons/图标/512x512-500KB/wanfeng-workbuddy-speed.png",
+    "compressed_bytes": 222570,
     "compressed_dimensions": [
       512,
       512
