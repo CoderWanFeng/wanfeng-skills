@@ -41,7 +41,7 @@ bash scripts/convert.sh https://example.com/page.html
 
 在装了本 skill 的 AI 对话里说：
 
-> "帮我速读这份 PDF `/Users/wanfeng/Downloads/report.pdf`"
+> "帮我速读这份 PDF `~/Downloads/report.pdf`"
 
 AI 会：
 1. 自动调 `convert.sh` 转 Markdown

@@ -253,5 +253,22 @@
     ],
     "compressed_format": "PNG",
     "under_limit": true
+  },
+  {
+    "name": "wanfeng-ai-speed",
+    "original": "assets/skillhub-icons/图标/wanfeng-ai-speed.png",
+    "original_bytes": 885805,
+    "original_dimensions": [
+      1024,
+      1024
+    ],
+    "compressed": "assets/skillhub-icons/图标/512x512-500KB/wanfeng-ai-speed.png",
+    "compressed_bytes": 222570,
+    "compressed_dimensions": [
+      512,
+      512
+    ],
+    "compressed_format": "PNG",
+    "under_limit": true
   }
 ]

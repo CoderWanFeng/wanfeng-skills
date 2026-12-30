@@ -39,7 +39,7 @@ skills/repowiki-generator/
 
 向 AI Agent 说：
 
-> "为 /Users/wanfeng/code/<你的项目> 生成 repowiki"
+> "为 ~/code/<你的项目> 生成 repowiki"
 
 Agent 将：
 
