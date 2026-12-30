@@ -13,7 +13,7 @@ display_name_en: WorkBuddy Daily Credits (check-in · Buddy travel · blind box)
 description: "一键跑完 WorkBuddy 成长中心每天的免费积分：Buddy 加油站签到（每日 100 积分）、派猫猫（Buddy）去旅行并领回到期奖励、能量够时自动开盲盒。跨平台 Windows / macOS / Linux，纯 Python 标准库，读本机登录态直调官方接口，不模拟点击、不碰浏览器。触发词：WorkBuddy 签到、领积分、Buddy 加油站、派猫猫、派 Buddy 去旅行、喵喵旅行、开盲盒、能量、自动领积分、每日积分、积分不够、断签。"
 description_en: "Runs the daily WorkBuddy growth-center freebies in one command: Buddy Station check-in (100 credits/day), dispatch & claim Buddy travel rewards, and open blind boxes when energy allows. Cross-platform, stdlib-only, uses the local login state to call official endpoints directly — no clicking, no browser automation."
 category: automation
-version: 1.0.0
+version: 1.0.1
 license: MIT-0
 metadata:
   openclaw:

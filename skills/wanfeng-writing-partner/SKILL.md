@@ -5,7 +5,7 @@ display_name_en: WanFeng Writing Partner
 description: 晚枫写作搭子：把热点事件、官方文档或产品体验变成一篇可以直接发布的中文长文。覆盖全流程——事实核验、按文章类型搭结构、利益前置标题、主动亮短板的反公关写法、配图（默认代码生图，多风格插图 + 网页截图）、素材归档（一篇文章一个子目录，不需要图床）、链接位置格式、分类型发布前检查、本地排版预览页（参考 MDnice）点「复制到公众号」带排版粘贴，以及写完必问的文章封面（2350×1000 深墨绿主封面，放到文章开头，有图床用图床直链、没有用本地素材/）。不上传后台草稿、不调用公众号接口。写法来自 4 篇高互动实证文章归纳。触发词：「写篇文章」「帮我写教程」「这个产品写个评测」「把这篇改写成文章」「起个标题」「配图怎么做」「新建文章目录」「排版预览」「复制到公众号」「生成文章封面」。
 description_zh: "把任何 AI 热点、产品体验或官方资料，变成一篇可以直接发到公众号的中文长文。9 步走完全流程：事实核验、按类型搭结构、利益前置标题、主动亮短板、配图（默认代码生图多风格插图和网页截图）、素材归档（一篇文章一个子目录）、链接位置格式、分类型格式检查、本地排版预览页一键复制带排版的全文，最后必问要不要生成 2.35:1 主封面（放文章开头，有图床用图床直链、没有用本地素材/）。不上传草稿、不调接口。写法来自 4 篇高互动实证文章归纳。"
 description_en: "Turn any AI news, product experience, or official document into a publish-ready Chinese long-form article. Full 9-step pipeline: fact verification, type-aware structure, benefit-first headlines, honest limitation disclosure, illustrations (code-drawn multi-style by default + web screenshots), a per-article asset folder, position-aware link formatting, type-aware pre-publish checks, a local typeset preview page with one-click 'copy to WeChat' (inline-styled HTML, no draft upload or API calls), and an article cover step that asks the user, renders a 2350×1000 cover, and places it at the article top (image-host URL if configured, otherwise a local 素材/ path). Patterns distilled from 4 high-engagement published articles."
-version: 1.8.0
+version: 1.8.1
 author: 晚枫工作室
 examples_zh:
 - "帮我用 WorkBuddy 新功能写篇公众号文章"

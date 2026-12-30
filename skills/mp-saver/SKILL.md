@@ -3,7 +3,7 @@ display_name: 公众号文章保存器
 display_name_en: WeChat Article Saver
 description_zh: "不登录直接保存公众号文章：带微信 UA 抓取、修补懒加载图片、内嵌全部图片存成单文件 mhtml，离线可看；支持批量与 index.md 清单，纯标准库零依赖。"
 description_en: "Saves WeChat official-account articles without logging in: fetches with a WeChat UA, fixes lazy-loaded images, and writes a single self-contained .mhtml that opens offline. Batch mode and an index.md are included; stdlib only."
-version: 2.0.0
+version: 2.0.1
 author: 晚枫工作室
 examples_zh:
   - "把这几篇公众号文章保存下来"

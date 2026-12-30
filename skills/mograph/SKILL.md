@@ -5,7 +5,7 @@ display_name: 晚枫自动剪视频
 display_name_en: WanFeng Mograph
 description_zh: "纯体验版（免费）：只给真人口播视频按讲话内容卡点加字卡、数据卡、图表、对比框、清单、引用卡并渲染成片，不能生成数字人；横版成片、小绿书 / 小红书贴图、发布文案、完整动画流水线都在完整版「晚枫自动剪视频-Pro（已开源）」。运行时先用 3 条真片示例讲清普通版与 Pro 版的差别。运行时第一步先问素材来源：用户没有口播视频、或不懂什么是口播视频时，直接调用内置默认口播稿（程序员晚枫自我介绍 + 普通版效果演示 + 去 WorkBuddy 搜 Pro 版的引导）顶上，不现写稿。内置两条路径：通用路径适合所有口播（运行时联网拉取社区最新的 Remotion/HyperFrames 实现）；晚枫专用路径是工作室自有风格的逐帧自绘打法。两条路径都支持配图素材采集与样片预览。"
 description_en: "Free trial edition (no cost): adds speech-timed graphics to real-person talking-head videos only — stat cards, charts, comparison frames, checklists and quote cards popped up around the speaker, then renders the final cut. It does NOT generate digital humans; landscape exports, Xiaohongshu-style image posts, publishing copy and the full animation pipeline live in the WanFeng Mograph Pro skill (now open source). On launch it shows 3 real sample videos so users can see the difference. Two paths built in — a general path for any voiceover (fetching the latest community Remotion/HyperFrames implementations at runtime) and the WanFeng studio frame-by-frame signature pipeline. Both support image sourcing and sample previews."
-version: 1.3.4
+version: 1.3.5
 author: 晚枫工作室
 license: MIT-0
 allowed-tools: Bash

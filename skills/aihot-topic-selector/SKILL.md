@@ -3,7 +3,7 @@ display_name: AIHOT 每日选题
 display_name_en: AIHOT Daily Topic Picker
 description_zh: "每天从 AIHOT 热点里挑一条能做的选题：拉数据 → 写当日热点汇总 → 按核心两问筛到一条 → 建好 task 目录与选题依据。"
 description_en: "Picks one workable topic a day from AIHOT trending data: fetch, summarize the day, narrow down with two core questions, then scaffold the task folder with the rationale."
-version: 1.0.0
+version: 1.0.1
 author: 晚枫工作室
 examples_zh:
   - "从今天 AIHOT 热点里给我挑一个选题"

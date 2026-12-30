@@ -5,7 +5,7 @@ display_name_en: WanFeng Digital Human Pro
 description: AI 数字人视频生成，**一次对接多家平台直接出片**。内置可灵 Kling、Vidu、HeyGen、D-ID、阿里云百炼万相、火山引擎、MiniMax H3、ComfyUI 自托管八家平台适配器——用户选平台、填该平台的 Key，本地先做素材体检与费用报价，确认后才调官方 API 生成并拼成一条 mp4。当用户说「做个数字人视频」「用可灵生成数字人」「Vidu 出数字人」「HeyGen 数字人」「百炼万相数字人」「火山数字人」「照片生成会说话的视频」「用我的录音驱动数字人」「数字人平台对比」「数字人多少钱」时使用。素材不达标会在花钱之前拦下来；只做「让一个人物形象把你给的内容说出来」这一件事，写稿、配音、剪辑包装交给别的 skill。要 4–10 秒零成本短片用「晚枫数字人」；成片要加动效卡做包装，交给「晚枫自动剪视频 Pro」。
 description_zh: "AI 数字人视频生成，一次对接多家平台直接出片。可灵、Vidu、HeyGen、D-ID、阿里云百炼、火山引擎、MiniMax、ComfyUI 八家平台适配器，先本地体检素材与报价，确认后才调官方 API 生成成片。"
 description_en: "Generate digital human videos across eight platforms — Kling, Vidu, HeyGen, D-ID, Alibaba Wanxiang, Volcengine, MiniMax and self-hosted ComfyUI. Materials are checked and priced locally first; the official API is called only after you approve the cost."
-version: 4.1.0
+version: 4.1.1
 author: 晚枫工作室
 license: MIT-0
 allowed-tools: Bash, Read, Write, Edit, Glob, Grep, AskUserQuestion

@@ -3,7 +3,7 @@ display_name: 免费大模型清单
 display_name_en: Free AI Models
 description_zh: "搜罗全网能免费用的大模型：直接可用的网站/产品、Cursor/Cline/Cherry Studio 等软件里可白嫖的模型、各家平台的免费额度与免费 API 配额，本地数据打底、联网兜底。"
 description_en: "Hunts down every free large model out there: ready-to-use sites and products, models you can pick for free inside Cursor, Cline, Cherry Studio and friends, plus free quotas and free API tiers from major providers."
-version: 1.0.0
+version: 1.0.1
 author: 晚枫工作室
 examples_zh:
   - "现在有哪些免费的大模型能用"

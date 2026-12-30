@@ -5,7 +5,7 @@ display_name_en: WanFeng Auto Vlog Cut
 description: "晚枫自动剪vlog：只给随手拍的视频、照片和一个素材目录就能出片，不需要口播视频、文稿、字幕或数字人。AI 先真实查看镜头（扫描时长/旋转/音轨 + 抽帧看接触表），再自己选叙事形式、写第一人称旁白、安排转场与丰富动效，先出几秒样片再出成片。旁白讲日常人话，不逐条念屏幕上的花字；画面文字与讲的内容相关即可。可用本人既有克隆音色并按实测时长一次性加速对齐；画幅按发布平台单独排（视频号默认 9:16 竖版），不拉伸凑比例。原真人口播包装与数字人混剪不在本技能里，走姊妹技能「晚枫自动剪视频-Pro」。触发词：晚枫自动剪vlog、剪vlog、日常vlog、随手拍、零碎视频、碎片素材、照片视频混剪、出差记录、旅行记录、活动回顾、把目录剪成视频、没有口播、没有稿子、先出5秒、转场样片、竖版vlog、克隆配音、MiniMax配音、加速配音。"
 description_zh: "素材先行的独立 vlog 剪辑技能：给一个装随手拍视频和照片的目录即可，AI 看素材、选形式、写第一人称旁白、排转场和丰富动效，先出几秒样片再出成片。不要求口播、稿子、字幕、数字人或固定封面；旁白不逐条念画面花字；声音可用本人既有克隆音色，加速倍数一次到位；按发布平台单独排版幅。口播包装与数字人混剪仍归 mograph-pro。"
 description_en: "A footage-first vlog skill: point it at a folder of casual clips and photos — no talking-head video, script, subtitles, digital presenter or fixed cover required. The agent actually reviews the footage, chooses a narrative form, writes first-person narration, plans transitions and rich motion, and renders a short preview before the full cut. Narration speaks naturally instead of reading on-screen stickers aloud; voice-over may reuse the user's existing MiniMax clone with a single measured speed-up; aspect ratios are laid out per platform (9:16 for vertical feeds). Talking-head packaging and digital-human editing stay in the sibling mograph-pro skill."
-version: 1.0.0
+version: 1.0.1
 agent_created: true
 author: 晚枫工作室
 license: MIT-0

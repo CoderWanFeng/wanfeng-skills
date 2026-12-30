@@ -5,7 +5,7 @@ display_name_en: WanFeng AI Style Video
 description: "晚枫AI动画（一句话生成 AI 视频）分两类片子。分类 1（默认）竖版 MG 短视频：给一段描述、一份文档、一组截图、一条公告，做成 8 种风格（或用户自定义风格）× 6 种画幅的 MG 短视频（24–25 秒、9 场景），开场四问依次是：①选风格（A–H 或 I 自定义）；②选画幅（1–6 代号或直接给比例，与风格互相独立）；③选配音（S 静音 / V1 系统电子音 / V2 本地模型克隆音色）；④按风格 + 画幅 + 配音方案交素材，之后渲染样片、混音、收反馈。分类 2 横版长视频：已有口播/录屏的原声 + SRT，做成 3–15 分钟 16:9 无人出镜长片（逐句卡点、逐拍真动、节拍闸验收），开场只问三件事（平台与时长 / 声音与字幕 / 封面），见 参考/横版长视频.md。全程带重叠检测、缺素材占位、音画对齐兜底。安装方式之一：SkillHub https://skillhub.cn/skills/user_bf8c5b73/wanfeng-ai-style-video"
 description_zh: "晚枫AI动画分两类片子。分类 1：一句话描述 → 8 种风格 × 6 种画幅的 MG 短视频（24–25 秒、9 场景），可选三档配音（静音 / 系统电子音 / 本地克隆音色），自带重叠检测、缺素材占位与音画对齐兜底。分类 2：已有原声 + 字幕 → 3–15 分钟 16:9 无人出镜长片，逐句卡点、逐拍真动、节拍闸验收，B站/YouTube 横版直接出。全程本地零付费。"
 description_en: "WanFeng AI Style Video makes two kinds of videos. Category 1 (default): a one-sentence brief, document, screenshots or data become a 24–25s, 9-scene MG clip in 8 styles × 6 aspect ratios, with three voiceover tiers (silent / system TTS / locally cloned voice). Category 2: an existing voiceover plus SRT becomes a 3–15 minute 16:9 faceless long-form video, cue-synced and beat-gated. Overlap detection, placeholder fallback and A/V alignment included; fully local, zero cost."
-version: 2.4.0
+version: 2.4.1
 author: 晚枫工作室
 user-invocable: true
 metadata:

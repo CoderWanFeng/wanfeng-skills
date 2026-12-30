@@ -5,19 +5,18 @@ display_name_en: WanFeng AI Speed
 description: "排查并解决 AI 客户端变慢、卡顿、吃内存、占磁盘的问题，不限于某一家。macOS / Linux / Windows 三平台通用。自动发现本机装了的 AI 客户端（WorkBuddy、Qoder、Trae、CodeBuddy、Codex、Claude、ChatGPT、ima 等，未登记的新客户端也会被扫出来），按「系统层 → 索引层 → 数据层 → 日志层 → 会话层」五层取证：交换空间占用、负载、跨应用内存总量、各应用数据体积排行、日志报错量、索引与会话产物、重复安装与进程残留。先只读体检拿到硬指标，再按性价比给处置动作，最后分级清理——默认预演，删除前过白名单，数据库、技能、项目、会话历史与密钥一律不碰。当用户说「电脑越来越卡」「AI 工具好慢」「XX 占了我好多空间」「清理缓存」「越用越慢」「内存不够用」时使用。"
 description_zh: "排查并解决 AI 客户端变慢、卡顿、吃内存、占磁盘，不限于某一家。macOS / Linux / Windows 三平台通用，路径按操作系统约定自动生成。自动发现本机已装的 AI 客户端（WorkBuddy / Qoder / Trae / CodeBuddy / Codex / Claude / ChatGPT / ima，未登记的新客户端按关键词自动纳入），五层取证：系统层（交换空间、负载或 CPU、跨应用内存总量与逐应用内存）、索引层（工作区文件数、索引目录）、数据层（各应用数据体积排行、单会话产物）、日志层（日志体积、真错误数、perf tick 频率）、会话层（重复安装、进程残留、保留期限）。先只读体检，再按性价比给动作，最后分级清理：默认预演，删除前二次校验白名单，数据库 / 技能 / 项目 / 会话历史 / 密钥永不触碰。触发词：AI 工具变慢、卡顿、吃内存、占空间、清理缓存、越用越慢。"
 description_en: "Diagnose and fix slow, laggy, memory-hungry or disk-hungry AI clients — not tied to any single vendor, and works on macOS, Linux and Windows. Auto-discovers installed AI clients (WorkBuddy, Qoder, Trae, CodeBuddy, Codex, Claude, ChatGPT, ima, plus unregistered apps matched by keyword), then runs five-layer forensics: system (swap, load or CPU, cross-app memory total and per-app memory), indexing (workspace file count, index directories), data (per-app footprint ranking, single-session artifacts), logging (log volume, real error counts, perf-tick frequency) and session (duplicate installs, leftover residue, retention). Read-only diagnosis first, then a cost-benefit ordered action list, then tiered cleanup that previews by default and re-checks a whitelist before deleting."
-version: 2.1.0
+version: 1.0.0
 author: 晚枫工作室
 license: MIT-0
 allowed-tools: Bash, Read, Glob, Grep, AskUserQuestion, WebSearch
 examples_zh:
 - "电脑越来越卡，帮我看看是谁在吃资源"
-- "Qoder 占了我 26 个 G，能清吗"
-- "WorkBuddy 特别慢，查一下原因"
-- "我装了好几个 AI 工具，哪些该关掉"
+- "Qoder 占了我好多磁盘，能清吗"
+- "AI 工具越用越慢，查一下原因"
 examples_en:
 - "My machine is getting slow, find out what is eating resources"
-- "Qoder is using 26 GB, can I clean it"
-- "WorkBuddy is really laggy, find out why"
+- "Qoder is taking up a lot of disk space, can I clean it"
+- "My AI clients get slower over time, find out why"
 ---
 
 # 晚枫AI加速器

@@ -5,7 +5,7 @@ display_name_en: WanFeng Hit Data Analysis
 description: "晚枫爆款数据分析：自媒体多平台账号后台数据的采集 → 归类 → 解析 → 爆款归因 → 月度运营报告闭环。从各平台后台导出的原始文件（公众号/B站/抖音/小红书/视频号/快手）出发，自动把新下载的文件分派到正确账号、解析成结构化数据、算出每条内容的涨粉效率与转化率，识别真正的爆款与被算法埋没的好内容，最后产出可交付的月度运营报告（含数据范围与可信度声明、反例、跨平台内容结构规律、下期验证方向）。核心主张：判断内容好坏不看播放量，看每千播放涨粉与收藏；不跨平台相加播放；口径必须显式声明。当用户希望 (1) 分析账号后台数据；(2) 找出爆款选题规律；(3) 做月度/周期运营复盘；(4) 判断某个选题值不值得复制；(5) 排查「播放涨了但涨粉跌了」这类问题；(6) 归档与整理多平台后台导出文件时，使用此 skill。触发词：账号数据、后台数据、数据分析、运营分析、爆款、爆款选题、涨粉、涨粉率、转化率、复盘、月度报告、运营报告、选题实验、播放量分析、账号归类、数据归档、账号后台、流量分析、内容效果、什么选题好、为什么涨粉慢、每千播放。支持按平台模块扩展分析能力，当前已实现微信公众号涨粉漏斗与单篇归因。**只做数据分析与归因评估，不创作任何内容**：标题结构、价值类型等维度仅用于给已发布内容打标与评估，不生成标题、脚本、正文、封面文案、排期或变现方案。"
 description_zh: "把各平台后台导出的数据变成「哪类内容真的涨粉」的结论。丢进去一堆 Excel/CSV，它自动分派到正确账号、解析成结构化数据、算出每条内容的每千播放涨粉与收藏效率、找出真正的爆款和被算法埋没的好内容、排除「看着火其实不涨粉」的伪爆款，最后出一份带数据范围声明、反例和下期验证方向的月度运营报告。不用自己拼表格，也不会把播放量当成绩。只做数据分析与对已发布标题/内容的评估，不帮你写标题、写脚本、做封面、起选题或排期。"
 description_en: "Turns raw platform backend exports into decisions for the next content cycle. Drop in a pile of Excel/CSV files: it routes each one to the right account, parses them into structured data, computes per-thousand-views follower growth and save rates, separates real hits from fake ones that look popular but don't convert, and ships a monthly ops report with data-provenance caveats, counter-examples, and next-cycle topic experiments. It only analyzes data and never writes titles, scripts, or content."
-version: 1.3.0
+version: 1.3.1
 agent_created: true
 author: 晚枫工作室
 allowed-tools: Bash, Read, Write, Edit, Glob, Grep, AskUserQuestion
@@ -13,14 +13,10 @@ examples_zh:
 - "帮我把刚下载的后台数据整理一下，出个月度运营报告"
 - "分析一下这个账号最近什么选题最涨粉"
 - "这几条视频播放很高但涨粉很少，帮我看看问题在哪"
-- "下期该验证哪个方向？给我几个实验设计"
-- "把这个月各平台的数据复盘一下"
 examples_en:
 - "Sort out the backend exports I just downloaded and give me a monthly ops report"
 - "Analyze which topics are driving follower growth on this account"
-- "These videos got views but almost no follower growth — what's wrong?"
-- "Which direction should I validate next cycle? Give me a few experiment designs"
-- "Do a cross-platform review of this month's data"
+- "These videos got views but almost no follower growth - what is wrong?"
 metadata:
   emoji: "📈"
   requires:

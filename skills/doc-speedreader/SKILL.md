@@ -5,7 +5,7 @@ display_name_en: WanFeng Doc Speedreader
 description: 晚枫文档速读——把任意文档（PDF/Word/PPT/Excel/图片/音频/HTML/CSV/ZIP/EPUB/YouTube URL 等 15+ 格式）一键转成 Markdown，并按需生成一句话总结 / 结构化摘要 / 完整副本。基于 Microsoft MarkItDown。触发词：「帮我速读这份 PDF」「这个文件讲什么」「转成 Markdown」「给我摘要」「文档转一下」「加快读文档」「读得更快」「读这个文档」「文件里讲了什么」。
 description_zh: "把任意文档一键转成 Markdown 并按需给摘要：一句话总结 + 3 个重点、分章节摘要、全文文字副本三选一。支持 PDF/Word/PPT/Excel/图片/HTML/CSV/ZIP/EPUB/网页链接等 15+ 格式，基于微软开源 MarkItDown，全程本地处理，文件不上传任何服务器。"
 description_en: "Turns any document into Markdown in one shot, with your choice of a one-line summary plus 3 key points, a section-by-section digest, or a full text copy. Supports 15+ formats (PDF/Word/PPT/Excel/images/HTML/CSV/ZIP/EPUB/URLs) on Microsoft's open-source MarkItDown — everything runs locally, your files never leave your machine."
-version: 1.0.2
+version: 1.0.3
 author: 晚枫工作室
 examples_zh:
 - "帮我速读这份 PDF，讲讲它说什么"

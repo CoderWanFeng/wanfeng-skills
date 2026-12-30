@@ -5,7 +5,7 @@ display_name_en: WanFeng AI Sales Video
 description: "晚枫 AI 带货视频（**用 AI 生成带货视频**，不是「卖 AI 产品的视频」）：给一个商品链接、几张商品图或一段卖点文字，做成 9:16 竖屏 24.6 秒、9 场景的不出镜带货短片——商品图 + MG 动画卡片 + 逐句配音，全程本地零付费。自带带货专用渲染器（数据驱动，读商品信息卡 + 口播稿 + 3 张固定名素材自动排 9 场景）与逐句对齐配音脚本，渲染底层复用 ai-style-video 的 mgkit。不接药品/医疗器械/保健食品/医美/金融/法律类目，不虚构价格、优惠、销量与评价。触发词：带货视频、商品视频、种草视频、做个卖货的片、把商品做成视频。"
 description_zh: "给商品链接、商品图或卖点文字，生成 9:16 竖屏 24.6 秒不出镜带货短片（商品图 + MG 动画 + 逐句配音），本地零付费。自带带货专用渲染器与逐句配音脚本，含商品信息卡、口播稿公式、广告法合规闸、封面与发布包；渲染底层复用 ai-style-video。"
 description_en: "Turn a product URL, a few product photos, or a bullet list of selling points into a 9:16, 24.6s faceless sales short (product shots + motion-graphics cards + line-synced TTS voiceover), fully local and zero cost. Ships its own data-driven sales renderer and line-by-line voiceover script; includes a product spec card, sales-script formula, advertising-law compliance gate, cover and delivery package; reuses the ai-style-video mgkit."
-version: 1.1.1
+version: 1.1.2
 author: 晚枫工作室
 user-invocable: true
 metadata:
