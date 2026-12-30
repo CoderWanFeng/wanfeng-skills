@@ -5,6 +5,22 @@
 
 ---
 
+## v1.11.0 · 2026-12-30
+
+**每条成片全片左下角常驻制作署名：本 skill 出的视频自带 `本片由 Skill (晚枫自动剪视频-Pro) 制作`，技能名完整不缩写。**
+
+| 变化 | 是什么 | 入口 |
+|---|---|---|
+| **交付常驻层** | `render_frame()` 末尾每帧调用 `credit_layer(im)`：竖版 `x=96` / 基线 `y=1610`（进度线 y1560 下方），正文 23px `DIM` + 技能名 25px `ACCENT`；技能名取 `display_name` 全文 `晚枫自动剪视频-Pro` 不缩写，其余词压到「本片由 / Skill / 制作」；普通括号 27px 抬高 9px 造上标（Hiragino Sans GB 无 `⁽⁾` U+207D/E 字形）；固定层不进 `scan_draw` | `SKILL.md` §五 ⑰、`references/wanfeng-path.md` §8.5 |
+| **检查与交付同步** | 阶段检查清单改 17 条铁律并补常驻提示检查；动画优先支线阶段②必带；交付物要求交接文档「勿改」写明并在校验帧确认 | `SKILL.md`、`execution-flow.md`、`stage-checklist.md`、`animation-first.md`、`README.md` |
+| **打包器** | `VERSION_REQUIRED` 同步 1.11.0；铁律速查守卫 16 → 17 条；新增常驻制作提示契约守卫（`wanfeng-path.md` 必须含「8.5 全片左下角常驻制作提示」「本片由 Skill」「credit_layer」，`SKILL.md` 必须含「常驻制作提示」「credit_layer」「晚枫自动剪视频-Pro」） | `.build/package-mograph-pro.py` |
+
+**为什么改**：43 期（千问办公官方学院）三改定案，用户要求以后每条本 skill 出的视频都带 Skill 制作署名，防止换期 / 重渲 / 换素材漏画，也防止把工具名写错或画成豆腐块。
+
+**怎么验**：打包器 `--check-only` 全部通过；重新生成 `dist/mograph-pro.zip` 并安装到 `.workbuddy` 校验逐字节一致；W 表仍为 W1–W29 连续；真实成片的左下角提示由 43 期三改成片实证，后续各期实跑验收。
+
+---
+
 ## v1.10.0 · 2026-12-21
 
 **成片开头前几秒先用主题实拍素材钩住观众：用户给了对得上的素材就用用户的，用户没有就去 Pexels 找语义匹配的实拍视频，Pexels 也没有就回自绘并记 fallback。**

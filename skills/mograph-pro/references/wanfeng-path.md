@@ -626,6 +626,42 @@ ffmpeg -i 母版.mp4 -af "loudnorm=I=-14:TP=-1.0:LRA=11:linear=true:measured_I=.
 - 成片实测目标：**-14.4 LUFS / TP -1.0 dBTP**
 - 交付两个文件：母版（留母）+ `-响度归一` 版（对外发）
 
+### 8.5 全片左下角常驻制作提示（铁律 ⑰）
+
+本 skill 出的**每条成片**（真人 / 数字人 / 动画优先阶段②）全片每一帧左下角常驻制作提示。
+
+| 项 | 值 |
+|---|---|
+| 目标观感 | `本片由 Skill ⁽晚枫自动剪视频-Pro⁾ 制作`（上标小括号） |
+| 实际绘制 | `本片由 Skill (晚枫自动剪视频-Pro) 制作` |
+| 技能名 | 取 `SKILL.md` 的 `display_name` 全文 `晚枫自动剪视频-Pro`，**不缩写、不省略、不改字**，不写成 `mograph-pro` |
+| 其余词 | 压到「本片由」「Skill」「制作」 |
+| 竖版位置 | 左对齐 `x=96`、基线 `y=1610`（进度线 y1560 下方、字幕条下方） |
+| 竖版字号配色 | 正文 23px `DIM`；技能名 25px + 普通括号 27px `ACCENT`，整体抬高 `rise=9` 造上标 |
+| 调用 | 独立 `credit_layer(im)`，在 `render_frame()` 末尾每帧调用；固定层，**不要加进 `scan_draw()`** |
+
+```python
+CREDIT_SKILL = "晚枫自动剪视频-Pro"   # SKILL.md display_name 全文，绝不缩写
+CREDIT_X, CREDIT_Y = 96, 1610        # 左下；基线在进度线 y1560 下方
+
+def credit_layer(im):
+    """全片常驻左下角制作提示（铁律 ⑰）：小字 + 上标小括号括住完整技能名。"""
+    d = ImageDraw.Draw(im)
+    x, y, rise = CREDIT_X, CREDIT_Y, 9
+    b = txt(im, "本片由", x, y, 23, DIM, "ls", maxw=400); x = b[2] + 9
+    b = txt(im, "Skill", x, y - 1, 20, DIM, "ls", maxw=200); x = b[2] + 8
+    b = txt(im, "(", x, y - rise, 27, ACCENT, "ls", maxw=100); x = b[2] + 1
+    b = txt(im, CREDIT_SKILL, x, y - rise, 25, ACCENT, "ls", maxw=700); x = b[2] + 1
+    b = txt(im, ")", x, y - rise, 27, ACCENT, "ls", maxw=100); x = b[2] + 10
+    txt(im, "制作", x, y, 23, DIM, "ls", maxw=200)
+```
+
+- `render_frame()` 末尾进度线之后调用 `credit_layer(im)`；`txt()` 为带 `maxw` 的文本助手，返回 `(x0, y0, x1, y1)`。
+- **字形坑**：Hiragino Sans GB 没有 `⁽` `⁾`（U+207D/E）字形，直接画会变豆腐块；用普通半角括号字号 +2px、抬高 9px 模拟上标。
+- **覆盖范围**：不管真人 / 数字人 / 动画优先，也不管重渲几轮、换素材、换封面、重出发布版，全片每帧都要有；只有用户当次明确要求改写或隐藏例外。动画优先阶段①可播预览建议带，阶段②正式成片必带。
+- **验收**：Step C 专门出左下角放大裁图用 Read 读图；Step E 首中末抽帧确认；交接文档「哪些勿改」写明；语义效果对照表的事实边界注明它是常驻固定层。
+- **其他画幅**：按 `CANVAS` 落位换算，不直接套竖版绝对像素（见 `aspect-ratio.md`）。
+
 ---
 
 ## 9. 交接文档规范（每条片子都要写）
