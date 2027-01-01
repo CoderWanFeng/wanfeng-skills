@@ -53,12 +53,13 @@ git clone https://atomgit.com/CoderWanFeng1/wanfeng-skills.git
 | 「这条口播帮我剪成晚枫风格的成片，开头先用实拍钩住」 | mograph-pro |
 | 「用数字人把这份文稿做成口播视频」 | wanfeng-digital-human |
 | 「给我推荐一个免费的 AI，我想做视频」 | wanfeng-free-ai-selector |
+| 「用这张官方截图制作小绿书」 | wanfeng-ai-image-post |
 
 ---
 
 ## 📚 Skill 一览
 
-22 个开源 Skill（含旗舰完整版 mograph-pro 与独立的 mograph-vlog），按场景分组（详细触发词与选用决策表见 [skills/README.md](skills/README.md)）：
+24 个开源 Skill（含旗舰完整版 mograph-pro 与独立的 mograph-vlog），按场景分组（详细触发词与选用决策表见 [skills/README.md](skills/README.md)）：
 
 ### 🔍 选题与资讯
 
@@ -75,6 +76,7 @@ git clone https://atomgit.com/CoderWanFeng1/wanfeng-skills.git
 |---|---|
 | [cover-hero](skills/cover-hero/) | 公众号 / 小红书 / 抖音等 8 平台的封面 + 配图（HTML 模板渲染；小红书 / 抖音有专用竖版模板，标题 / 副标题等文案可命令行注入，免手改 HTML）[👉 在线体验](https://qclaw.qq.com/as/BQ2Cw50sNfcy) |
 | [wanfeng-writing-partner](skills/wanfeng-writing-partner/) | 晚枫写作搭子：AI 热点 / 产品体验 / 官方资料 → 可直接发布的中文长文，9 步全流程（选题→标题→结构→配图→素材归档→引用→检查→本地排版预览一键复制→文章封面写完必问、放文章开头），一篇文章一个子目录、正文免图床（封面有图床用直链、没有用本地） |
+| [wanfeng-ai-image-post](skills/wanfeng-ai-image-post/) | 晚枫AI贴图：一张官方截图 → 公众号小绿书五件套（深墨绿封面 1080×1440 / 纯文本文案 / 原图字节原样归档 / 可重跑脚本 / 期次 README），标题 ≤20 字且 ≠ 封面大字，分栏目文案口径＋治理登记＋两根 QC 校验；只制作不发布 |
 | [mp-saver](skills/mp-saver/) | 不登录保存公众号文章为单文件 MHTML，离线可看、可直接喂 LLM；v2.0 起纯 Python 标准库零依赖，支持批量保存并生成 index.md 清单 [👉 介绍文章](https://www.python4office.cn/ads/ai/tools/公众号保存侠/20261116-公众号保存侠skill-不登录存成单个文件/) |
 | [doc-speedreader](skills/doc-speedreader/) | 晚枫速读侠：任意文档（PDF/Word/PPT 等 15+ 格式）一键转 Markdown + 摘要 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-doc-speedreader) |
 
@@ -100,6 +102,7 @@ git clone https://atomgit.com/CoderWanFeng1/wanfeng-skills.git
 | [opensource-housekeeper](skills/opensource-housekeeper/) | 晚枫开源管家：每次打开先问「今天想找哪方面的 AI 项目？」，选完方向跑遍国内外所有开源平台找项目，再零基础陪跑「找到 → 讲清 → 跑通 → 读懂 → 改一处用出效果」，也能反向发布 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-opensource-housekeeper) |
 | [repowiki-generator](skills/repowiki-generator/) | 晚枫知识库：为任意项目生成结构化 Wiki 文档，让 Agent 秒懂项目 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-repowiki-generator) |
 | [workbuddy-daily-credits](skills/workbuddy-daily-credits/) | WorkBuddy 成长中心每日积分自动领取（签到 / 猫猫旅行 / 开盲盒）[👉 介绍文章](https://www.python4office.cn/ads/ai/tools/WorkBuddy积分/20261116-workbuddy积分skill-签到猫猫盲盒自动领/) |
+| [wanfeng-ai-speed](skills/wanfeng-ai-speed/) | 晚枫AI加速器：AI 客户端变慢 / 卡顿 / 吃内存 / 占磁盘的只读体检（五层取证、自动发现本机客户端）→ 按性价比给动作 → 分级清理（默认预演、删除前过白名单，数据库 / 技能 / 会话历史 / 密钥不碰），macOS / Linux / Windows 三平台通用 |
 
 ### 📊 数据与运营
 
@@ -107,7 +110,7 @@ git clone https://atomgit.com/CoderWanFeng1/wanfeng-skills.git
 |---|---|
 | [wanfeng-hit-ops](skills/wanfeng-hit-ops/) | 晚枫爆款数据分析：多平台账号后台数据 → 归类 → 解析 → 爆款归因 → 月度运营报告。**不看播放量看每千播放涨粉与收藏**，识别真爆款与伪爆款，产出带数据范围声明与反例的复盘稿 |
 
-> **公开的 22 个 Skill 全部开源**：旗舰完整版 **mograph-pro** 的源码、文档与配套资产同样公开（MIT-0），与 **wanfeng-digital-human-pro** 一样不再单独售卖。仓库里另有 `mograph-pro-pay`，是私有 mograph-pro 的支付宝按任务授权适配器，只做验付与授权、不属于公开交付物，因此不计入上表。
+> **公开的 24 个 Skill 全部开源**：旗舰完整版 **mograph-pro** 的源码、文档与配套资产同样公开（MIT-0），与 **wanfeng-digital-human-pro** 一样不再单独售卖。仓库里另有 `mograph-pro-pay`，是私有 mograph-pro 的支付宝按任务授权适配器，只做验付与授权、不属于公开交付物，因此不计入上表。
 
 ---
 
@@ -117,6 +120,7 @@ Skill 之间相互独立，但串起来就是完整生产线：
 
 ```
 图文线   [选题雷达/AIHOT] → [wanfeng-writing-partner] 写长文（含配图/本地排版预览/文章封面）→ 发布
+小绿书线  一张官方截图 → [wanfeng-ai-image-post] 五件套（深墨绿封面 + 分栏目文案 + 治理登记 + QC）→ 发布
 短视频线  [选题] → [knowledge-short-video] 出镜片 / [ai-style-video] 不出镜 MG 片（竖版短视频或 3–15 分钟横版长片）→ 发布
 口播包装  已拍口播视频 + 讲稿 → [mograph] 弹卡动效成片 / [mograph-pro] 语义分镜 + Pexels 补素材（动画占比 ≤50%）+ 开头实拍钩子 → [cover-hero] 同视觉封面
 数字人线  文稿 / 自有录音 → [wanfeng-digital-human] 4–10 秒零成本短片，或 MiniMax H3 / 千问AI平台 HappyWan 长视频（可选 4K/HDR）
