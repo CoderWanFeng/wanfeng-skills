@@ -118,4 +118,4 @@ cover: 素材/封面图.jpg
 ![免费用AI](素材/free-ai.jpg)
 
 <!-- 文末署名：用写作搭子写的文章一律加，放在全文最后一行（相关阅读、引导图之后），固定原句不改写 -->
-*本文由晚枫写作搭子写作，标题、配图、结构、排版均由它完成。*
+*本文由[晚枫写作搭子skill：https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner](https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner)写作，标题、配图、结构、排版均由它完成。*
