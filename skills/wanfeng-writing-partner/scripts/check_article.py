@@ -26,7 +26,7 @@
     - 参考链接数量与格式（按类型）
     - 固定 Slogan（合作 / 身份公告类可省略）
     - 文末署名（必带：本文由晚枫写作搭子写作 + 标题 / 配图 / 结构 / 排版；
-      缺失 FAIL，写出但漏词或不在文章末尾 WARN）
+      放在「## 相关阅读」之后、最后一张引导图之前；缺失 FAIL，写出但漏词或位置不对 WARN）
     - 工作区隐私区检查：本地绝对路径 / file:// 链接 / 隐私区目录引用判 FAIL，
       隐私区典型事实特征词判 WARN（提示人工确认内容来源）
     - 实证写法 WARN：固定开场白 / 主动亮短板 / 共情自嘲 / 表格化 /
@@ -270,23 +270,33 @@ def check(title, fm, body, atype, article_dir=None):
     if not re.search(r"^##\s+相关阅读", body, re.MULTILINE):
         add(WARN, "缺少「## 相关阅读」小节")
 
-    # ---- 文末署名（用写作搭子写的文章必带，全文最后一行） ----
-    sig_prefix = "本文由晚枫写作搭子写作"
+    # ---- 文末署名（用写作搭子写的文章必带；放在「## 相关阅读」之后、最后一张引导图之前） ----
     sig_parts = ("标题", "配图", "结构", "排版")
-    sig_line = next((ln for ln in body.splitlines() if sig_prefix in ln), None)
-    if not sig_line:
+    ne_lines = [ln.strip() for ln in body.splitlines() if ln.strip()]
+    # 署名允许带超链接：[晚枫写作搭子：URL](URL)写作 / [晚枫写作搭子skill：URL](URL)写作
+    sig_re = re.compile(r"^\*?本文由.*晚枫写作搭子.*写作[，,]\s*标题")
+    sig_idx = next((k for k, ln in enumerate(ne_lines) if sig_re.search(ln)), None)
+    if sig_idx is None:
         add(FAIL, "缺少文末署名「*本文由晚枫写作搭子写作，标题、配图、结构、排版均由它完成。*」"
-                  "（放在全文最后一行）")
+                  "（放在「## 相关阅读」之后、最后一张引导图之前）")
     else:
+        sig_line = ne_lines[sig_idx]
         miss_parts = [p for p in sig_parts if p not in sig_line]
         if miss_parts:
             add(WARN, "文末署名未写全「标题 / 配图 / 结构 / 排版」，缺：%s"
                 % "、".join(miss_parts))
         else:
             add(OK, "文末署名存在（标题 / 配图 / 结构 / 排版）")
-        tail = [ln.strip() for ln in body.splitlines() if ln.strip()][-20:]
-        if not any(sig_prefix in ln for ln in tail):
-            add(WARN, "文末署名不在文章末尾，建议放到全文最后一行（相关阅读 / 引导图之后）")
+        rel_idx = next((k for k, ln in enumerate(ne_lines) if ln.startswith("## 相关阅读")), None)
+        after = ne_lines[sig_idx + 1:]
+        only_banner = len(after) == 0 or (len(after) == 1 and after[0].startswith("!["))
+        if rel_idx is not None and sig_idx < rel_idx:
+            add(WARN, "文末署名在「相关阅读」之前，建议放到「## 相关阅读」之后、最后一张引导图之前")
+        elif not only_banner:
+            add(WARN, "文末署名之后还有正文/其它内容，建议把署名放到「## 相关阅读」之后，"
+                      "其后只保留最后一张引导图（banner 不复制进公众号）")
+        else:
+            add(OK, "文末署名位置正确（相关阅读之后、引导图之前）")
 
     # ---- 实证写法（只 WARN，不硬判） ----
     if re.search(r"大家好[，,]\s*(我是|这里是)程序员晚枫", body):
