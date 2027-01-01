@@ -17,6 +17,9 @@ version: 2.2.1
 
 # 知识类短视频 · Skill 索引
 
+> **⚠️ 本 Skill 已停止更新（归档维护，末版 v2.2.1）。**
+> 现有能力**仍然可用**（口播稿 → 视觉 → 动画 → TTS → 渲染全流程），只是不再迭代代码与文档。
+
 > SkillHub 安装：https://skillhub.cn/skills/user_bf8c5b73/wanfeng-knowledge-short-video
 
 > 把任何"知识科普"内容做成一条可在小红书 / 抖音 / 视频号发布的完整竖版短视频。
