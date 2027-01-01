@@ -25,7 +25,7 @@
     - cover 必须是 http(s) URL 或图片文件路径（不能是目录）；本地封面文件须真实存在
     - 参考链接数量与格式（按类型）
     - 固定 Slogan（合作 / 身份公告类可省略）
-    - 文末署名（必带：本文由晚枫写作搭子写作 + 标题 / 配图 / 结构 / 排版；
+    - 文末署名（必带：本文由[晚枫写作搭子skill：https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner](https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner)写作 + 标题 / 配图 / 结构 / 排版；
       放在「## 相关阅读」之后、最后一张引导图之前；缺失 FAIL，写出但漏词或位置不对 WARN）
     - 工作区隐私区检查：本地绝对路径 / file:// 链接 / 隐私区目录引用判 FAIL，
       隐私区典型事实特征词判 WARN（提示人工确认内容来源）
@@ -277,7 +277,7 @@ def check(title, fm, body, atype, article_dir=None):
     sig_re = re.compile(r"^\*?本文由.*晚枫写作搭子.*写作[，,]\s*标题")
     sig_idx = next((k for k, ln in enumerate(ne_lines) if sig_re.search(ln)), None)
     if sig_idx is None:
-        add(FAIL, "缺少文末署名「*本文由晚枫写作搭子写作，标题、配图、结构、排版均由它完成。*」"
+        add(FAIL, "缺少文末署名「*本文由[晚枫写作搭子skill：https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner](https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner)写作，标题、配图、结构、排版均由它完成。*」"
                   "（放在「## 相关阅读」之后、最后一张引导图之前）")
     else:
         sig_line = ne_lines[sig_idx]

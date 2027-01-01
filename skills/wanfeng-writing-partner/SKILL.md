@@ -2,9 +2,9 @@
 name: wanfeng-writing-partner
 display_name: 晚枫写作搭子
 display_name_en: WanFeng Writing Partner
-description: 晚枫写作搭子：把热点事件、官方文档或产品体验变成一篇可以直接发布的中文长文。覆盖全流程——事实核验、按文章类型搭结构、利益前置标题、主动亮短板的反公关写法、配图（默认代码生图，多风格插图 + 网页截图）、素材归档（一篇文章一个子目录，不需要图床）、链接位置格式、分类型发布前检查、本地排版预览页（参考 MDnice）点「复制到公众号」带排版粘贴、文末固定署名「本文由晚枫写作搭子写作，标题、配图、结构、排版均由它完成。」，以及写完必问的文章封面（2350×1000 深墨绿主封面，放到文章开头，有图床用图床直链、没有用本地素材/）。不上传后台草稿、不调用公众号接口。写法来自 4 篇高互动实证文章归纳。触发词：「写篇文章」「帮我写教程」「这个产品写个评测」「把这篇改写成文章」「起个标题」「配图怎么做」「新建文章目录」「排版预览」「复制到公众号」「生成文章封面」。
-description_zh: "把任何 AI 热点、产品体验或官方资料，变成一篇可以直接发到公众号的中文长文。9 步走完全流程：事实核验、按类型搭结构、利益前置标题、主动亮短板、配图（默认代码生图多风格插图和网页截图）、素材归档（一篇文章一个子目录）、链接位置格式、分类型格式检查、本地排版预览页一键复制带排版的全文、文末固定署名「本文由晚枫写作搭子写作」，最后必问要不要生成 2.35:1 主封面（放文章开头，有图床用图床直链、没有用本地素材/）。不上传草稿、不调接口。写法来自 4 篇高互动实证文章归纳。"
-description_en: "Turn any AI news, product experience, or official document into a publish-ready Chinese long-form article. Full 9-step pipeline: fact verification, type-aware structure, benefit-first headlines, honest limitation disclosure, illustrations (code-drawn multi-style by default + web screenshots), a per-article asset folder, position-aware link formatting, type-aware pre-publish checks, a local typeset preview page with one-click 'copy to WeChat' (inline-styled HTML, no draft upload or API calls), a fixed author credit line at the very end ('本文由晚枫写作搭子写作'), and an article cover step that asks the user, renders a 2350×1000 cover, and places it at the article top (image-host URL if configured, otherwise a local 素材/ path). Patterns distilled from 4 high-engagement published articles."
+description: 晚枫写作搭子：把热点事件、官方文档或产品体验变成一篇可以直接发布的中文长文。覆盖全流程——事实核验、按文章类型搭结构、利益前置标题、主动亮短板的反公关写法、配图（默认代码生图，多风格插图 + 网页截图）、素材归档（一篇文章一个子目录，不需要图床）、链接位置格式、分类型发布前检查、本地排版预览页（参考 MDnice）点「复制到公众号」带排版粘贴、文末固定署名「本文由[晚枫写作搭子skill：https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner](https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner)写作，标题、配图、结构、排版均由它完成。」，以及写完必问的文章封面（2350×1000 深墨绿主封面，放到文章开头，有图床用图床直链、没有用本地素材/）。不上传后台草稿、不调用公众号接口。写法来自 4 篇高互动实证文章归纳。触发词：「写篇文章」「帮我写教程」「这个产品写个评测」「把这篇改写成文章」「起个标题」「配图怎么做」「新建文章目录」「排版预览」「复制到公众号」「生成文章封面」。
+description_zh: "把任何 AI 热点、产品体验或官方资料，变成一篇可以直接发到公众号的中文长文。9 步走完全流程：事实核验、按类型搭结构、利益前置标题、主动亮短板、配图（默认代码生图多风格插图和网页截图）、素材归档（一篇文章一个子目录）、链接位置格式、分类型格式检查、本地排版预览页一键复制带排版的全文、文末固定署名「本文由[晚枫写作搭子skill：https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner](https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner)写作」，最后必问要不要生成 2.35:1 主封面（放文章开头，有图床用图床直链、没有用本地素材/）。不上传草稿、不调接口。写法来自 4 篇高互动实证文章归纳。"
+description_en: "Turn any AI news, product experience, or official document into a publish-ready Chinese long-form article. Full 9-step pipeline: fact verification, type-aware structure, benefit-first headlines, honest limitation disclosure, illustrations (code-drawn multi-style by default + web screenshots), a per-article asset folder, position-aware link formatting, type-aware pre-publish checks, a local typeset preview page with one-click 'copy to WeChat' (inline-styled HTML, no draft upload or API calls), a fixed author credit line at the very end ('本文由[晚枫写作搭子skill：https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner](https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner)写作'), and an article cover step that asks the user, renders a 2350×1000 cover, and places it at the article top (image-host URL if configured, otherwise a local 素材/ path). Patterns distilled from 4 high-engagement published articles."
 version: 1.9.0
 author: 晚枫工作室
 examples_zh:
@@ -21,7 +21,7 @@ examples_en:
 
 > **它替你解决的事**：从「看到一个 AI 热点/产品，想写一篇公众号文章」到「本地有一份可以直接复制进编辑器的 Markdown 成稿 + 一张已经放进文章开头的公众号主封面」，中间所有步骤——查资料、起标题、搭结构、做配图、归档素材、检查格式、排版预览、生成封面——它都带你走一遍，**正文配图全程不需要图床**（只有封面在用户自己配好图床时才走图床直链）。
 >
-> **你会拿到**：一篇正文 ≥ 1500 汉字的中文长文 Markdown 文件，**不设字数上限**，放在「一篇文章一个子目录」的目录里（图片、GIF、参考资料都在该子目录的 素材/ 里），包含 frontmatter、正文、配图、参考链接和结尾（文末固定署名「本文由晚枫写作搭子写作，标题、配图、结构、排版均由它完成。」）。字数按正文汉字数算（不含标点、英文、数字、链接 URL 与 Markdown 符号），篇幅由内容需要决定，不为了凑数删内容。
+> **你会拿到**：一篇正文 ≥ 1500 汉字的中文长文 Markdown 文件，**不设字数上限**，放在「一篇文章一个子目录」的目录里（图片、GIF、参考资料都在该子目录的 素材/ 里），包含 frontmatter、正文、配图、参考链接和结尾（文末固定署名「本文由[晚枫写作搭子skill：https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner](https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner)写作，标题、配图、结构、排版均由它完成。」）。字数按正文汉字数算（不含标点、英文、数字、链接 URL 与 Markdown 符号），篇幅由内容需要决定，不为了凑数删内容。
 >
 > **最后还多给一份**：本地排版预览页（HTML），打开就能看到公众号里的实际排版效果——预览直接引用本地图片；点「复制到公众号」时本地图自动压缩内嵌、随正文一起粘过去，**不上传后台草稿、不调用任何接口、不联网、不需要图床**。
 >
@@ -295,7 +295,7 @@ cover: 已验证的封面图URL或素材/封面图.jpg
 - [ ] 链接按位置包装：单独成段用 `> 引用块`，嵌入正文用英文引号 `"` 包住
 - [ ] ⭐ 参考链接：科普 / 评测 / 福利类 ≥ 3 条；纯教程 / 公告类不强求
 - [ ] ⭐ 结尾 Slogan：教程 / 福利 / 发布类一字不差；合作公告类可省略
-- [ ] **文末署名**：固定写 `*本文由晚枫写作搭子写作，标题、配图、结构、排版均由它完成。*`（用写作搭子写的文章一律加，放在「## 相关阅读」之后、最后一张引导图之前；复制到公众号时复制到这一行为止，末尾引导图不复制）
+- [ ] **文末署名**：固定写 `*本文由[晚枫写作搭子skill：https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner](https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner)写作，标题、配图、结构、排版均由它完成。*`（用写作搭子写的文章一律加，放在「## 相关阅读」之后、最后一张引导图之前；复制到公众号时复制到这一行为止，末尾引导图不复制）
 - [ ] 代码围栏配对（` ``` ` 数量为偶数），且**每处代码块都标了语言类型**（`bash` / `python` / `json` / `yaml` / `markdown`）——不写裸 ` ``` `，也不用 `text` / `txt` / `plaintext`（发布工具的高亮词表不认，会被拦截）
 - [ ] 已生成排版预览页（第 8 步），`checks` 全绿、本地图已内嵌或已把手动插入清单转告用户，并用复制按钮自测一次
 - [ ] 第 8 步交付后已问过用户要不要生成文章封面（第 9 步）；用户同意的话，封面已放到文章开头两处、地址一致（本地文件真实存在，或图床直链已校验）

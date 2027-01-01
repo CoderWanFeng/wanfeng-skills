@@ -17,15 +17,15 @@
 - **写法来自 4 篇高互动实证文章**：利益前置标题、第一句给结果、主动亮短板、共情自嘲、决策信息表格化、结尾按类型（见 `references/viral-patterns.md`）
 - **按文章类型分叉**：科普 / 教程 / 产品发布 / 免费福利 / 合作公告，不再一刀切「必含 AI 原理段、≤3 小节、Slogan 必写」
 - 配图默认**代码生图**（不调生图模型）：`scripts/illustrate.py`，5 种风格（默认 `mograph` 剪视频（晚枫）；另有 warm / ink / note / editorial）× 6 种版式（flow / compare / checklist / quote / stats / heatmap），图里的字全部来自文章原文，spec 字段不合法会直接报错不出图；另有暖白示例图脚本与截图脱敏流程
-- 附带按类型判定的文章格式自检脚本，发布前一键过一遍硬性规则；文末固定署名「本文由晚枫写作搭子写作，标题、配图、结构、排版均由它完成。」
+- 附带按类型判定的文章格式自检脚本，发布前一键过一遍硬性规则；文末固定署名「本文由[晚枫写作搭子skill：https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner](https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner)写作，标题、配图、结构、排版均由它完成。」
 
 ---
 
 ## v1.9.0：文末固定署名（用写作搭子写的文章都加）
 
-- **新增文末署名硬规则**：固定写 `*本文由晚枫写作搭子写作，标题、配图、结构、排版均由它完成。*`，放在「## 相关阅读」之后、最后一张引导图之前（复制到公众号时复制到这一行（含）为止，末尾引导图不复制）。凡是用写作搭子写的文章一律加，四个词「标题 / 配图 / 结构 / 排版」逐字保留，不改成同义词。
+- **新增文末署名硬规则**：固定写 `*本文由[晚枫写作搭子skill：https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner](https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner)写作，标题、配图、结构、排版均由它完成。*`，放在「## 相关阅读」之后、最后一张引导图之前（复制到公众号时复制到这一行（含）为止，末尾引导图不复制）。凡是用写作搭子写的文章一律加，四个词「标题 / 配图 / 结构 / 排版」逐字保留，不改成同义词。
 - **同步更新**：`SKILL.md`（v1.9.0，流程框图 `[结尾]` 行 + 第 7 步检查清单 + 顶部说明与三处 description）、`references/writing-guide.md` §八 新增第 10 项 + 通用骨架、`templates/article-template.md`（文末示例句）、`scripts/check_article.py`（新增文末署名检查）。
-- **自检脚本**：`check_article.py` 找不到「本文由晚枫写作搭子写作」（允许带超链接）判 FAIL；写出但漏「标题 / 配图 / 结构 / 排版」，或署名不在「## 相关阅读」之后 / 其后还有其它内容（最后一张引导图除外）判 WARN。
+- **自检脚本**：`check_article.py` 找不到「本文由[晚枫写作搭子skill：https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner](https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner)写作」（允许带超链接）判 FAIL；写出但漏「标题 / 配图 / 结构 / 排版」，或署名不在「## 相关阅读」之后 / 其后还有其它内容（最后一张引导图除外）判 WARN。
 
 ## v1.8.0：第 9 步 · 文章封面（写完必问，放到文章开头）
 

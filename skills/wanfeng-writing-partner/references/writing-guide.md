@@ -200,7 +200,7 @@ cover: 已验证可访问的图片URL（或本文素材目录下的相对路径�
 8. **文末署名（必带，放在 `## 相关阅读` 之后）**：
 
     ```markdown
-    *本文由晚枫写作搭子写作，标题、配图、结构、排版均由它完成。*
+    *本文由[晚枫写作搭子skill：https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner](https://github.com/CoderWanFeng/wanfeng-skills/tree/main/skills/wanfeng-writing-partner)写作，标题、配图、结构、排版均由它完成。*
     ```
 
     凡是用写作搭子写的文章都加这一句，放在「## 相关阅读」之后、最后一张引导图之前；复制到公众号时复制到这一行（含）为止，末尾引导图不复制。不塞进「参考链接」列表，不另起小标题。四个词「标题、配图、结构、排版」逐字保留，不改成「图文」「编排」之类同义词。
