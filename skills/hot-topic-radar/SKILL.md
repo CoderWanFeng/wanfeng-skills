@@ -17,6 +17,9 @@ description: 自媒体选题雷达。7×24h 监控全网热搜（微博/抖音/�
 
 # 自媒体热点雷达 · Hot Topic Radar
 
+> **⚠️ 本 Skill 已停止更新（归档维护，末版 v1.0.1）。**
+> 现有能力**仍然可用**，只是不再迭代代码与文档；平台热搜接口变动后不再跟进修复。
+
 > SkillHub 安装：https://skillhub.cn/skills/user_bf8c5b73/wanfeng-hot-topic-radar
 
 > **本文件做什么**：监控全网热搜 → 按关键词/领域过滤打分 → 输出今天的 TOP 选题清单 → **到此结束**。
