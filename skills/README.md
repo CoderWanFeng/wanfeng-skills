@@ -9,21 +9,21 @@
 
 | Skill | 用途 | 适用场景 | 触发词举例 | 在线体验 |
 |---|---|---|---|---|
-| [**aihot-topic-selector**](aihot-topic-selector/) | 从 AIHOT 热点数据里每天自动选题 | 自媒体日常选题、内容运营 | 「今天 AI 有什么热点」「按热点选个题」 | — |
-| [**hot-topic-radar**](hot-topic-radar/) | 7×24h 监控全网热搜，按关键词过滤 + 热度打分 | 自媒体选题雷达、跨平台聚合 | 「监控 XX 话题」「全网热搜」「今天值得跟什么」 | — |
-| [**cover-hero**](cover-hero/) | 给公众号文章做封面 + 正文配图（HyperFrames 风格） | 公众号配图、长文视觉 | 「做公众号封面」「配张图」「头图」 | [👉 封面侠](https://qclaw.qq.com/as/BQ2Cw50sNfcy) |
+| [**aihot-topic-selector**](aihot-topic-selector/)（已归档） | 从 AIHOT 热点数据里每天自动选题 | 自媒体日常选题、内容运营 | 「今天 AI 有什么热点」「按热点选个题」 | — |
+| [**hot-topic-radar**](hot-topic-radar/)（已归档） | 7×24h 监控全网热搜，按关键词过滤 + 热度打分 | 自媒体选题雷达、跨平台聚合 | 「监控 XX 话题」「全网热搜」「今天值得跟什么」 | — |
+| [**cover-hero**](cover-hero/)（已归档） | 给公众号文章做封面 + 正文配图（HyperFrames 风格） | 公众号配图、长文视觉 | 「做公众号封面」「配张图」「头图」 | [👉 封面侠](https://qclaw.qq.com/as/BQ2Cw50sNfcy) |
 | [**wanfeng-writing-partner**](wanfeng-writing-partner/) | 晚枫写作搭子：把 AI 热点 / 产品体验 / 官方资料变成一篇可直接发布的中文长文，9 步走完全流程（选题→起标题→搭结构→配图→素材归档→插引用→发布前检查→本地排版预览一键复制→文章封面写完必问、放文章开头），一篇文章一个子目录、正文配图不需要图床，含 5 风格 × 6 版式代码生图脚本（默认 mograph）、截图脱敏方法、文章自检脚本与 `cover_maker.py` 直绘 2350×1000 文章封面、文末固定署名（本文由晚枫写作搭子写作，标题 / 配图 / 结构 / 排版） | 公众号 / 知乎长文写作、教程评测、配图、本地排版预览与文章封面 | 「写篇文章」「帮我写教程」「这个产品写个评测」「起个标题」「配图怎么做」「新建文章目录」「排版预览」「复制到公众号」「生成文章封面」 | — |
-| [**mp-saver**](mp-saver/) | 不登录保存公众号文章为单文件 MHTML（HTML + base64 内嵌图片，离线可看）。v2.0 起零依赖（只用 Python 标准库 urllib） | 公众号文章收藏、批量存档、喂 LLM | 「保存公众号文章」「下载公众号文章」「不登录存公众号」 | — |
+| [**mp-saver**](mp-saver/)（已归档） | 不登录保存公众号文章为单文件 MHTML（HTML + base64 内嵌图片，离线可看）。v2.0 起零依赖（只用 Python 标准库 urllib） | 公众号文章收藏、批量存档、喂 LLM | 「保存公众号文章」「下载公众号文章」「不登录存公众号」 | — |
 | [**doc-speedreader**](doc-speedreader/) | 把 PDF、Word、PPT、Excel、图片、音频等文档转成 Markdown，并生成摘要或完整副本 | 文档速读、资料整理、喂 LLM | 「速读这份 PDF」「转成 Markdown」「给我摘要」 | [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-doc-speedreader) |
-| [**knowledge-short-video**](knowledge-short-video/) | 知识类短视频全流程（口播稿 → 视觉 → 动画 → TTS → 渲染） | 短视频制作、知识科普 | 「做条知识视频」「短视频口播稿」 | — |
+| [**knowledge-short-video**](knowledge-short-video/)（已归档） | 知识类短视频全流程（口播稿 → 视觉 → 动画 → TTS → 渲染） | 短视频制作、知识科普 | 「做条知识视频」「短视频口播稿」 | — |
 | [**personal-website-builder**](personal-website-builder/) | 对话式引导创建个人网站（博客/知识库/作品集/简历） | 个人建站、博客搭建 | 「我想做个博客」「搭个个人网站」「建个简历站」 | [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-personal-website-builder) |
 | [**opensource-housekeeper**](opensource-housekeeper/) | 晚枫开源管家：给零基础小白做开源项目陪跑——找到项目 → 讲清它是干嘛的 → 拉下来跑起来 → 读懂它 → 改一处、用出效果；也能反向发布项目、生成项目文档 | 开源小白、学用开源项目、跨平台发布 | 「我想学 XX 怎么用」「这项目干嘛」「帮我推到 GitHub」「拉一下 llama.cpp 跑起来」 | [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-opensource-housekeeper) |
 | [**repowiki-generator**](repowiki-generator/) | 为任意项目生成结构化 Wiki，帮助用户和 Agent 快速理解项目 | 项目文档、知识库、代码导览 | 「给这个项目生成 Wiki」「帮我整理项目文档」 | [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-repowiki-generator) |
 | [**free-ai-models**](free-ai-models/) | 搜罗全网可以免费使用的大模型（直接用 / 软件内置 / 平台免费额度） | 找免费 GPT/Claude/Gemini、找软件里能白嫖的模型、找永久免费 API | 「免费大模型」「GPT 免费吗」「Cursor 里哪个免费」「API 免费额度」 | — |
-| [**workbuddy-daily-credits**](workbuddy-daily-credits/) | WorkBuddy 成长中心每日积分领取、猫猫旅行和盲盒操作 | WorkBuddy 日常任务、积分管理 | 「领取每日积分」「帮我签到」「开盲盒」 | — |
+| [**workbuddy-daily-credits**](workbuddy-daily-credits/)（已归档） | WorkBuddy 成长中心每日积分领取、猫猫旅行和盲盒操作 | WorkBuddy 日常任务、积分管理 | 「领取每日积分」「帮我签到」「开盲盒」 | — |
 | [**wanfeng-digital-human**](wanfeng-digital-human/) | 数字人视频，**两条路线任选**：路线一用软件自带积分生成 4–10 秒零成本短片（不填密钥、不绑支付、素材随手给都能玩）；路线二生成长视频，画面后端可选 MiniMax H3 或千问AI平台 HappyWan（可出 4K/HDR），文稿或你自己的录音都能驱动口型，画质档位任选、按秒计费、**素材先体检再开工** | 数字人口播、不露脸出镜、照片说话、先花零成本试效果、要做长的数字人视频、用我自己的录音、用最好的画质、用千问 / HappyWan 出 4K | 「做个数字人视频」「让我的照片说话」「AI 替我说话」「做一条十秒口播」「用积分做数字人」「生成长一点的数字人视频」「我有录音，用它驱动数字人」「用最好的画质生成数字人」「用千问生成数字人」「用 HappyWan 出数字人」 | — |
 | [**wanfeng-digital-human-pro**](wanfeng-digital-human-pro/) | **⚠️ 已停止更新（归档维护，末版 v4.1.0）**，日常做数字人都用 [wanfeng-digital-human](wanfeng-digital-human/)（短片 / 长片 / 4K·HDR 都覆盖）。开源、不单独售卖：一次对接八家平台（可灵 / Vidu / HeyGen / D-ID / 百炼万相 / 火山 / MiniMax / ComfyUI 自托管），本地先体检素材与报价，再调官方 API 直接出片；只有普通版没接的平台才需要它 | 要普通版没接的平台（可灵 / Vidu / HeyGen / D-ID / 百炼万相 / 火山 / ComfyUI）、跨平台比价、历史项目归档维护 | 「用可灵生成数字人」「用 Vidu 出数字人」「数字人平台对比」 | — |
-| [**mograph**](mograph/) | 晚枫自动剪视频开源基础版：通用路径按内容生成口播包装；现有晚枫专用路径和封面示例继续作为基础体验保留。需要完整维护版、配套资产、持续更新与交付支持时，选择文末的旗舰开源版 mograph-pro | 口播视频包装、出镜科普、lower-third 数据卡、体验晚枫固定调性 | 「自动剪辑」「口播加动画」「给视频贴片」「上下左右弹卡」「加数据卡」「晚枫专用」 | [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-mograph) |
+| [**mograph**](mograph/)（已归档） | 晚枫自动剪视频开源基础版：通用路径按内容生成口播包装；现有晚枫专用路径和封面示例继续作为基础体验保留。需要完整维护版、配套资产、持续更新与交付支持时，选择文末的旗舰开源版 mograph-pro | 口播视频包装、出镜科普、lower-third 数据卡、体验晚枫固定调性 | 「自动剪辑」「口播加动画」「给视频贴片」「上下左右弹卡」「加数据卡」「晚枫专用」 | [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-mograph) |
 | [**mograph-vlog**](mograph-vlog/) | 晚枫自动剪vlog：**素材先行的日常碎片 vlog 线**。只给一个装随手拍视频 / 照片的目录，AI 真看镜头（扫描时长 / 旋转 / 音轨 + 抽帧接触表）→ 选叙事形式 → 写第一人称旁白 → 排转场与丰富动效 → 先出几秒样片再出成片。**不要求口播视频、稿子、字幕、数字人或固定封面**；旁白不逐条念画面花字；可用本人既有克隆音色（加速只做一次并按实测时长回填）；画幅按发布平台单独排（视频号 9:16） | 出差 / 旅行 / 活动记录、日常随手拍、照片视频混剪、只想发视频号竖版 | 「把这些随手拍剪成vlog」「没有稿子只有视频和照片」「你先选形式，动画丰富一点」「先出5秒看转场」「用我的克隆声音配音」「只要竖版」 | — |
 | [**ai-style-video**](ai-style-video/) | **一句话生成 AI 视频，分两类片子**：**分类 1（默认）竖版 MG 短视频**——任意素材（描述/文档/截图/数据）→ 24–25s / 9 场景，**开场四问**：选风格（A–H + I 自定义）→ 选画幅（9:16 / 2:3 / 4:5 / 1:1 / 16:9 / 4:3，与风格互相独立）→ 选配音（S 静音 / V1 系统电子音 / V2 本地模型克隆音色）→ 交素材。**分类 2 横版长视频**——已有的口播/录屏 + 字幕 → 3–15 分钟 16:9 无人出镜长片（画面全自绘、只借原声），**开场三问**：平台与时长 → 声音与字幕 → 封面。自带文字重叠检测、缺素材占位、跨平台字体解析、画幅适配层、节拍闸、ffmpeg 混流 | 不出镜的 MG 短视频、产品/功能/事件/教程解读、要横版（B站/YouTube）也要竖版（抖音/小红书）、想克隆自己音色配音、已有录屏想做成几分钟的长片 | 「做条不出镜的 MG 视频」「选个风格重做这条」「这条改横屏」「用我的声音念这段」「素材要哪些」「证据图发虚」「我这条口播剪成几分钟的长片」「我不出镜，只借声音」 | [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-ai-style-video) |
 | [**wanfeng-ai-model**](wanfeng-ai-model/) | 晚枫模特换装：模特图 + 服装图 → 分步确认参数，自动换装、生成卡点音乐、合成 9:16 短片并逐帧质检 | AI 试衣、模特走秀、一套模特 × N 套服装批量生产 | 「晚枫模特换装」「AI 模特」「试衣视频」「换装视频」「服装上身」「模特走秀」 | — |
@@ -60,15 +60,15 @@ aihot-topic-selector  partner
 mp-saver
 ```
 
-- **[aihot-topic-selector](aihot-topic-selector/)** — AI 领域专属：每天从 AIHOT 拉热点，按 2 问选 1 条，建 task 目录
-- **[hot-topic-radar](hot-topic-radar/)** — 全网通用：自定义关键词 + 多平台 + 记忆去重，适合任何垂直领域
-- **[cover-hero](cover-hero/)** — 配图：6 套模板 + 严格视觉 DNA + Puppeteer 渲染
+- **[aihot-topic-selector](aihot-topic-selector/)（已归档）** — AI 领域专属：每天从 AIHOT 拉热点，按 2 问选 1 条，建 task 目录
+- **[hot-topic-radar](hot-topic-radar/)（已归档）** — 全网通用：自定义关键词 + 多平台 + 记忆去重，适合任何垂直领域
+- **[cover-hero](cover-hero/)（已归档）** — 配图：6 套模板 + 严格视觉 DNA + Puppeteer 渲染
 - **[wanfeng-writing-partner](wanfeng-writing-partner/)** — 长文写作搭子：从选题到成稿 9 步全流程，一篇文章一个子目录、正文配图不需要图床；含 5 风格 × 6 版式代码生图（默认 mograph）、截图脱敏、格式自检、本地排版预览一键复制到公众号，第 9 步写完必问的文章封面（`cover_maker.py` 直绘 2350×1000，放到文章开头，有图床用直链、没有用本地；不携带任何人的图床信息）；文末固定署名「本文由晚枫写作搭子写作，标题、配图、结构、排版均由它完成。」
-- **[mp-saver](mp-saver/)** — 公众号文章保存器：v2.0 纯 HTTP 版 → MHTML 单文件，不登录、双击可看；v2.0 起只需 Python 标准库
-- **[knowledge-short-video](knowledge-short-video/)** — 短视频：覆盖 20+ 步骤，从口播稿到渲染产物
+- **[mp-saver](mp-saver/)（已归档）** — 公众号文章保存器：v2.0 纯 HTTP 版 → MHTML 单文件，不登录、双击可看；v2.0 起只需 Python 标准库
+- **[knowledge-short-video](knowledge-short-video/)（已归档）** — 短视频：覆盖 20+ 步骤，从口播稿到渲染产物
 - **[wanfeng-digital-human](wanfeng-digital-human/)** — 数字人，两条路线：零成本短片（4–10 秒，只扣软件积分）或长视频（画面后端可选 MiniMax H3 / 千问AI平台 HappyWan，可出 4K/HDR；文稿 / 自带录音驱动口型，画质档位任选，素材先体检）
 - **[wanfeng-digital-human-pro](wanfeng-digital-human-pro/)** — **已停止更新（归档维护，末版 v4.1.0）**：开源数字人 Pro，一次对接八家平台（可灵 / Vidu / HeyGen / D-ID / 百炼万相 / 火山 / MiniMax / ComfyUI 自托管）直接出片，本地先体检素材与报价；不单独售卖，第三方生成费用另计。日常做数字人都用 `wanfeng-digital-human`，只有它没接的平台才用这个
-- **[mograph](mograph/)** — 晚枫自动剪视频开源基础版：真人已出镜的视频 + 口播稿 → 按讲话内容在四周弹卡，保留现有晚枫路径与封面示例
+- **[mograph](mograph/)（已归档）** — 晚枫自动剪视频开源基础版：真人已出镜的视频 + 口播稿 → 按讲话内容在四周弹卡，保留现有晚枫路径与封面示例
 - **[mograph-vlog](mograph-vlog/)** — 晚枫自动剪vlog：随手拍的视频 / 照片目录 → AI 看素材选形式、写第一人称旁白、排转场与动效，先出几秒样片；不需要口播或稿子
 - **[ai-style-video](ai-style-video/)** — 晚枫AI动画，不出镜的两类片子：**分类 1** 竖版 MG 短片（任何选题 → 选风格 8 种 + 自定义 → 选画幅 6 种，竖屏到横屏都行 → 选配音 → 按清单交素材 → 样片）；**分类 2** 横版长视频（已有口播/录屏 + 字幕 → 定平台与时长 → 定声音与字幕 → 选封面套数 → 3–15 分钟 16:9 全自绘长片，过节拍闸验收）
 - **[wanfeng-ai-model](wanfeng-ai-model/)** — 晚枫模特换装：分步确认素材与出片参数，自动完成换装、卡点音乐、短片合成和逐帧质检；生成前确认积分
@@ -91,12 +91,12 @@ mp-saver
 
 | 你想做的事 | 用这个 skill |
 |---|---|
-| 我要做自媒体，从哪开始找选题？ | [hot-topic-radar](hot-topic-radar/) |
-| AI 领域怎么选今天的话题？ | [aihot-topic-selector](aihot-topic-selector/) |
-| 文章写完了，给它配个封面 | [cover-hero](cover-hero/) |
+| 我要做自媒体，从哪开始找选题？ | [hot-topic-radar](hot-topic-radar/)（已归档） |
+| AI 领域怎么选今天的话题？ | [aihot-topic-selector](aihot-topic-selector/)（已归档） |
+| 文章写完了，给它配个封面 | [cover-hero](cover-hero/)（已归档） |
 | 我有个 AI 热点 / 产品，想写成一篇公众号长文 | [wanfeng-writing-partner](wanfeng-writing-partner/) |
 | 长文要配图 / 截图脱敏 / 素材归档 / 本地排版预览 / 发布前查格式 / 文章封面 | [wanfeng-writing-partner](wanfeng-writing-partner/) |
-| 我想做短视频，怎么起步？ | [knowledge-short-video](knowledge-short-video/) |
+| 我想做短视频，怎么起步？ | [knowledge-short-video](knowledge-short-video/)（已归档） |
 | 我想零成本试一条会说话的数字人短片 | [wanfeng-digital-human](wanfeng-digital-human/) |
 | 我要一条长一点的数字人视频，或者用我自己的录音驱动口型 | [wanfeng-digital-human](wanfeng-digital-human/) |
 | 我要用最好的画质生成数字人，能接受多花点钱 | [wanfeng-digital-human](wanfeng-digital-human/) |
@@ -107,10 +107,10 @@ mp-saver
 | 我想把代码推到 GitHub | [opensource-housekeeper](opensource-housekeeper/) |
 | 我想学一个开源项目、把它真正用起来 | [opensource-housekeeper](opensource-housekeeper/) |
 | 今天想找点 AI 项目看看（不知道具体名字） | [opensource-housekeeper](opensource-housekeeper/) |
-| 我想把公众号文章存本地（不登录） | [mp-saver](mp-saver/) |
+| 我想把公众号文章存本地（不登录） | [mp-saver](mp-saver/)（已归档） |
 | 哪个大模型能白嫖？Cursor 里哪个能白嫖？哪个 API 有免费额度？ | [free-ai-models](free-ai-models/) |
 | 我想按用途让人帮我挑一个免费 AI，不想看长名单 | [wanfeng-free-ai-selector](wanfeng-free-ai-selector/) |
-| 视频已经拍好了，只想在讲话时旁边弹出数据卡 / 图表 | [mograph](mograph/) |
+| 视频已经拍好了，只想在讲话时旁边弹出数据卡 / 图表 | [mograph](mograph/)（已归档） |
 | 要一条自己账号固定调性的成片，还要封面换皮 | [mograph-pro（旗舰开源版）](mograph-pro/) |
 | 只有一堆随手拍的视频和照片，没录口播也没写稿，想剪成 vlog | [mograph-vlog（晚枫自动剪vlog）](mograph-vlog/) |
 | 手上有一堆资料（官网/公告/数据），想快速出条短视频（竖屏横屏都行），人不出镜 | [ai-style-video](ai-style-video/) 分类 1 |

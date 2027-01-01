@@ -65,8 +65,8 @@ git clone https://atomgit.com/CoderWanFeng1/wanfeng-skills.git
 
 | Skill | 一句话用途 |
 |---|---|
-| [aihot-topic-selector](skills/aihot-topic-selector/) | 每天从 AIHOT 热点数据里自动选题，建 task 目录 [👉 介绍文章](https://www.python4office.cn/ads/ai/tools/AI热点选题/20261116-aihot选题skill-每天自动选一条/) |
-| [hot-topic-radar](skills/hot-topic-radar/) | 7×24h 监控全网热搜，按关键词过滤 + 热度打分 [👉 介绍文章](https://www.python4office.cn/ads/ai/tools/选题雷达/20261116-选题雷达skill-全网热搜自动收集打分/) |
+| [aihot-topic-selector](skills/aihot-topic-selector/)（已归档） | 每天从 AIHOT 热点数据里自动选题，建 task 目录 [👉 介绍文章](https://www.python4office.cn/ads/ai/tools/AI热点选题/20261116-aihot选题skill-每天自动选一条/) |
+| [hot-topic-radar](skills/hot-topic-radar/)（已归档） | 7×24h 监控全网热搜，按关键词过滤 + 热度打分 [👉 介绍文章](https://www.python4office.cn/ads/ai/tools/选题雷达/20261116-选题雷达skill-全网热搜自动收集打分/) |
 | [free-ai-models](skills/free-ai-models/) | 搜罗全网可白嫖的大模型（免费站点 / 软件内置 / API 额度）[👉 介绍文章](https://www.python4office.cn/ads/ai/tools/免费大模型查找器/20261116-免费大模型查找器skill-3轮对话问出能白嫖的大模型/) |
 | [wanfeng-free-ai-selector](skills/wanfeng-free-ai-selector/) | 晚枫免费 AI 选择器：两问（想做什么 × 打算怎么用）→ 2–3 个能上手的推荐，附实测教程、保质期判断与踩坑提醒（过期或复核超 30 天不出卡，资格不够先给条件备选）[👉 介绍文章](https://www.python4office.cn/ads/ai/tools/晚枫免费AI选择器/261203-101条里挑3个-我的免费AI选择器只问两句话/) [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-free-ai-selector) |
 
@@ -74,20 +74,20 @@ git clone https://atomgit.com/CoderWanFeng1/wanfeng-skills.git
 
 | Skill | 一句话用途 |
 |---|---|
-| [cover-hero](skills/cover-hero/) | 公众号 / 小红书 / 抖音等 8 平台的封面 + 配图（HTML 模板渲染；小红书 / 抖音有专用竖版模板，标题 / 副标题等文案可命令行注入，免手改 HTML）[👉 在线体验](https://qclaw.qq.com/as/BQ2Cw50sNfcy) |
+| [cover-hero](skills/cover-hero/)（已归档） | 公众号 / 小红书 / 抖音等 8 平台的封面 + 配图（HTML 模板渲染；小红书 / 抖音有专用竖版模板，标题 / 副标题等文案可命令行注入，免手改 HTML）[👉 在线体验](https://qclaw.qq.com/as/BQ2Cw50sNfcy) |
 | [wanfeng-writing-partner](skills/wanfeng-writing-partner/) | 晚枫写作搭子：AI 热点 / 产品体验 / 官方资料 → 可直接发布的中文长文，9 步全流程（选题→标题→结构→配图→素材归档→引用→检查→本地排版预览一键复制→文章封面写完必问、放文章开头），一篇文章一个子目录、正文免图床（封面有图床用直链、没有用本地） |
 | [wanfeng-ai-image-post](skills/wanfeng-ai-image-post/) | 晚枫AI贴图：一张官方截图 → 公众号小绿书五件套（深墨绿封面 1080×1440 / 纯文本文案 / 原图字节原样归档 / 可重跑脚本 / 期次 README），标题 ≤20 字且 ≠ 封面大字，分栏目文案口径＋治理登记＋两根 QC 校验；只制作不发布 |
-| [mp-saver](skills/mp-saver/) | 不登录保存公众号文章为单文件 MHTML，离线可看、可直接喂 LLM；v2.0 起纯 Python 标准库零依赖，支持批量保存并生成 index.md 清单 [👉 介绍文章](https://www.python4office.cn/ads/ai/tools/公众号保存侠/20261116-公众号保存侠skill-不登录存成单个文件/) |
+| [mp-saver](skills/mp-saver/)（已归档） | 不登录保存公众号文章为单文件 MHTML，离线可看、可直接喂 LLM；v2.0 起纯 Python 标准库零依赖，支持批量保存并生成 index.md 清单 [👉 介绍文章](https://www.python4office.cn/ads/ai/tools/公众号保存侠/20261116-公众号保存侠skill-不登录存成单个文件/) |
 | [doc-speedreader](skills/doc-speedreader/) | 晚枫速读侠：任意文档（PDF/Word/PPT 等 15+ 格式）一键转 Markdown + 摘要 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-doc-speedreader) |
 
 ### 🎬 短视频
 
 | Skill | 一句话用途 |
 |---|---|
-| [knowledge-short-video](skills/knowledge-short-video/) | 知识类短视频全流程：口播稿 → 视觉 → 动画 → TTS → 渲染 [👉 介绍文章](https://www.python4office.cn/ads/ai/tools/知识短视频/20261116-知识短视频skill-口播稿到成片一条命令/) |
+| [knowledge-short-video](skills/knowledge-short-video/)（已归档） | 知识类短视频全流程：口播稿 → 视觉 → 动画 → TTS → 渲染 [👉 介绍文章](https://www.python4office.cn/ads/ai/tools/知识短视频/20261116-知识短视频skill-口播稿到成片一条命令/) |
 | [ai-style-video](skills/ai-style-video/) | 晚枫AI动画：一句话生成 MG 短视频，8 风格 × 6 画幅 × 3 配音档，全程零付费；另可做 3–15 分钟 16:9 横版不露脸长片（已有口播 / 录屏 + SRT，画面全自绘）[👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-ai-style-video) |
 | [wanfeng-ai-model](skills/wanfeng-ai-model/) | 晚枫模特换装：模特图 + 服装图 → 分步确认参数，自动换装、生成卡点音乐、合成 9:16 短片并逐帧质检（生成前确认积分） |
-| [mograph](skills/mograph/) | 晚枫自动剪视频：给真人口播视频按讲话内容定时弹出字卡 / 数据 / 图表并渲染成片 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-mograph) |
+| [mograph](skills/mograph/)（已归档） | 晚枫自动剪视频：给真人口播视频按讲话内容定时弹出字卡 / 数据 / 图表并渲染成片 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-mograph) |
 | [mograph-pro（旗舰开源版）](skills/mograph-pro/) | 开头先选「我自己提供口播 / 用数字人生成口播」，选完再走对应成片流程：语义分镜、逐帧动效、宽屏可选、品牌 logo 自动采集、字幕校订（字幕里品牌名写法先问你改不改）、响度归一、封面换皮；素材不够或自绘动画将超 50% 时去 Pexels 补主题相关可商用素材，动画占比实测 ≤50%；开头前几秒先用实拍素材钩住观众（用户素材优先 → Pexels 实拍 → 自绘兜底）；源码、文档、引擎全部开源（MIT-0） |
 | [mograph-vlog（晚枫自动剪vlog）](skills/mograph-vlog/) | 日常碎片 vlog：只给随手拍的视频 / 照片目录，AI 看素材、选形式、写第一人称旁白、排转场与动效，先出几秒样片再成片；不需要口播、稿子或数字人 |
 | [wanfeng-digital-human](skills/wanfeng-digital-human/) | 数字人两条路：4–10 秒短片零成本（只扣软件积分）；或用 MiniMax H3 / 千问AI平台 HappyWan 生成长视频（可选 4K/HDR），文稿 / 自有录音驱动口型、画质档位按秒计费 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-digital-human) |
@@ -101,7 +101,7 @@ git clone https://atomgit.com/CoderWanFeng1/wanfeng-skills.git
 | [personal-website-builder](skills/personal-website-builder/) | 对话式引导建个人网站（博客 / 知识库 / 作品集 / 简历）+ 多平台一键部署 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-personal-website-builder) |
 | [opensource-housekeeper](skills/opensource-housekeeper/) | 晚枫开源管家：每次打开先问「今天想找哪方面的 AI 项目？」，选完方向跑遍国内外所有开源平台找项目，再零基础陪跑「找到 → 讲清 → 跑通 → 读懂 → 改一处用出效果」，也能反向发布 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-opensource-housekeeper) |
 | [repowiki-generator](skills/repowiki-generator/) | 晚枫知识库：为任意项目生成结构化 Wiki 文档，让 Agent 秒懂项目 [👉 SkillHub](https://skillhub.cn/skills/user_bf8c5b73/wanfeng-repowiki-generator) |
-| [workbuddy-daily-credits](skills/workbuddy-daily-credits/) | WorkBuddy 成长中心每日积分自动领取（签到 / 猫猫旅行 / 开盲盒）[👉 介绍文章](https://www.python4office.cn/ads/ai/tools/WorkBuddy积分/20261116-workbuddy积分skill-签到猫猫盲盒自动领/) |
+| [workbuddy-daily-credits](skills/workbuddy-daily-credits/)（已归档） | WorkBuddy 成长中心每日积分自动领取（签到 / 猫猫旅行 / 开盲盒）[👉 介绍文章](https://www.python4office.cn/ads/ai/tools/WorkBuddy积分/20261116-workbuddy积分skill-签到猫猫盲盒自动领/) |
 | [wanfeng-ai-speed](skills/wanfeng-ai-speed/) | 晚枫AI加速器：AI 客户端变慢 / 卡顿 / 吃内存 / 占磁盘的只读体检（五层取证、自动发现本机客户端）→ 按性价比给动作 → 分级清理（默认预演、删除前过白名单，数据库 / 技能 / 会话历史 / 密钥不碰），macOS / Linux / Windows 三平台通用 |
 
 ### 📊 数据与运营
