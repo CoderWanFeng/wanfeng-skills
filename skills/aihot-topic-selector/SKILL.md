@@ -17,6 +17,9 @@ description: 从 AIHOT 热点里选题。每天跑一次：拉数据 → 写每�
 
 # 选题指南 · AIHOT 每日选题 skill
 
+> **⚠️ 本 Skill 已停止更新（归档维护，末版 v1.0.1）。**
+> 现有能力**仍然可用**，只是不再迭代代码与文档；AIHOT 数据接口变动后不再跟进修复。
+
 > SkillHub 安装：https://skillhub.cn/skills/user_bf8c5b73/wanfeng-aihot-topic-selector
 
 > **本文件做什么**：从 AIHOT 热点里选题 → 在 `task/` 目录里创建工作目录 → **到此结束**。
